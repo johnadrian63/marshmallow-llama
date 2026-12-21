@@ -10,22 +10,22 @@ import { SandboxModule } from "./sandbox/sandbox.module.js";
 
 @Module({
     imports: [
-        MongooseModule.forRoot("mongodb://localhost/marshmallow-llama", {
-            waitForModelInit: true,
-            onConnectionCreate: (connection: Connection) => {
-                connection.on("connected", () => {
-                    console.log("db connected.");
-                });
+        // MongooseModule.forRoot("mongodb://localhost/marshmallow-llama", {
+        //     waitForModelInit: true,
+        //     onConnectionCreate: (connection: Connection) => {
+        //         connection.on("connected", () => {
+        //             console.log("db connected.");
+        //         });
 
-                connection.on("open", () => {
-                    console.log("db open.");
-                });
+        //         connection.on("open", () => {
+        //             console.log("db open.");
+        //         });
 
-                connection.on("error", () => {
-                    console.log("db connection error.");
-                });
-            }
-        }),
+        //         connection.on("error", () => {
+        //             console.log("db connection error.");
+        //         });
+        //     }
+        // }),
         ChatModule,
         SandboxModule,
         RouterModule.register([
