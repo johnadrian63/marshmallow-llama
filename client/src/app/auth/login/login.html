@@ -4,14 +4,6 @@
     <!-- Authentication Window -->
     <div
         class="w-full max-w-md border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] bg-[#c0c0c0] p-1 shadow-xl">
-
-        <!-- Title Bar -->
-        <header class="flex h-8 items-center gap-2 bg-gradient-to-r from-[#000080] to-[#1084d0] px-3 text-white">
-            <span
-                class="flex h-5 w-5 items-center justify-center border border-white bg-[#c0c0c0] text-xs font-bold text-black">AI</span>
-            <span class="font-bold">AI Chat Assistant - Sign In</span>
-        </header>
-
         <!-- Window Content -->
         <div class="p-5 sm:p-6">
 
@@ -66,7 +58,7 @@
             <div class="text-center">
                 <p class="text-xs text-[#555]">
                     Don't have an account?
-                    <a href="#" class="font-bold text-[#000080] underline">Create an account</a>
+                    <a routerLink="/auth/register" class="font-bold text-[#000080] underline">Create an account</a>
                 </p>
             </div>
 
