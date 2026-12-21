@@ -1,2 +1,1 @@
-export * from "./IRegister";
-export * from "./IAccount";
+export * from "./ICreateAccountDto";
