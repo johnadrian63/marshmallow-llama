@@ -4,6 +4,7 @@
     "sourceRoot": "apps/api/src",
     "projectType": "application",
     "tags": [
+        "npm:private",
         "type:app",
         "scope:api"
     ],
