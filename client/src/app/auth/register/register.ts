@@ -2,7 +2,7 @@ import { Component, inject, signal, WritableSignal } from "@angular/core";
 import { email, form, FormField, FormRoot, minLength, required, validate } from "@angular/forms/signals";
 import { RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
-import { IRegisterDto } from "@packages/contracts";
+import { ICreateAccountDto } from "@packages/contracts";
 
 import { IRegisterForm } from "./register.types";
 import { RegisterService } from "./register.service";
@@ -78,7 +78,7 @@ export class Register {
                 this.isLoading.set(true);
 
                 try {
-                    const params: IRegisterDto = {
+                    const params: ICreateAccountDto = {
                         fullName: field.fullName().value(),
                         email: field.email().value(),
                         password: field.password().value(),

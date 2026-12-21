@@ -1,5 +1,4 @@
-export interface IAccount {
-    id: string;
+export interface ICreateAccountDto {
     fullName: string;
     email: string;
     password: string;
