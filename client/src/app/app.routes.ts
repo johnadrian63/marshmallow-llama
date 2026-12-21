@@ -1,5 +1,6 @@
 import { Routes } from "@angular/router";
 
+import { authRoutes } from "./auth/auth.routes";
 import { sandboxRoutes } from "./sandbox/sandbox.routes";
 
 export const routes: Routes = [
@@ -13,8 +14,10 @@ export const routes: Routes = [
         loadComponent: () => import("./chat/chat").then((c) => c.Chat),
     },
     {
-        path: "login",
-        loadComponent: () => import("./auth/auth").then((c) => c.Auth),
+        path: "auth",
+        children: [
+            ...authRoutes
+        ]
     },
     {
         path: "sandbox",
