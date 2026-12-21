@@ -1,5 +1,6 @@
 import { IEnvironment } from "./environment.type";
 
 export const environment: IEnvironment = {
-    appName: "Marshmallow Llama (Production)"
+    appName: "Marshmallow Llama",
+    abbr: "MML",
 };

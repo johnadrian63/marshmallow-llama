@@ -2,6 +2,7 @@ import { Routes } from "@angular/router";
 
 import { authRoutes } from "./auth/auth.routes";
 import { sandboxRoutes } from "./sandbox/sandbox.routes";
+import { PageNotFound } from "./error-pages/page.not.found";
 
 export const routes: Routes = [
     {
@@ -24,5 +25,9 @@ export const routes: Routes = [
         children: [
             ...sandboxRoutes
         ]
+    },
+    {
+        path: "**",
+        component: PageNotFound
     },
 ];
