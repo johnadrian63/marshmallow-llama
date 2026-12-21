@@ -18,63 +18,64 @@
             </div>
 
             <!-- Registration Form -->
-            <form class="space-y-3">
+            <form [formRoot]="registerForm">
+                <fieldset [disabled]="isLoading()" class="space-y-3">
+                    <!-- Full Name -->
+                    <div>
+                        <label for="register-name" class="mb-1.5 block text-xs font-bold">
+                            Full Name
+                        </label>
+                        <input [formField]="registerForm.fullName" formFieldValidate id="register-name" type="text"
+                            placeholder="Enter your full name" class="w-full classic-input" />
+                    </div>
 
-                <!-- Full Name -->
-                <div>
-                    <label for="register-name" class="mb-1.5 block text-xs font-bold">
-                        Full Name
-                    </label>
-                    <input id="register-name" type="text" placeholder="Enter your full name" autocomplete="name"
-                        class="w-full border-2 border-t-[#808080] border-l-[#808080] border-r-white border-b-white bg-white px-3 py-2 text-xs outline-none focus:border-[#000080]" />
-                </div>
+                    <!-- Email -->
+                    <div>
+                        <label for="register-email" class="mb-1.5 block text-xs font-bold">
+                            Email Address
+                        </label>
+                        <input [formField]="registerForm.email" formFieldValidate id="register-email" type="email"
+                            placeholder="Enter your email address" class="w-full  classic-input" />
+                    </div>
 
-                <!-- Email -->
-                <div>
-                    <label for="register-email" class="mb-1.5 block text-xs font-bold">
-                        Email Address
-                    </label>
-                    <input id="register-email" type="email" placeholder="Enter your email address" autocomplete="email"
-                        class="w-full border-2 border-t-[#808080] border-l-[#808080] border-r-white border-b-white bg-white px-3 py-2 text-xs outline-none focus:border-[#000080]" />
-                </div>
+                    <!-- Password -->
+                    <div>
+                        <label for="register-password" class="mb-1.5 block text-xs font-bold">
+                            Password
+                        </label>
+                        <input [formField]="registerForm.password" formFieldValidate id="register-password"
+                            type="password" placeholder="Create a password" class="w-full  classic-input" />
+                    </div>
 
-                <!-- Password -->
-                <div>
-                    <label for="register-password" class="mb-1.5 block text-xs font-bold">
-                        Password
-                    </label>
-                    <input id="register-password" type="password" placeholder="Create a password"
-                        autocomplete="new-password"
-                        class="w-full border-2 border-t-[#808080] border-l-[#808080] border-r-white border-b-white bg-white px-3 py-2 text-xs outline-none focus:border-[#000080]" />
-                </div>
+                    <!-- Confirm Password -->
+                    <div>
+                        <label for="confirm-password" class="mb-1.5 block text-xs font-bold">
+                            Confirm Password
+                        </label>
+                        <input [formField]="registerForm.confirmPassword" formFieldValidate id="confirm-password"
+                            type="password" placeholder="Confirm your password" class="w-full  classic-input" />
+                    </div>
 
-                <!-- Confirm Password -->
-                <div>
-                    <label for="confirm-password" class="mb-1.5 block text-xs font-bold">
-                        Confirm Password
-                    </label>
-                    <input id="confirm-password" type="password" placeholder="Confirm your password"
-                        autocomplete="new-password"
-                        class="w-full border-2 border-t-[#808080] border-l-[#808080] border-r-white border-b-white bg-white px-3 py-2 text-xs outline-none focus:border-[#000080]" />
-                </div>
+                    <!-- Terms -->
+                    <div class="flex items-start gap-2 pt-1">
+                        <input #terms id="accept-terms" type="checkbox" class="mt-0.5 h-3.5 w-3.5 accent-[#000080]" />
+                        <label for="accept-terms" class="text-xs leading-relaxed">
+                            I agree to the
+                            <a href="#" class="text-[#000080] underline">Terms of Service</a>
+                            and
+                            <a href="#" class="text-[#000080] underline">Privacy Policy</a>.
+                        </label>
+                    </div>
 
-                <!-- Terms -->
-                <div class="flex items-start gap-2 pt-1">
-                    <input id="accept-terms" type="checkbox" class="mt-0.5 h-3.5 w-3.5 accent-[#000080]" />
-                    <label for="accept-terms" class="text-xs leading-relaxed">
-                        I agree to the
-                        <a href="#" class="text-[#000080] underline">Terms of Service</a>
-                        and
-                        <a href="#" class="text-[#000080] underline">Privacy Policy</a>.
-                    </label>
-                </div>
-
-                <!-- Register Button -->
-                <button type="submit"
-                    class="w-full border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] bg-[#c0c0c0] px-4 py-2 text-xs font-bold hover:bg-[#d6d6d6] active:border-t-[#808080] active:border-l-[#808080] active:border-r-white active:border-b-white">
-                    Create Account
-                </button>
-
+                    <!-- Register Button -->
+                    <button [disabled]="!terms.checked" type="submit" class="classic-button w-full">
+                        @if (isLoading()) {
+                        Registering...
+                        } @else {
+                        Create Account
+                        }
+                    </button>
+                </fieldset>
             </form>
 
             <!-- Divider -->

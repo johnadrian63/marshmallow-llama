@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+@layer components {
+    .classic-button {
+        @apply inline-flex items-center justify-center gap-2;
+        @apply border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040];
+        @apply bg-[#c0c0c0] px-4 py-2;
+        @apply text-xs font-bold text-black;
+        @apply hover:bg-[#d6d6d6];
+        @apply active:border-t-[#808080] active:border-l-[#808080];
+        @apply active:border-r-white active:border-b-white;
+        @apply disabled:cursor-not-allowed disabled:opacity-50;
+        @apply disabled:bg-[#c0c0c0] disabled:text-[#808080];
+        @apply disabled:border-t-[#808080] disabled:border-l-[#808080];
+        @apply disabled:border-r-white disabled:border-b-white;
+    }
+
+    .classic-input {
+        @apply w-full border-2 border-t-[#808080] border-l-[#808080];
+        @apply border-r-white border-b-white bg-white px-3 py-2;
+        @apply text-xs text-black outline-none;
+        @apply focus:border-[#000080];
+
+        &:disabled {
+            @apply cursor-not-allowed bg-[#c0c0c0] text-[#808080];
+            @apply border-t-[#808080] border-l-[#808080];
+            @apply border-r-white border-b-white;
+        }
+    }
+}
