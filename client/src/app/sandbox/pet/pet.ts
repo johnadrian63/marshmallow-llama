@@ -6,11 +6,11 @@ import { lastValueFrom } from "rxjs";
 import { PetService } from "./pet.service";
 
 @Component({
-    selector: "app-pet-form",
-    templateUrl: "./pet.form.html",
+    selector: "app-pet",
+    templateUrl: "./pet.html",
     imports: [FormField, FormRoot, NgClass],
 })
-export class PetForm {
+export class Pet {
     public readonly pet: WritableSignal<IPet> = signal<IPet>({
         name: "",
         species: "",
