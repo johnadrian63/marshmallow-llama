@@ -33,10 +33,10 @@ import { SandboxModule } from "./sandbox/sandbox.module.js";
                 path: "chat",
                 module: ChatModule,
             },
-            {
-                path: "sandbox",
-                module: SandboxModule,
-            },
+            // {
+            //     path: "sandbox",
+            //     module: SandboxModule,
+            // },
         ])
     ],
     controllers: [AppController],

@@ -7,12 +7,12 @@ import { Pet, PetSchema } from "./pet/model/pet.schema.js";
 
 @Module({
     imports: [
-        MongooseModule.forFeature([
-            {
-                name: Pet.name,
-                schema: PetSchema
-            }
-        ])
+        // MongooseModule.forFeature([
+        //     {
+        //         name: Pet.name,
+        //         schema: PetSchema
+        //     }
+        // ])
     ],
     controllers: [
         PetController
