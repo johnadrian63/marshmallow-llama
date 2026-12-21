@@ -54,5 +54,3 @@ import { SandboxModule } from "./sandbox/sandbox.module.js";
     providers: [AppService],
 })
 export class AppModule { }
-
-console.log(process.env.DB_CONNECTION_STRING);
