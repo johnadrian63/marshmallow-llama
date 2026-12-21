@@ -1,44 +1,15 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Dependencies
-**/node_modules/
+# compiled output
+dist
+tmp
+out-tsc
 
-# Compiled output and caches
-**/dist/
-**/build/
-**/out-tsc/
-**/bazel-out/
-**/.angular/cache/
-**/coverage/
-**/.nyc_output/
-**/*.tsbuildinfo
-**/tmp/
-**/.temp/
-**/.tmp/
-
-# Logs and runtime data
-*.log
-npm-debug.log*
-pnpm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-**/logs/
-**/pids/
-*.pid
-*.seed
-*.pid.lock
-report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
-
-# Local environment files (keep examples/templates)
-**/.env
-**/.env.*
-!**/.env.example
-!**/.env.sample
-!**/.env.template
+# dependencies
+node_modules
 
 # IDEs and editors
-.idea/
+/.idea
 .project
 .classpath
 .c9/
@@ -46,24 +17,37 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .settings/
 *.sublime-workspace
 
-# Visual Studio Code
+# IDE - VSCode
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/mcp.json
-.history/*
 
-# Miscellaneous
-.sass-cache/
+# misc
+/.sass-cache
 /connect.lock
+/coverage
 /libpeerconnection.log
+npm-debug.log
+yarn-error.log
 testem.log
 /typings
-__screenshots__/
 
-# System files
+# System Files
 .DS_Store
 Thumbs.db
-Desktop.ini
+
+.nx/cache
+.nx/workspace-data
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+
+.claude/worktrees
+.claude/settings.local.json
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs
+.angular
+
+__screenshots__/
