@@ -27,7 +27,7 @@ import { SandboxModule } from "./sandbox/sandbox.module.js";
         //     }
         // }),
         ChatModule,
-        SandboxModule,
+        // SandboxModule,
         RouterModule.register([
             {
                 path: "chat",
