@@ -1,5 +1,4 @@
 const { NxAppRspackPlugin } = require('@nx/rspack/app-plugin');
-const { BannerPlugin } = require('@rspack/core');
 const { join } = require('path');
 
 const isProd = process.env.NODE_ENV === 'production';
@@ -8,13 +7,7 @@ module.exports = {
     target: 'node',
     output: {
         path: join(__dirname, '../../dist/apps/api'),
-        module: true,
-        chunkFormat: 'module',
     },
-    experiments: {
-        outputModule: true,
-    },
-    externalsType: 'module',
     plugins: [
         new NxAppRspackPlugin({
             target: 'node',
@@ -26,40 +19,54 @@ module.exports = {
             outputHashing: 'none',
             generatePackageJson: isProd,
         }),
-        // Injects `require` into ESM scope so any CommonJS helper or CJS dependency works inside main.js
-        new BannerPlugin({
-            banner: `import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);`,
-            raw: true,
-            entryOnly: true,
-        }),
         {
             apply(compiler) {
-                // Override NxAppRspackPlugin's default CommonJS library output
-                compiler.options.output.library = { type: 'module' };
-                compiler.options.externalsType = 'module';
+                // 1. Runs AFTER NxAppRspackPlugin finishes setting CommonJS defaults
+                compiler.hooks.afterPlugins.tap('ForceEsmOutput', () => {
+                    compiler.options.experiments = {
+                        ...compiler.options.experiments,
+                        outputModule: true,
+                    };
+                    compiler.options.output.module = true;
+                    compiler.options.output.chunkFormat = 'module';
+                    compiler.options.output.library = { type: 'module' };
+                    compiler.options.externalsType = 'module';
+                });
 
-                compiler.hooks.compilation.tap('StripTypesFromPackageJson', (compilation) => {
+                // 2. Prepends createRequire to line 1 of main.js AND sets "type": "module" in package.json
+                compiler.hooks.compilation.tap('FixEsmBundleAndPkg', (compilation) => {
                     compilation.hooks.processAssets.tap(
                         {
-                            name: 'StripTypesFromPackageJson',
-                            stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE,
+                            name: 'FixEsmBundleAndPkg',
+                            stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_INLINE,
                         },
                         (assets) => {
-                            const pkgAsset = assets['package.json'];
-                            if (!pkgAsset) return;
-                            const pkg = JSON.parse(pkgAsset.source().toString());
-                            pkg.type = 'module';
-                            for (const section of ['dependencies', 'devDependencies']) {
-                                if (!pkg[section]) continue;
-                                for (const dep of Object.keys(pkg[section])) {
-                                    if (dep.startsWith('@types/')) delete pkg[section][dep];
-                                }
+                            if (assets['main.js']) {
+                                const original = assets['main.js'].source().toString();
+                                const banner = `import { createRequire as __createRequire } from 'node:module';\nconst require = __createRequire(import.meta.url);\n`;
+                                const patched = banner + original;
+                                assets['main.js'] = {
+                                    source: () => patched,
+                                    size: () => patched.length,
+                                };
                             }
-                            const updated = JSON.stringify(pkg, null, 2);
-                            assets['package.json'] = {
-                                source: () => updated,
-                                size: () => updated.length,
-                            };
+
+                            const pkgAsset = assets['package.json'];
+                            if (pkgAsset) {
+                                const pkg = JSON.parse(pkgAsset.source().toString());
+                                pkg.type = 'module';
+                                for (const section of ['dependencies', 'devDependencies']) {
+                                    if (!pkg[section]) continue;
+                                    for (const dep of Object.keys(pkg[section])) {
+                                        if (dep.startsWith('@types/')) delete pkg[section][dep];
+                                    }
+                                }
+                                const updated = JSON.stringify(pkg, null, 2);
+                                assets['package.json'] = {
+                                    source: () => updated,
+                                    size: () => updated.length,
+                                };
+                            }
                         }
                     );
                 });
