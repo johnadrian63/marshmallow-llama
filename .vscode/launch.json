@@ -126,6 +126,24 @@
                 "${workspaceFolder}/apps/api2/dist/**/*.(m|c|)js",
                 "!**/node_modules/**"
             ]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Debug api-test with Nx",
+            "runtimeExecutable": "npx",
+            "runtimeArgs": ["nx", "serve", "api-test"],
+            "env": {
+                "NODE_OPTIONS": "--inspect=9236"
+            },
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "skipFiles": ["<node_internals>/**"],
+            "sourceMaps": true,
+            "outFiles": [
+                "${workspaceFolder}/apps/api-test/dist/**/*.(m|c|)js",
+                "!**/node_modules/**"
+            ]
         }
     ]
 }
