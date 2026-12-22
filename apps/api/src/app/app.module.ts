@@ -7,6 +7,7 @@ import { Connection } from "mongoose";
 import { AppService } from "./app.service.js";
 import { AppController } from "./app.controller.js";
 import { ChatModule } from "./features/chat/chat.module.js";
+import { AuthModule } from "./features/auth/auth.module.js";
 import { SandboxModule } from "./features/sandbox/sandbox.module.js";
 import { AccountModule } from "./features/account/account.module.js";
 
@@ -41,6 +42,7 @@ import { AccountModule } from "./features/account/account.module.js";
         ChatModule,
         AccountModule,
         SandboxModule,
+        AuthModule,
         RouterModule.register([
             {
                 path: "chat",
@@ -49,6 +51,10 @@ import { AccountModule } from "./features/account/account.module.js";
             {
                 path: "account",
                 module: AccountModule,
+            },
+            {
+                path: "auth",
+                module: AuthModule,
             },
             {
                 path: "sandbox",

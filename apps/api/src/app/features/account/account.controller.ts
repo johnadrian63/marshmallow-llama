@@ -1,36 +1,42 @@
 import {
-    // Body,
     Controller,
     Delete,
     Get,
+    Inject,
     Param,
     Post,
+    Req,
 } from "@nestjs/common";
 import { ApiBody, ApiTags } from "@nestjs/swagger";
+import type { Request } from "express";
 
-import { CreateAccountDto } from "./schema/account.dto.js";
+import { AccountService } from "./account.service.js";
+import { CreateAccountDto } from "./schema/create.account.dto.js";
 
 @ApiTags("Accounts")
 @Controller()
 export class AccountController {
-    // constructor(private readonly accountService: AccountService) { }
+    constructor(
+        @Inject(AccountService) private readonly accountService: AccountService
+    ) { }
 
     @ApiBody({
         type: CreateAccountDto
     })
     @Post()
-    create() {
-        // return this.accountService.create(createAccountDto);
+    create(@Req() request: Request<null, null, CreateAccountDto>) {
+        return this.accountService.createAccount(request.body);
     }
 
     @Get()
     findAll() {
-        return "This is account endpoint.";
-        // return this.accountService.findAll();
+        return this.accountService.getUsers();
     }
 
-    @Get(":id")
-    findOne(@Param("id") id: string) {
+    @Get(":userId")
+    findOne(@Param("userId") userId: string) {
+
+        return userId;
         // return this.accountService.findOne(id);
     }
 
