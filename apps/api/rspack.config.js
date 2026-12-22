@@ -21,8 +21,8 @@ module.exports = {
         }),
         {
             apply(compiler) {
-                // 1. Runs AFTER NxAppRspackPlugin finishes setting CommonJS defaults
-                compiler.hooks.afterPlugins.tap('ForceEsmOutput', () => {
+                // 1. Force Rspack to emit native ESM (`import ... from "@nestjs/common"`)
+                compiler.hooks.afterPlugins.tap('ForcePureEsm', () => {
                     compiler.options.experiments = {
                         ...compiler.options.experiments,
                         outputModule: true,
@@ -31,13 +31,37 @@ module.exports = {
                     compiler.options.output.chunkFormat = 'module';
                     compiler.options.output.library = { type: 'module' };
                     compiler.options.externalsType = 'module';
+
+                    // Override NxAppRspackPlugin's `commonjs <pkg>` externals to `module <pkg>`
+                    const origExternals = compiler.options.externals;
+                    compiler.options.externals = [
+                        async (ctx) => {
+                            const runExternal = async (ext) => {
+                                if (typeof ext === 'function') {
+                                    return new Promise((resolve, reject) =>
+                                        ext(ctx, (err, res) => (err ? reject(err) : resolve(res)))
+                                    );
+                                }
+                                return ext;
+                            };
+                            const list = Array.isArray(origExternals) ? origExternals : [origExternals];
+                            for (const ext of list) {
+                                const res = await runExternal(ext);
+                                if (typeof res === 'string') {
+                                    // Convert "commonjs @nestjs/common" -> "module @nestjs/common"
+                                    return res.replace(/^(commonjs2?|node-commonjs)\s+/, 'module ');
+                                }
+                                if (res) return res;
+                            }
+                        },
+                    ];
                 });
 
-                // 2. Prepends createRequire to line 1 of main.js AND sets "type": "module" in package.json
-                compiler.hooks.compilation.tap('FixEsmBundleAndPkg', (compilation) => {
+                // 2. Keep createRequire ONLY for internal CJS shims, and set "type": "module" in package.json
+                compiler.hooks.compilation.tap('PatchEsmOutput', (compilation) => {
                     compilation.hooks.processAssets.tap(
                         {
-                            name: 'FixEsmBundleAndPkg',
+                            name: 'PatchEsmOutput',
                             stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_INLINE,
                         },
                         (assets) => {

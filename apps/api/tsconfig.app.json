@@ -10,7 +10,7 @@
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "target": "es2022",
-        "moduleResolution": "bundler"
+        "moduleResolution": "nodenext"
     },
     "include": [
         "src/**/*.ts",
