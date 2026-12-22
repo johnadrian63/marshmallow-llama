@@ -25,7 +25,7 @@ export class AccountController {
 
     @Get()
     findAll() {
-        return "This is account endpointssss";
+        return "This is account endpoint.";
         // return this.accountService.findAll();
     }
 
