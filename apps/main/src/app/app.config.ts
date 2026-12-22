@@ -4,6 +4,7 @@ import {
 } from "@angular/core";
 import { provideRouter } from "@angular/router";
 import { ENVIRONMENT_TOKEN } from "@org/util";
+import { MOBILE_VIEWPORT_TOKEN, MOBILE_VIEWPORT_VALUE } from "@org/ui";
 
 import { appRoutes } from "./app.routes";
 import { environment } from "../environments/environment";
@@ -16,5 +17,9 @@ export const appConfig: ApplicationConfig = {
         },
         provideBrowserGlobalErrorListeners(),
         provideRouter(appRoutes),
+        {
+            provide: MOBILE_VIEWPORT_TOKEN,
+            useValue: MOBILE_VIEWPORT_VALUE
+        },
     ],
 };

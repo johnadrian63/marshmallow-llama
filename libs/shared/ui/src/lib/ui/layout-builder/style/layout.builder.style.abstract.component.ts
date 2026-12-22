@@ -1,21 +1,22 @@
 import {
     Component,
     inject,
-    Input,
+    input,
+    InputSignal,
     OnDestroy,
     OnInit
 } from "@angular/core";
 import { Data } from "@angular/router";
 
+import { MOBILE_VIEWPORT_TOKEN, ViewportService } from "../../viewport";
 import { LayoutBuilderContextService } from "./layout.builder.style.context.service";
 import { ILayoutBuilderStyleContextBuilderController } from "./layout.builder.style.context.controller";
-import { MOBILE_VIEWPORT_TOKEN, ViewportService } from "../../viewport";
 
 @Component({
     template: ""
 })
 export abstract class LayoutBuilderStyleAbstractComponent implements OnInit, OnDestroy, ILayoutBuilderStyleContextBuilderController {
-    @Input() public data!: Data;
+    public readonly data: InputSignal<Data> = input.required<Data>();
 
     public get sidebarExpanded(): boolean {
         return this.layoutStyleContextService.sidebarExpanded;

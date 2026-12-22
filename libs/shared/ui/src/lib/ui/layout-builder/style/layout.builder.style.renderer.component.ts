@@ -51,27 +51,25 @@ export class LayoutBuilderStyleRendererComponent {
     private initialize(data: Data): void {
         let layout = LayoutBuilderStyle.NO_LAYOUT;
 
-
-        layout = data["layout"];
+        if (data["layout"]) {
+            layout = data["layout"];
+        }
 
         const component = layoutBuilderStyleMapper.get(layout);
 
         console.log(`using layout "${layout}"`);
-
-        console.log(data);
 
         if (this.previousLayout != layout) {
             this.vcr.clear();
 
             this.previousLayout = layout;
 
-            console.error("destroying layout", this.previousLayout);
+            console.warn("destroying layout", this.previousLayout);
 
             if (component) {
                 const componentRef = this.vcr.createComponent(component);
-                const componentInstance = componentRef.instance;
 
-                componentInstance.data = data;
+                componentRef.setInput("data", data);
 
                 componentRef.changeDetectorRef.detectChanges();
             }

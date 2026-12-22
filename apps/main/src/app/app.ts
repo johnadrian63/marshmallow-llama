@@ -1,12 +1,10 @@
 import { Component } from "@angular/core";
-import { RouterModule } from "@angular/router";
+import { LayoutBuilder, LayoutBuilderStyleRendererComponent } from "@org/ui";
 
 @Component({
-    imports: [RouterModule],
     selector: "app-root",
     templateUrl: "./app.html",
     styleUrl: "./app.css",
+    imports: [LayoutBuilderStyleRendererComponent],
 })
-export class App {
-    protected title = "main";
-}
+export class App extends LayoutBuilder { }

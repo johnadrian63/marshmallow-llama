@@ -28,7 +28,7 @@ export class LayoutBuilderStyleWithSidebarComponent extends LayoutBuilderStyleAb
     public override ngOnInit(): void {
         super.ngOnInit();
 
-        const dataSidebarExpanded = this.data?.["sidebarExpanded"];
+        const dataSidebarExpanded = this.data()["sidebarExpanded"];
 
         if (this.isMobileViewport) {
             const sidebarExpanded =
