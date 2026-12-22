@@ -7,6 +7,7 @@ import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 
 import { AppModule } from "./app/app.module.js";
+import { createDocument } from "./scripts/document-generator.js";
 
 async function bootstrap() {
     const app = await NestFactory.create(AppModule);
@@ -14,7 +15,10 @@ async function bootstrap() {
 
     app.setGlobalPrefix(globalPrefix);
     app.enableCors();
+
     const port = process.env.PORT || 3000;
+
+    createDocument(app);
 
     await app.listen(port);
 

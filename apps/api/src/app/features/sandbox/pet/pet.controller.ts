@@ -1,4 +1,4 @@
-import { Controller, Post, Req } from "@nestjs/common";
+import { Controller, Inject, Post, Req } from "@nestjs/common";
 import { ApiOkResponse } from "@nestjs/swagger";
 import type { Request } from "express";
 
@@ -7,7 +7,9 @@ import { PetDto } from "./schema/pet.dto.js";
 
 @Controller("pet")
 export class PetController {
-    constructor(private readonly petService: PetService) { }
+    constructor(
+        @Inject(PetService) private readonly petService: PetService
+    ) { }
 
     @Post()
     @ApiOkResponse({ type: PetDto })
