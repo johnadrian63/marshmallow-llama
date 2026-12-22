@@ -116,3 +116,19 @@ Join the Nx community:
     - remove this lines to enable automatic running of test every time there are changes in the coe
     "jest.autoRun": "off",
     "jest.runMode": "on-demand"
+
+- npx nx show project api-test
+
+
+(EXPERIMENTAL)
+#CONVERTING NestJS build from Webpack to ESBUILD
+
+Run (npm ls @nx/esbuild esbuild)
+
+Then run (npm install --save-dev @nx/esbuild@24.1.0)
+
+Then verify (npm ls @nx/esbuild esbuild)
+
+Confirm the executor is available: (npx nx list @nx/esbuild)
+
+use Nx's generator to configure the project. (npx nx g @nx/esbuild:configuration api-test)

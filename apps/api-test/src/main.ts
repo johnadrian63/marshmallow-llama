@@ -5,7 +5,7 @@
 
 import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
-import { AppModule } from "./app/app.module";
+import { AppModule } from "./app/app.module.js";
 
 async function bootstrap() {
     const app = await NestFactory.create(AppModule);
@@ -19,7 +19,7 @@ async function bootstrap() {
             // Function keeps TypeScript and bundlers from rewriting or bundling the import
             const load = new Function("s", "return import(s)") as (
                 s: string,
-            ) => Promise<{ emitReadySignal(server: unknown): boolean }>;
+            ) => Promise<{ emitReadySignal(server: unknown): boolean; }>;
             (await load("@nx/js/ready-signal")).emitReadySignal(
                 app.getHttpServer(),
             );

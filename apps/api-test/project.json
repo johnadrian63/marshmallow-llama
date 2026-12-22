@@ -59,6 +59,28 @@
                     "NODE_OPTIONS": "--experimental-vm-modules"
                 }
             }
+        },
+        "build": {
+            "executor": "@nx/esbuild:esbuild",
+            "outputs": ["{options.outputPath}"],
+            "defaultConfiguration": "production",
+            "options": {
+                "main": "apps/api-test/src/main.ts",
+                "outputPath": "dist/apps/api-test",
+                "outputFileName": "main.js",
+                "tsConfig": "apps/api-test/tsconfig.app.json",
+                "platform": "node",
+                "format": ["esm"],
+                "assets": []
+            },
+            "configurations": {
+                "development": {
+                    "minify": false
+                },
+                "production": {
+                    "minify": true
+                }
+            }
         }
     }
 }
