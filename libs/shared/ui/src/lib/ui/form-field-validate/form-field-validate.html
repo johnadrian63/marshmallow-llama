@@ -1,7 +1,7 @@
 @if (field().invalid() && field().touched()) {
 @for (validationError of field().errors(); track $index) {
 @let errorCount = field().errors().length;
-<span class="text-red-500 pb-0.5 text-xs block">
+<span class="text-red-600 pb-0.5 text-xs block">
     @if (errorCount > 1) { * } {{ validationError.message }}
 </span>
 }

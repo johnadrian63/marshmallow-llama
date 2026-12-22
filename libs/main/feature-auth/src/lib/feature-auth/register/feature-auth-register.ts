@@ -2,7 +2,7 @@ import { Component, inject, signal, WritableSignal, } from "@angular/core";
 import { email, form, FormField, FormRoot, minLength, required, validate } from "@angular/forms/signals";
 import { RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
-import { FormFieldValidatePipe } from "@org/ui";
+import { FormFieldValidate, FormFieldValidatePipe } from "@org/ui";
 import { ICreateAccountDto } from "@org/contracts";
 import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
 
@@ -18,6 +18,7 @@ import { RegisterService } from "./feature-auth-register.service";
         FormRoot,
         FormField,
         FormFieldValidatePipe,
+        FormFieldValidate
     ],
     providers: [
         RegisterService
@@ -31,7 +32,8 @@ export class FeatureAuthRegister {
         fullName: "",
         email: "",
         password: "",
-        confirmPassword: ""
+        confirmPassword: "",
+        terms: false
     });
     public readonly registerForm = form(this.registerModel, (schemaPath) => {
         required(schemaPath.fullName, {
@@ -59,6 +61,10 @@ export class FeatureAuthRegister {
 
         required(schemaPath.confirmPassword, {
             message: "Confirm password is required."
+        });
+
+        required(schemaPath.terms, {
+            message: "Please accept the terms and policies."
         });
 
         validate(schemaPath.confirmPassword, ({ value, valueOf }) => {
@@ -90,6 +96,7 @@ export class FeatureAuthRegister {
 
                     console.log(response);
                 } catch (error) {
+                    console.error(error);
                     // show error message here
                 } finally {
                     this.isLoading.set(false);

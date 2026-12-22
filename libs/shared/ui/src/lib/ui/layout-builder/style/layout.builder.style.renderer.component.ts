@@ -1,0 +1,80 @@
+import {
+    Component,
+    effect,
+    inject,
+    input,
+    InputSignal,
+    ViewContainerRef
+} from "@angular/core";
+import { CommonModule } from "@angular/common";
+import {
+    Data,
+    RouterModule
+} from "@angular/router";
+
+import { LayoutBuilderStyle } from "./layout.builder.style";
+import { layoutBuilderStyleMapper } from "./layout.builder.style.mapper";
+import { LayoutBuilderContextService } from "./layout.builder.style.context.service";
+
+@Component({
+    selector: "lib-layout-builder-style-renderer-component",
+    template: "",
+    styles: [
+        `
+            :host {
+                display: none;
+            }
+        `
+    ],
+    imports: [
+        CommonModule,
+        RouterModule
+    ]
+})
+export class LayoutBuilderStyleRendererComponent {
+    public readonly data: InputSignal<Data | null> = input.required<Data | null>();
+
+    private readonly layoutStyleContextService: LayoutBuilderContextService = inject<LayoutBuilderContextService>(LayoutBuilderContextService);
+    private readonly vcr: ViewContainerRef = inject<ViewContainerRef>(ViewContainerRef);
+    private previousLayout: keyof typeof LayoutBuilderStyle | null = null;
+
+    constructor() {
+        effect(() => {
+            const data = this.data();
+
+            if (data) {
+                this.initialize(data);
+            }
+        });
+    }
+
+    private initialize(data: Data): void {
+        let layout = LayoutBuilderStyle.NO_LAYOUT;
+
+        if (data["layout"]) {
+            layout = data["layout"];
+        }
+
+        const component = layoutBuilderStyleMapper.get(layout);
+
+        console.log(`using layout "${layout}"`);
+
+        if (this.previousLayout != layout) {
+            this.vcr.clear();
+
+            this.previousLayout = layout;
+
+            console.warn("destroying layout", this.previousLayout);
+
+            if (component) {
+                const componentRef = this.vcr.createComponent(component);
+
+                componentRef.setInput("data", data);
+
+                componentRef.changeDetectorRef.detectChanges();
+            }
+
+            this.layoutStyleContextService.initialize();
+        }
+    }
+}
