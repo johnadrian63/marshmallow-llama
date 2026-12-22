@@ -1,12 +1,12 @@
 import { ApiProperty } from "@nestjs/swagger";
 
 export class PetDto {
-    @ApiProperty()
+    @ApiProperty({ type: String })
     public name!: string;
 
-    @ApiProperty()
+    @ApiProperty({ type: Number, required: false })
     public age!: number | null;
 
-    @ApiProperty()
+    @ApiProperty({ type: Number })
     public species!: string;
 }

@@ -4,11 +4,11 @@ import { MongooseModule } from "@nestjs/mongoose";
 import { RouterModule } from "@nestjs/core";
 import { Connection } from "mongoose";
 
-import { AppService } from "./app.service";
-import { AppController } from "./app.controller";
-import { ChatModule } from "./features/chat/chat.module";
-import { SandboxModule } from "./features/sandbox/sandbox.module";
-import { AccountModule } from "./features/account/account.module";
+import { AppService } from "./app.service.js";
+import { AppController } from "./app.controller.js";
+import { ChatModule } from "./features/chat/chat.module.js";
+import { SandboxModule } from "./features/sandbox/sandbox.module.js";
+import { AccountModule } from "./features/account/account.module.js";
 
 @Module({
     imports: [

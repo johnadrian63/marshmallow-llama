@@ -2,26 +2,25 @@
  * This is not a production server yet!
  * This is only a minimal backend to get started.
  */
+
 import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 
-import { AppModule } from "./app/app.module";
-import { createDocument } from "../scripts/document-generator";
+import { AppModule } from "./app/app.module.js";
+import { createDocument } from "./scripts/document-generator.js";
 
 async function bootstrap() {
     const app = await NestFactory.create(AppModule);
     const globalPrefix = "api";
 
     app.setGlobalPrefix(globalPrefix);
-    app.enableCors({
-        origin: "*"
-    });
+    app.enableCors();
 
     const port = process.env.PORT || 3000;
 
-    await app.listen(port);
-
     createDocument(app);
+
+    await app.listen(port);
 
     // Set when Nx waits for this server to be ready
     if (process.env.NX_READY_SIGNAL_SOCKET) {

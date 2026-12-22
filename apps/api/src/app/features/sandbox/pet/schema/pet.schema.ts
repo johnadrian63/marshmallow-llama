@@ -5,13 +5,13 @@ export type CatDocument = HydratedDocument<Pet>;
 
 @Schema()
 export class Pet {
-    @Prop()
+    @Prop({ type: String })
     public name!: string;
 
-    @Prop()
+    @Prop({ type: Number })
     public age!: number;
 
-    @Prop()
+    @Prop({ type: String })
     public species!: string;
 }
 

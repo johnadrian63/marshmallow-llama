@@ -1,0 +1,105 @@
+{
+    "name": "api-test",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "apps/api-test/src",
+    "projectType": "application",
+    "tags": [
+        "npm:private",
+        "type:app",
+        "scope:api"
+    ],
+    "targets": {
+        "prune-lockfile": {
+            "dependsOn": [
+                "build"
+            ],
+            "cache": true,
+            "executor": "@nx/js:prune-lockfile",
+            "outputs": [
+                "{workspaceRoot}/dist/apps/api-test/package.json",
+                "{workspaceRoot}/dist/apps/api-test/package-lock.json"
+            ],
+            "options": {
+                "buildTarget": "build"
+            }
+        },
+        "copy-workspace-modules": {
+            "dependsOn": [
+                "build"
+            ],
+            "cache": true,
+            "outputs": [
+                "{workspaceRoot}/dist/apps/api-test/workspace_modules"
+            ],
+            "executor": "@nx/js:copy-workspace-modules",
+            "options": {
+                "buildTarget": "build"
+            }
+        },
+        "prune": {
+            "dependsOn": [
+                "prune-lockfile",
+                "copy-workspace-modules"
+            ],
+            "executor": "nx:noop"
+        },
+        "serve": {
+            "continuous": true,
+            "executor": "@nx/js:node",
+            "defaultConfiguration": "development",
+            "dependsOn": [
+                "build"
+            ],
+            "readyWhen": {
+                "signal": true
+            },
+            "options": {
+                "buildTarget": "api-test:build",
+                "runBuildTargetDependencies": false
+            },
+            "configurations": {
+                "development": {
+                    "buildTarget": "api-test:build:development"
+                },
+                "production": {
+                    "buildTarget": "api-test:build:production"
+                }
+            }
+        },
+        "test": {
+            "options": {
+                "passWithNoTests": true,
+                "env": {
+                    "...": true,
+                    "NODE_OPTIONS": "--experimental-vm-modules"
+                }
+            }
+        },
+        "build": {
+            "executor": "@nx/esbuild:esbuild",
+            "outputs": [
+                "{options.outputPath}"
+            ],
+            "defaultConfiguration": "production",
+            "options": {
+                "main": "apps/api-test/src/main.ts",
+                "outputPath": "dist/apps/api-test",
+                "outputFileName": "main.js",
+                "tsConfig": "apps/api-test/tsconfig.app.json",
+                "platform": "node",
+                "format": [
+                    "esm"
+                ],
+                "assets": []
+            },
+            "configurations": {
+                "development": {
+                    "minify": false
+                },
+                "production": {
+                    "minify": true
+                }
+            }
+        }
+    }
+}

@@ -1,20 +1,18 @@
 {
     "extends": "./tsconfig.json",
     "compilerOptions": {
-        "rootDir": "../..",
         "outDir": "../../dist/out-tsc",
-        "module": "commonjs",
+        "module": "nodenext",
         "types": [
             "node"
         ],
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "target": "es2021",
-        "moduleResolution": "bundler"
+        "moduleResolution": "nodenext"
     },
     "include": [
-        "src/**/*.ts",
-        "scripts/document-generator.ts"
+        "src/**/*.ts"
     ],
     "exclude": [
         "jest.config.ts",

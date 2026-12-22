@@ -5,16 +5,16 @@ export type AccountDocument = HydratedDocument<Account>;
 
 @Schema()
 export class Account {
-    @Prop()
+    @Prop({ type: String })
     public id!: string;
 
-    @Prop()
+    @Prop({ type: String })
     public fullName!: string;
 
-    @Prop()
+    @Prop({ type: String })
     public email!: string;
 
-    @Prop()
+    @Prop({ type: String })
     public password!: string;
 }
 

@@ -8,7 +8,7 @@ import {
 } from "@nestjs/common";
 import { ApiBody } from "@nestjs/swagger";
 
-import { CreateAccountDto } from "./schema/account.dto";
+import { CreateAccountDto } from "./schema/account.dto.js";
 
 @Controller()
 export class AccountController {
@@ -24,7 +24,7 @@ export class AccountController {
 
     @Get()
     findAll() {
-        return "This is account endpoint";
+        return "This is account endpointssss";
         // return this.accountService.findAll();
     }
 
