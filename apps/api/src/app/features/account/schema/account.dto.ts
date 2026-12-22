@@ -1,5 +1,6 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, ApiTags } from "@nestjs/swagger";
 
+@ApiTags("CreateAccountDto")
 export class CreateAccountDto {
     @ApiProperty({ type: String, required: true })
     public fullName!: string;
