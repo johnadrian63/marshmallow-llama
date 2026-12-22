@@ -132,3 +132,9 @@ Then verify (npm ls @nx/esbuild esbuild)
 Confirm the executor is available: (npx nx list @nx/esbuild)
 
 use Nx's generator to configure the project. (npx nx g @nx/esbuild:configuration api-test)
+
+Run (npx nx build api-test)
+
+Then (npx nx run api-test:prune)
+
+To verify, run (node dist/apps/api-test/main.js)
