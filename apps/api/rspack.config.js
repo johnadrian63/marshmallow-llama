@@ -6,7 +6,16 @@ const isProd = process.env.NODE_ENV === 'production';
 module.exports = {
     output: {
         path: join(__dirname, '../../dist/apps/api'),
+        module: true,
+        chunkFormat: 'module',
+        library: {
+            type: 'module',
+        },
     },
+    experiments: {
+        outputModule: true,
+    },
+    externalsType: 'module', // Emits `import` instead of `require()` for @nestjs/*
     plugins: [
         new NxAppRspackPlugin({
             target: 'node',
@@ -18,7 +27,6 @@ module.exports = {
             outputHashing: 'none',
             generatePackageJson: isProd,
         }),
-        // Hooks into compilation.hooks.processAssets (Rspack-compatible)
         {
             apply(compiler) {
                 compiler.hooks.compilation.tap('StripTypesFromPackageJson', (compilation) => {
@@ -31,6 +39,8 @@ module.exports = {
                             const pkgAsset = assets['package.json'];
                             if (!pkgAsset) return;
                             const pkg = JSON.parse(pkgAsset.source().toString());
+                            // Ensure Node & Vercel treat dist/apps/api/main.js as an ES Module
+                            pkg.type = 'module';
                             for (const section of ['dependencies', 'devDependencies']) {
                                 if (!pkg[section]) continue;
                                 for (const dep of Object.keys(pkg[section])) {
