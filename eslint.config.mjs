@@ -33,7 +33,7 @@ const eslintConfig = [
                         },
                         {
                             sourceTag: "type:feature",
-                            onlyDependOnLibsWithTags: ["type:util"],
+                            onlyDependOnLibsWithTags: ["type:ui", "type:util"],
                         },
                         {
                             sourceTag: "type:ui",

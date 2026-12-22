@@ -6,5 +6,7 @@
     "javascript.preferences.quoteStyle": "double",
     "typescript.format.semicolons": "insert",
     "typescript.suggest.autoImports": true,
-    "javascript.suggest.autoImports": true
+    "javascript.suggest.autoImports": true,
+    "jest.autoRun": "off",
+    "jest.runMode": "on-demand"
 }

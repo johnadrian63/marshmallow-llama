@@ -13,7 +13,8 @@
         "moduleResolution": "bundler"
     },
     "include": [
-        "src/**/*.ts"
+        "src/**/*.ts",
+        "scripts/document-generator.ts"
     ],
     "exclude": [
         "jest.config.ts",

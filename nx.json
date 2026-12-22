@@ -70,6 +70,11 @@
         "@angular/build:unit-test": {
             "cache": true,
             "inputs": ["default", "^production"]
+        },
+        "@nx/js:tsc": {
+            "cache": true,
+            "dependsOn": ["^build"],
+            "inputs": ["production", "^production"]
         }
     },
     "generators": {
@@ -78,6 +83,13 @@
             "linter": "eslint",
             "style": "css",
             "unitTestRunner": "vitest-angular"
+        },
+        "@nx/angular:library": {
+            "linter": "eslint",
+            "unitTestRunner": "jest"
+        },
+        "@nx/angular:component": {
+            "style": "css"
         }
     }
 }

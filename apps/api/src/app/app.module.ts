@@ -1,13 +1,14 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { MongooseModule } from "@nestjs/mongoose";
+import { RouterModule } from "@nestjs/core";
 import { Connection } from "mongoose";
 
-import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
-import { SandboxModule } from "./sandbox/sandbox.module";
-import { ChatModule } from "./chat/chat.module";
-import { RouterModule } from "@nestjs/core";
+import { AppController } from "./app.controller";
+import { ChatModule } from "./features/chat/chat.module";
+import { SandboxModule } from "./features/sandbox/sandbox.module";
+import { AccountModule } from "./features/account/account.module";
 
 @Module({
     imports: [
@@ -38,11 +39,16 @@ import { RouterModule } from "@nestjs/core";
             }
         }),
         ChatModule,
+        AccountModule,
         SandboxModule,
         RouterModule.register([
             {
                 path: "chat",
                 module: ChatModule,
+            },
+            {
+                path: "account",
+                module: AccountModule,
             },
             {
                 path: "sandbox",

@@ -74,6 +74,13 @@
                     "NODE_OPTIONS": "--experimental-vm-modules"
                 }
             }
+        },
+        "generate-contracts": {
+            "executor": "nx:run-commands",
+            "options": {
+                "cwd": "apps/api",
+                "command": "node --env-file=.env scripts/model-generator.ts"
+            }
         }
     }
 }

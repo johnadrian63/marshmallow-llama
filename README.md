@@ -107,3 +107,12 @@ Join the Nx community:
 - [LinkedIn](https://www.linkedin.com/company/nrwl)
 - [YouTube](https://www.youtube.com/@nxdevtools)
 - [Blog](https://nx.dev/blog)
+
+
+## Notes
+- npx nx serve api --outputStyle=stream
+- npx nx run api:generate-contracts // generate dto and contracts for client to use
+- .vscode\settings.json
+    - remove this lines to enable automatic running of test every time there are changes in the coe
+    "jest.autoRun": "off",
+    "jest.runMode": "on-demand"
