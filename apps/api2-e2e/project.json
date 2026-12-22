@@ -1,0 +1,16 @@
+{
+    "name": "api2-e2e",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "projectType": "application",
+    "implicitDependencies": ["api2"],
+    "targets": {
+        "e2e": {
+            "command": "jest --passWithNoTests",
+            "outputs": ["{workspaceRoot}/coverage/{e2eProjectRoot}"],
+            "dependsOn": ["api2:build", "api2:serve"],
+            "options": {
+                "cwd": "apps/api2-e2e"
+            }
+        }
+    }
+}
