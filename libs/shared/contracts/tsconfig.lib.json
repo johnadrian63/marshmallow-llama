@@ -1,0 +1,17 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "rootDir": "../..",
+        "outDir": "../../../dist/out-tsc",
+        "declaration": true,
+        "types": ["node"],
+        "module": "nodenext"
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": [
+        "jest.config.ts",
+        "jest.config.cts",
+        "src/**/*.spec.ts",
+        "src/**/*.test.ts"
+    ]
+}

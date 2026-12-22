@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "importHelpers": true,
+        "isolatedModules": true,
+        "lib": ["es2022"],
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "noEmitOnError": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noUnusedLocals": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "target": "es2022",
+        "customConditions": ["@org/source"],
+        "noUncheckedSideEffectImports": false,
+        "types": ["*"],
+        "paths": {
+            "@org/feature-chat": ["./libs/main/feature-chat/src/index.ts"],
+            "@org/feature-auth": ["./libs/main/feature-auth/src/index.ts"],
+            "@org/ui": ["./libs/shared/ui/src/index.ts"],
+            "@org/util": ["./libs/shared/util/src/index.ts"],
+            "@org/contracts": ["./libs/shared/contracts/src/index.ts"]
+        }
+    }
+}
