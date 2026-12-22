@@ -3,7 +3,7 @@
     "compilerOptions": {
         "rootDir": "../..",
         "outDir": "../../dist/out-tsc",
-        "module": "esnext",
+        "module": "nodenext",
         "types": [
             "node"
         ],

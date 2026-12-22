@@ -2,9 +2,12 @@
     "extends": "./tsconfig.json",
     "compilerOptions": {
         "outDir": "../../dist/out-tsc",
-        "module": "commonjs",
+        "module": "nodenext",
         "moduleResolution": "bundler",
-        "types": ["jest", "node"]
+        "types": [
+            "jest",
+            "node"
+        ]
     },
     "include": [
         "jest.config.ts",
