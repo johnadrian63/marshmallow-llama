@@ -1,5 +1,6 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, ApiTags } from "@nestjs/swagger";
 
+@ApiTags("PetDto")
 export class PetDto {
     @ApiProperty({ type: String })
     public name!: string;
