@@ -5,7 +5,7 @@ const eslintConfig = [
     ...nx.configs["flat/typescript"],
     ...nx.configs["flat/javascript"],
     {
-        ignores: ["**/dist", "**/out-tsc"],
+        ignores: ["**/dist", "**/out-tsc", "**/vitest.config.*.timestamp*"],
     },
     {
         files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
@@ -22,14 +22,11 @@ const eslintConfig = [
                                 "type:util",
                                 "type:feature",
                                 "type:ui",
-                            ]
+                            ],
                         },
                         {
                             sourceTag: "type:util",
-                            onlyDependOnLibsWithTags: [
-                                "type:util",
-                                "type:ui",
-                            ]
+                            onlyDependOnLibsWithTags: ["type:util", "type:ui"],
                         },
                         {
                             sourceTag: "type:feature",
@@ -42,12 +39,18 @@ const eslintConfig = [
                         // Main scope
                         {
                             sourceTag: "scope:main",
-                            onlyDependOnLibsWithTags: ["scope:main", "scope:shared"],
+                            onlyDependOnLibsWithTags: [
+                                "scope:main",
+                                "scope:shared",
+                            ],
                         },
                         // API scope
                         {
                             sourceTag: "scope:api",
-                            onlyDependOnLibsWithTags: ["scope:api", "scope:shared"],
+                            onlyDependOnLibsWithTags: [
+                                "scope:api",
+                                "scope:shared",
+                            ],
                         },
                         // Shared scope
                         {
