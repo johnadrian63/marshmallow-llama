@@ -3,7 +3,10 @@ import { email, form, FormField, FormRoot, minLength, required, validate } from 
 import { RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { FormFieldValidatePipe } from "@org/ui";
+import { ICreateAccountDto } from "@org/contracts";
 import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
+
+import { IRegisterForm } from "./feature-auth-register.type";
 import { RegisterService } from "./feature-auth-register.service";
 
 @Component({
@@ -41,13 +44,15 @@ export class FeatureAuthRegister {
         });
         email(schemaPath.email, {
             message: "Enter a valid email address."
-        }); 
+        });
 
         required(schemaPath.password, {
             message: "Password is required."
         });
 
+        // password validation
         const PASSWORD_MIN_LENGTH = 8;
+
         minLength(schemaPath.password, PASSWORD_MIN_LENGTH, {
             message: `Password should not be less than ${PASSWORD_MIN_LENGTH} characters.`,
         });

@@ -9,7 +9,7 @@
  */
 
 
-export interface ICreateAccountDto { 
+export interface ICreateAccountDto {
     fullName: string;
     email: string;
     password: string;

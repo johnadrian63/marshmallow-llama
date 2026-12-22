@@ -13,6 +13,9 @@ async function bootstrap() {
     const globalPrefix = "api";
 
     app.setGlobalPrefix(globalPrefix);
+    app.enableCors({
+        origin: "*"
+    });
 
     const port = process.env.PORT || 3000;
 
