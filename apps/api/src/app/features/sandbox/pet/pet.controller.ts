@@ -1,10 +1,11 @@
 import { Controller, Inject, Post, Req } from "@nestjs/common";
-import { ApiOkResponse } from "@nestjs/swagger";
+import { ApiOkResponse, ApiTags } from "@nestjs/swagger";
 import type { Request } from "express";
 
 import { PetService } from "./pet.service.js";
 import { PetDto } from "./schema/pet.dto.js";
 
+@ApiTags("Pets")
 @Controller("pet")
 export class PetController {
     constructor(

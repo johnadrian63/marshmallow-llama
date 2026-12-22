@@ -6,10 +6,11 @@ import {
     Param,
     Post,
 } from "@nestjs/common";
-import { ApiBody } from "@nestjs/swagger";
+import { ApiBody, ApiTags } from "@nestjs/swagger";
 
 import { CreateAccountDto } from "./schema/account.dto.js";
 
+@ApiTags("Accounts")
 @Controller()
 export class AccountController {
     // constructor(private readonly accountService: AccountService) { }
