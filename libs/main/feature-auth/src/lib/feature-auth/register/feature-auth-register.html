@@ -58,7 +58,8 @@
 
                     <!-- Terms -->
                     <div class="flex items-start gap-2 pt-1">
-                        <input #terms id="accept-terms" type="checkbox" class="mt-0.5 h-3.5 w-3.5 accent-[#000080]" />
+                        <input [formField]="registerForm.terms" id="accept-terms" type="checkbox"
+                            class="mt-0.5 h-3.5 w-3.5 accent-[#000080]" />
                         <label for="accept-terms" class="text-xs leading-relaxed">
                             I agree to the
                             <a href="#" class="text-[#000080] underline">Terms of Service</a>
@@ -66,9 +67,12 @@
                             <a href="#" class="text-[#000080] underline">Privacy Policy</a>.
                         </label>
                     </div>
+                    <div>
+                        <lib-form-field-validate [field]="registerForm.terms()"></lib-form-field-validate>
+                    </div>
 
                     <!-- Register Button -->
-                    <button [disabled]="!terms.checked" type="submit" class="classic-button w-full">
+                    <button type="submit" class="classic-button w-full">
                         @if (isLoading()) {
                         Registering...
                         } @else {

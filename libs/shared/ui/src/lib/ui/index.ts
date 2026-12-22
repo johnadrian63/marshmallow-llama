@@ -1,1 +1,1 @@
-export * from "./form-field-validate/form-field-validate.pipe";
+export * from "./form-field-validate";
