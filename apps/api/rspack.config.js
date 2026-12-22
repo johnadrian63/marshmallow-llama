@@ -1,21 +1,20 @@
 const { NxAppRspackPlugin } = require('@nx/rspack/app-plugin');
+const { BannerPlugin } = require('@rspack/core');
 const { join } = require('path');
 
 const isProd = process.env.NODE_ENV === 'production';
 
 module.exports = {
+    target: 'node',
     output: {
         path: join(__dirname, '../../dist/apps/api'),
         module: true,
         chunkFormat: 'module',
-        library: {
-            type: 'module',
-        },
     },
     experiments: {
         outputModule: true,
     },
-    externalsType: 'module', // Emits `import` instead of `require()` for @nestjs/*
+    externalsType: 'module',
     plugins: [
         new NxAppRspackPlugin({
             target: 'node',
@@ -27,8 +26,18 @@ module.exports = {
             outputHashing: 'none',
             generatePackageJson: isProd,
         }),
+        // Injects `require` into ESM scope so any CommonJS helper or CJS dependency works inside main.js
+        new BannerPlugin({
+            banner: `import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);`,
+            raw: true,
+            entryOnly: true,
+        }),
         {
             apply(compiler) {
+                // Override NxAppRspackPlugin's default CommonJS library output
+                compiler.options.output.library = { type: 'module' };
+                compiler.options.externalsType = 'module';
+
                 compiler.hooks.compilation.tap('StripTypesFromPackageJson', (compilation) => {
                     compilation.hooks.processAssets.tap(
                         {
@@ -39,7 +48,6 @@ module.exports = {
                             const pkgAsset = assets['package.json'];
                             if (!pkgAsset) return;
                             const pkg = JSON.parse(pkgAsset.source().toString());
-                            // Ensure Node & Vercel treat dist/apps/api/main.js as an ES Module
                             pkg.type = 'module';
                             for (const section of ['dependencies', 'devDependencies']) {
                                 if (!pkg[section]) continue;
