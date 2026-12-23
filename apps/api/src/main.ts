@@ -5,12 +5,13 @@
 
 import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
+import { NestNodeApplication, NodeAdapter } from "@nestjs/platform-node";
 
 import { AppModule } from "./app/app.module.js";
 import { createDocument } from "./scripts/document-generator.js";
 
 async function bootstrap() {
-    const app = await NestFactory.create(AppModule);
+    const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter());
     const globalPrefix = "api";
 
     app.setGlobalPrefix(globalPrefix);
