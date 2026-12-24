@@ -9,6 +9,7 @@ import { LoggerMiddleware } from "./middleware/logger.middleware.js";
 import { InterceptorModule } from "./interceptor/interceptor.module.js";
 import { ExceptionFilterModule } from "./exception-filter/exception.filter.module.js";
 import { RequestResponseModule } from "./request-response/request.response.module.js";
+import { CustomDecoratorModule } from "./custom-decorator/custom.decorator.module.js";
 
 @Module({
     imports: [
@@ -17,6 +18,7 @@ import { RequestResponseModule } from "./request-response/request.response.modul
         PipeModule,
         GuardModule,
         InterceptorModule,
+        CustomDecoratorModule,
         RouterModule.register([
             {
                 path: "request-response",
@@ -37,6 +39,10 @@ import { RequestResponseModule } from "./request-response/request.response.modul
             {
                 path: "interceptor",
                 module: InterceptorModule,
+            },
+            {
+                path: "custom-decorator",
+                module: CustomDecoratorModule,
             },
         ])
     ],
