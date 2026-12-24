@@ -6,6 +6,7 @@ import { PipeModule } from "./pipe/pipe.module.js";
 import { AppController } from "./app.controller.js";
 import { GuardModule } from "./guard/guard.module.js";
 import { LoggerMiddleware } from "./middleware/logger.middleware.js";
+import { InterceptorModule } from "./interceptor/interceptor.module.js";
 import { ExceptionFilterModule } from "./exception-filter/exception.filter.module.js";
 import { RequestResponseModule } from "./request-response/request.response.module.js";
 
@@ -15,6 +16,7 @@ import { RequestResponseModule } from "./request-response/request.response.modul
         ExceptionFilterModule,
         PipeModule,
         GuardModule,
+        InterceptorModule,
         RouterModule.register([
             {
                 path: "request-response",
@@ -31,6 +33,10 @@ import { RequestResponseModule } from "./request-response/request.response.modul
             {
                 path: "guard",
                 module: GuardModule,
+            },
+            {
+                path: "interceptor",
+                module: InterceptorModule,
             },
         ])
     ],
