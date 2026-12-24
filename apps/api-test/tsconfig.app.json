@@ -1,15 +1,20 @@
 {
     "extends": "./tsconfig.json",
     "compilerOptions": {
+        "rootDir": "../..",
         "outDir": "../../dist/out-tsc",
         "module": "nodenext",
-        "types": ["node"],
+        "types": [
+            "node"
+        ],
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "target": "es2021",
         "moduleResolution": "nodenext"
     },
-    "include": ["src/**/*.ts"],
+    "include": [
+        "src/**/*.ts"
+    ],
     "exclude": [
         "jest.config.ts",
         "jest.config.cts",

@@ -11,6 +11,7 @@ import { CustomProviderModule } from "./custom-provider/custom.provider.module.j
 import { ExceptionFilterModule } from "./exception-filter/exception.filter.module.js";
 import { RequestResponseModule } from "./request-response/request.response.module.js";
 import { CustomDecoratorModule } from "./custom-decorator/custom.decorator.module.js";
+import { MyMailModule } from "./my-mail/my.mail.module.js";
 
 @Module({
     imports: [
@@ -21,6 +22,7 @@ import { CustomDecoratorModule } from "./custom-decorator/custom.decorator.modul
         InterceptorModule,
         CustomDecoratorModule,
         CustomProviderModule,
+        MyMailModule,
         RouterModule.register([
             {
                 path: "request-response",
@@ -49,6 +51,10 @@ import { CustomDecoratorModule } from "./custom-decorator/custom.decorator.modul
             {
                 path: "custom-provider",
                 module: CustomProviderModule,
+            },
+            {
+                path: "my-mail",
+                module: MyMailModule,
             },
         ])
     ],
