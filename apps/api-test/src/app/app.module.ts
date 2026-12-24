@@ -7,6 +7,7 @@ import { AppController } from "./app.controller.js";
 import { GuardModule } from "./guard/guard.module.js";
 import { LoggerMiddleware } from "./middleware/logger.middleware.js";
 import { InterceptorModule } from "./interceptor/interceptor.module.js";
+import { CustomProviderModule } from "./custom-provider/custom.provider.module.js";
 import { ExceptionFilterModule } from "./exception-filter/exception.filter.module.js";
 import { RequestResponseModule } from "./request-response/request.response.module.js";
 import { CustomDecoratorModule } from "./custom-decorator/custom.decorator.module.js";
@@ -19,6 +20,7 @@ import { CustomDecoratorModule } from "./custom-decorator/custom.decorator.modul
         GuardModule,
         InterceptorModule,
         CustomDecoratorModule,
+        CustomProviderModule,
         RouterModule.register([
             {
                 path: "request-response",
@@ -43,6 +45,10 @@ import { CustomDecoratorModule } from "./custom-decorator/custom.decorator.modul
             {
                 path: "custom-decorator",
                 module: CustomDecoratorModule,
+            },
+            {
+                path: "custom-provider",
+                module: CustomProviderModule,
             },
         ])
     ],
