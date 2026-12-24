@@ -4,7 +4,7 @@ import { CustomHttpException } from "./custom/custom.http.exception.js";
 import { HttpExceptionFilter } from "./filter/http.exception.filter.js";
 
 @Controller()
-@UseFilters(new HttpExceptionFilter())
+@UseFilters(HttpExceptionFilter) // Note: can pass a class instance or just the class
 export class ExceptionFilterController {
     @Post("response-string")
     public responseString() {
@@ -13,14 +13,16 @@ export class ExceptionFilterController {
 
     @Post("response-object")
     public responseObject() {
-        throw new HttpException([
-            {
-                keys: [
-                    "ERROR_EMAIL_INVALID",
-                    "ERROR_PHONE_INVALID",
-                ]
-            }
-        ], HttpStatus.CONFLICT);
+        throw new HttpException({
+            message: [
+                {
+                    keys: [
+                        "ERROR_EMAIL_INVALID",
+                        "ERROR_PHONE_INVALID",
+                    ]
+                }
+            ]
+        }, HttpStatus.CONFLICT);
     }
 
     @Post("log-cause")

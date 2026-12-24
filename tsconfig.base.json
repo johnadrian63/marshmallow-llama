@@ -9,7 +9,7 @@
         "noFallthroughCasesInSwitch": true,
         "noImplicitOverride": true,
         "noImplicitReturns": true,
-        "noUnusedLocals": true,
+        "noUnusedLocals": false, // turn on when you want unused imports to cause build failure
         "skipLibCheck": true,
         "strict": true,
         "target": "es2022",

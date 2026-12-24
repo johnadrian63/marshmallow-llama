@@ -15,7 +15,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
                 statusCode: status,
                 timestamp: new Date().toString(),
                 path: request.url,
-                message: exceptionResponse
+                ...typeof exceptionResponse === "object" ? exceptionResponse : { message: exceptionResponse }
             });
     }
 }
