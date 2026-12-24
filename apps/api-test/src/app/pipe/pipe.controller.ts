@@ -1,8 +1,6 @@
 import { Body, Controller, Get, HttpStatus, Param, ParseIntPipe, ParseUUIDPipe, Post, Query, UseFilters } from "@nestjs/common";
 
-import { ZodValidationPipe } from "./custom/zod.validation.pipe.js";
 import { CustomValidationPipe } from "./custom/custom.validation.pipe.js";
-import { type CreateUserDto, createUserSchema } from "./schema/create.user.dto.js";
 import { HttpExceptionFilter } from "../exception-filter/filter/http.exception.filter.js";
 
 @Controller()
@@ -36,10 +34,5 @@ export class PipeController {
     @UseFilters(HttpExceptionFilter)
     public customPipe(@Body(new CustomValidationPipe()) data: any) {
         return "CustomValidationPipe";
-    }
-
-    @Post("zod")
-    public zodValidation(@Body(new ZodValidationPipe(createUserSchema)) param: CreateUserDto) {
-        return "ZodValidationPipe";
     }
 }

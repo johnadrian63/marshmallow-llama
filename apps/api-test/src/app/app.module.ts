@@ -4,6 +4,7 @@ import { RouterModule } from "@nestjs/core";
 import { AppService } from "./app.service.js";
 import { PipeModule } from "./pipe/pipe.module.js";
 import { AppController } from "./app.controller.js";
+import { GuardModule } from "./guard/guard.module.js";
 import { LoggerMiddleware } from "./middleware/logger.middleware.js";
 import { ExceptionFilterModule } from "./exception-filter/exception.filter.module.js";
 import { RequestResponseModule } from "./request-response/request.response.module.js";
@@ -13,6 +14,7 @@ import { RequestResponseModule } from "./request-response/request.response.modul
         RequestResponseModule,
         ExceptionFilterModule,
         PipeModule,
+        GuardModule,
         RouterModule.register([
             {
                 path: "request-response",
@@ -26,6 +28,10 @@ import { RequestResponseModule } from "./request-response/request.response.modul
                 path: "pipe",
                 module: PipeModule
             },
+            {
+                path: "guard",
+                module: GuardModule,
+            },
         ])
     ],
     controllers: [AppController],
@@ -33,8 +39,7 @@ import { RequestResponseModule } from "./request-response/request.response.modul
 })
 export class AppModule implements NestModule {
     configure(consumer: MiddlewareConsumer) {
-        consumer
-            .apply(LoggerMiddleware)
+        consumer.apply(LoggerMiddleware)
             .forRoutes("query");
     }
 }
