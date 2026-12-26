@@ -67,7 +67,8 @@
                 "apps/api2-e2e/**/*",
                 "apps/api-test-e2e/**/*",
                 "apps/api-e2e/**/*",
-                "apps/notes-api-e2e/**/*"
+                "apps/notes-api-e2e/**/*",
+                "apps/mongodb-api-e2e/**/*"
             ]
         },
         {

@@ -1,0 +1,16 @@
+{
+    "name": "mongodb-api-e2e",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "projectType": "application",
+    "implicitDependencies": ["mongodb-api"],
+    "targets": {
+        "e2e": {
+            "command": "jest --passWithNoTests",
+            "outputs": ["{workspaceRoot}/coverage/{e2eProjectRoot}"],
+            "dependsOn": ["mongodb-api:build", "mongodb-api:serve"],
+            "options": {
+                "cwd": "apps/mongodb-api-e2e"
+            }
+        }
+    }
+}

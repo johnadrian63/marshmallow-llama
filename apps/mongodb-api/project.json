@@ -1,0 +1,105 @@
+{
+    "name": "mongodb-api",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "apps/mongodb-api/src",
+    "projectType": "application",
+    "tags": [
+        "npm:private",
+        "type:app",
+        "scope:mongodb-api"
+    ],
+    "targets": {
+        "prune-lockfile": {
+            "dependsOn": [
+                "build"
+            ],
+            "cache": true,
+            "executor": "@nx/js:prune-lockfile",
+            "outputs": [
+                "{workspaceRoot}/dist/apps/mongodb-api/package.json",
+                "{workspaceRoot}/dist/apps/mongodb-api/package-lock.json"
+            ],
+            "options": {
+                "buildTarget": "build"
+            }
+        },
+        "copy-workspace-modules": {
+            "dependsOn": [
+                "build"
+            ],
+            "cache": true,
+            "outputs": [
+                "{workspaceRoot}/dist/apps/mongodb-api/workspace_modules"
+            ],
+            "executor": "@nx/js:copy-workspace-modules",
+            "options": {
+                "buildTarget": "build"
+            }
+        },
+        "prune": {
+            "dependsOn": [
+                "prune-lockfile",
+                "copy-workspace-modules"
+            ],
+            "executor": "nx:noop"
+        },
+        "serve": {
+            "continuous": true,
+            "executor": "@nx/js:node",
+            "defaultConfiguration": "development",
+            "dependsOn": [
+                "build"
+            ],
+            "readyWhen": {
+                "signal": true
+            },
+            "options": {
+                "buildTarget": "mongodb-api:build",
+                "runBuildTargetDependencies": false
+            },
+            "configurations": {
+                "development": {
+                    "buildTarget": "mongodb-api:build:development"
+                },
+                "production": {
+                    "buildTarget": "mongodb-api:build:production"
+                }
+            }
+        },
+        "test": {
+            "options": {
+                "passWithNoTests": true,
+                "env": {
+                    "...": true,
+                    "NODE_OPTIONS": "--experimental-vm-modules"
+                }
+            }
+        },
+        "build": {
+            "executor": "@nx/esbuild:esbuild",
+            "outputs": [
+                "{options.outputPath}"
+            ],
+            "defaultConfiguration": "production",
+            "options": {
+                "main": "apps/mongodb-api/src/main.ts",
+                "outputPath": "dist/apps/mongodb-api",
+                "outputFileName": "main.js",
+                "tsConfig": "apps/mongodb-api/tsconfig.app.json",
+                "platform": "node",
+                "format": [
+                    "esm"
+                ],
+                "assets": []
+            },
+            "configurations": {
+                "development": {
+                    "minify": false
+                },
+                "production": {
+                    "minify": true
+                }
+            }
+        }
+    }
+}
