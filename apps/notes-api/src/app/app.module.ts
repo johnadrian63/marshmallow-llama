@@ -1,15 +1,19 @@
-import { APP_PIPE } from "@nestjs/core";
+import { APP_GUARD, APP_PIPE } from "@nestjs/core";
 import { DrizzleModule } from "@nestjs/drizzle";
 import { createObserveModule } from "@nestjs/observe";
 import { AuthenticationModule } from "@nestjs/authentication";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
+import { minutes, ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { drizzle } from "drizzle-orm/node-postgres";
+import { normalize } from "node:path";
 
 import { Env, envSchema } from "../config.js";
 import { AppController } from "./app.controller.js";
+import { AuthModule } from "../auth/auth.module.js";
 import { NotesModule } from "../notes/notes.module.js";
 import { UsersModule } from "../users/users.module.js";
+import { accountEmail } from "../auth/account-email.js";
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -43,15 +47,30 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
                 }
             })
         }),
+        ThrottlerModule.forRoot([
+            { name: "default", ttl: minutes(1), limit: 100 },
+            {
+                name: "account",
+                ttl: minutes(15),
+                limit: 5,
+                skipIf: (context) => !accountEmail(context.switchToHttp().getRequest()),
+                getTracker: (req) => `${accountEmail(req)}|${normalize(req.ip)}`,
+            }
+        ]),
         NotesModule,
         UsersModule,
-        NotesModule
+        NotesModule,
+        AuthModule,
     ],
     controllers: [AppController],
     providers: [
         {
             provide: APP_PIPE,
             useClass: StandardSchemaValidationPipe,
+        },
+        {
+            provide: APP_GUARD,
+            useClass: ThrottlerGuard,
         }
     ],
 })

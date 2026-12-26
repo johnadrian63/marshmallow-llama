@@ -1,9 +1,4 @@
-/**
- * This is not a production server yet!
- * This is only a minimal backend to get started.
- */
-
-import { Logger } from "@nestjs/common";
+import { Logger, ConsoleLogger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { ConfigService } from "@nestjs/config";
 import { NodeAdapter, type NestNodeApplication } from "@nestjs/platform-node";
@@ -12,18 +7,27 @@ import { type Env } from "./config.js";
 import { AppModule, ObserveInstrument } from "./app/app.module.js";
 
 async function bootstrap() {
+    const production = process.env.NODE_ENV === "production";
     const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter(), {
-        instrument: ObserveInstrument
+        instrument: ObserveInstrument,
+        logger: new ConsoleLogger({
+            json: production,
+            redact: ["password", "authorization", "accessToken", "refreshToken"]
+        }),
     });
 
     const globalPrefix = "api";
 
     app.setGlobalPrefix(globalPrefix);
+    app.useSecurityHeaders();
     app.enableShutdownHooks();
 
     const port = process.env.PORT || 3000;
     const config = app.get<ConfigService<Env, true>>(ConfigService);
 
+    app.enableCors({
+        origin: config.get("CORS_ORIGINS", { infer: true })
+    });
     await app.listen(config.get("PORT", { infer: true }));
 
     // Set when Nx waits for this server to be ready

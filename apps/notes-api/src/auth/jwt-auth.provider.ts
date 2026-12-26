@@ -7,7 +7,7 @@ import { UsersRepository } from "../users/users.repository.js";
 @Injectable()
 export class JwtAuth extends JwtBearerProvider<User> {
     constructor(
-        @Inject() private readonly usersRepository: UsersRepository,
+        @Inject(UsersRepository) private readonly usersRepository: UsersRepository,
         @Inject(AuthenticationRegistry) registry: AuthenticationRegistry
     ) {
         super({ realm: "notes" });
