@@ -2,8 +2,10 @@ import { Controller, Get, Inject } from "@nestjs/common";
 import { HealthCheck, HealthCheckService } from "@nestjs/terminus";
 
 import { DatabaseHealthIndicator } from "./database.health.js";
+import { Public } from "@nestjs/authentication";
 
-@Controller()
+@Public()
+@Controller("health")
 export class HealthController {
     constructor(
         @Inject(HealthCheckService) private readonly health: HealthCheckService,
