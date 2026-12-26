@@ -14,6 +14,7 @@ import { AuthModule } from "../auth/auth.module.js";
 import { NotesModule } from "../notes/notes.module.js";
 import { UsersModule } from "../users/users.module.js";
 import { accountEmail } from "../auth/account-email.js";
+import { HealthModule } from "../health/health.module.js";
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -61,6 +62,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         UsersModule,
         NotesModule,
         AuthModule,
+        HealthModule,
     ],
     controllers: [AppController],
     providers: [
