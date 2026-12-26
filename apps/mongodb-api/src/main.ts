@@ -5,14 +5,26 @@
 
 import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
+import { type NestNodeApplication, NodeAdapter } from "@nestjs/platform-node";
+
 import { AppModule } from "./app/app.module.js";
+import { ConfigService } from "@nestjs/config";
+import { Env } from "./config.js";
 
 async function bootstrap() {
-    const app = await NestFactory.create(AppModule);
+    const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter());
+    const config = app.get<ConfigService<Env, true>>(ConfigService);
+
     const globalPrefix = "api";
+
     app.setGlobalPrefix(globalPrefix);
-    const port = process.env.PORT || 3000;
+
+    const port = config.get("PORT", { infer: true });
+
+    app.enableShutdownHooks();
+
     await app.listen(port);
+
     // Set when Nx waits for this server to be ready
     if (process.env.NX_READY_SIGNAL_SOCKET) {
         try {
