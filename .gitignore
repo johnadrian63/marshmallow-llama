@@ -56,3 +56,6 @@ __screenshots__/
 /apps/api/.env*
 vitest.config.*.timestamp*
 .vitest
+
+# NestJS Observe key pair
+.env

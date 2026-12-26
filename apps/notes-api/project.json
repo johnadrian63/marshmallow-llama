@@ -1,0 +1,105 @@
+{
+    "name": "notes-api",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "apps/notes-api/src",
+    "projectType": "application",
+    "tags": [
+        "npm:private",
+        "type:app",
+        "scope:notes-api"
+    ],
+    "targets": {
+        "prune-lockfile": {
+            "dependsOn": [
+                "build"
+            ],
+            "cache": true,
+            "executor": "@nx/js:prune-lockfile",
+            "outputs": [
+                "{workspaceRoot}/dist/apps/notes-api/package.json",
+                "{workspaceRoot}/dist/apps/notes-api/package-lock.json"
+            ],
+            "options": {
+                "buildTarget": "build"
+            }
+        },
+        "copy-workspace-modules": {
+            "dependsOn": [
+                "build"
+            ],
+            "cache": true,
+            "outputs": [
+                "{workspaceRoot}/dist/apps/notes-api/workspace_modules"
+            ],
+            "executor": "@nx/js:copy-workspace-modules",
+            "options": {
+                "buildTarget": "build"
+            }
+        },
+        "prune": {
+            "dependsOn": [
+                "prune-lockfile",
+                "copy-workspace-modules"
+            ],
+            "executor": "nx:noop"
+        },
+        "serve": {
+            "continuous": true,
+            "executor": "@nx/js:node",
+            "defaultConfiguration": "development",
+            "dependsOn": [
+                "build"
+            ],
+            "readyWhen": {
+                "signal": true
+            },
+            "options": {
+                "buildTarget": "notes-api:build",
+                "runBuildTargetDependencies": false
+            },
+            "configurations": {
+                "development": {
+                    "buildTarget": "notes-api:build:development"
+                },
+                "production": {
+                    "buildTarget": "notes-api:build:production"
+                }
+            }
+        },
+        "test": {
+            "options": {
+                "passWithNoTests": true,
+                "env": {
+                    "...": true,
+                    "NODE_OPTIONS": "--experimental-vm-modules"
+                }
+            }
+        },
+        "build": {
+            "executor": "@nx/esbuild:esbuild",
+            "outputs": [
+                "{options.outputPath}"
+            ],
+            "defaultConfiguration": "production",
+            "options": {
+                "main": "apps/notes-api/src/main.ts",
+                "outputPath": "dist/apps/notes-api",
+                "outputFileName": "main.js",
+                "tsConfig": "apps/notes-api/tsconfig.app.json",
+                "platform": "node",
+                "format": [
+                    "esm"
+                ],
+                "assets": []
+            },
+            "configurations": {
+                "development": {
+                    "minify": false
+                },
+                "production": {
+                    "minify": true
+                }
+            }
+        }
+    }
+}
