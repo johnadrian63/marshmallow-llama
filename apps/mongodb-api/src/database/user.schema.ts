@@ -9,10 +9,10 @@ export type UserDocument = HydratedDocument<User>;
     },
 })
 export class User {
-    @Prop({ type: String })
+    @Prop({ type: String, required: true, unique: true, trim: true, lowercase: true })
     public email!: string;
 
-    @Prop({ type: String })
+    @Prop({ type: String, required: true })
     public passwordHash!: string;
 
     public createdAt!: Date;

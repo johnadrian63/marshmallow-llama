@@ -2,44 +2,51 @@ import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import { TUser } from "./user.js";
 import { User, UserDocument } from "../../database/user.schema.js";
-import { User as TUser } from "./user.js";
-import { SignUpDto } from "../auth/auth.schema.js";
+
+export interface UserCredentials {
+    user: TUser;
+    passwordHash: string;
+}
 
 @Injectable()
 export class UsersRepository {
     constructor(
-        @InjectModel(User.name) private readonly userModel: Model<User>
+        @InjectModel(User.name) private readonly userModel: Model<UserDocument>
     ) { }
 
-    public async create(email: string, password: string): Promise<UserDocument> {
-        const request = new this.userModel({
-            email,
-            passwordHash: password
+    public async create(email: string, passwordHash: string): Promise<TUser> {
+        const result = await this.userModel.create({
+            email: normalize(email),
+            passwordHash
         });
 
-        return await request.save();
+        return toUser(result);
     }
 
-    public async findById(id: string): Promise<UserDocument | null> {
-        return await this.userModel.findById(id).exec();
+    public async findById(id: string): Promise<TUser | null> {
+        const result = await this.userModel.findById(id).lean();
+
+        return result ? toUser(result) : null;
     }
 
-    public async findCredentials(email: string): Promise<{ user: TUser, passwordHash: string; } | null> {
-        const row1 = await this.userModel.find({ email });
-        const row = await this.userModel.findOne({ email });
+    public async findCredentials(email: string): Promise<UserCredentials | null> {
+        const row = await this.userModel.findOne({ email }).lean();
 
-        console.log(row1);
-        if (!row) {
-            return null;
-        }
-
-        const { passwordHash, ...user } = row;
-
-        return { user, passwordHash };
+        return row ? { user: toUser(row), passwordHash: row?.passwordHash, } : null;
     }
 
     public async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
-        await this.userModel.findByIdAndUpdate(id, { passwordHash: passwordHash });
+        await this.userModel.findByIdAndUpdate(id, { passwordHash });
     }
 }
+
+const normalize = (email: string) => email.trim().normalize("NFC").toLocaleLowerCase();
+const toUser = ({ _id, email, createdAt }: UserDocument): TUser => {
+    return {
+        id: _id.toString(),
+        email,
+        createdAt,
+    };
+};

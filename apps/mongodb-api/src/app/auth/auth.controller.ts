@@ -1,5 +1,5 @@
 import { Public, TokenService } from "@nestjs/authentication";
-import { Body, Controller, HttpCode, Inject, Post, UnauthorizedException } from "@nestjs/common";
+import { BadRequestException, Body, ConflictException, Controller, HttpCode, Inject, Post, UnauthorizedException } from "@nestjs/common";
 
 import { CredentialsService } from "./credentials.service.js";
 import { type SignInDto, signInSchema, type SignUpDto, signUpSchema } from "./auth.schema.js";
@@ -14,9 +14,20 @@ export class AuthController {
 
     @Post("sign-up")
     public async register(@Body({ schema: signUpSchema }) body: SignUpDto) {
-        const user = await this.credentialsService.register(body.email, body.password);
+        try {
 
-        return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
+            const user = await this.credentialsService.register(body.email, body.password);
+
+            console.log(user, "<<<");
+
+            return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
+        } catch (error: any) {
+            if (error.code === 11000) {
+                throw new ConflictException("Email already registered");
+            }
+
+            throw new BadRequestException();
+        }
     }
 
     @Post("token")
