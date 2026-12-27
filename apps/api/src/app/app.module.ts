@@ -1,27 +1,32 @@
-import { Module } from "@nestjs/common";
-import { ConfigModule, ConfigService } from "@nestjs/config";
+import { APP_PIPE, APP_GUARD } from "@nestjs/core";
 import { MongooseModule } from "@nestjs/mongoose";
-import { RouterModule } from "@nestjs/core";
+import { ConfigModule, ConfigService } from "@nestjs/config";
+import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
+import { ThrottlerModule, minutes, normalizeIp, ThrottlerGuard } from "@nestjs/throttler";
+import { AuthenticationModule } from "@nestjs/authentication";
 import { Connection } from "mongoose";
 
-import { AppService } from "./app.service.js";
+import { envSchema, Env } from "../config.js";
 import { AppController } from "./app.controller.js";
 import { ChatModule } from "./features/chat/chat.module.js";
 import { AuthModule } from "./features/auth/auth.module.js";
-import { SandboxModule } from "./features/sandbox/sandbox.module.js";
-import { AccountModule } from "./features/account/account.module.js";
+import { UsersModule } from "./features/users/users.module.js";
+import { accountEmail } from "./features/auth/account-email.js";
 
+import { SandboxModule } from "./features/sandbox/sandbox.module.js";
 @Module({
     imports: [
         ConfigModule.forRoot({
+            isGlobal: true,
+            validationSchema: envSchema,
             envFilePath: ".env",
         }),
         MongooseModule.forRootAsync({
             imports: [ConfigModule],
             inject: [ConfigService],
-            useFactory: async (configService: ConfigService) => {
+            useFactory: async (configService: ConfigService<Env, true>) => {
                 return {
-                    uri: configService.get<string>("MONGODB_URI"),
+                    uri: configService.get("MONGODB_URI", { infer: true }),
                     waitForModelInit: true,
                     onConnectionCreate: (connection: Connection) => {
                         connection.on("connected", () => {
@@ -39,30 +44,50 @@ import { AccountModule } from "./features/account/account.module.js";
                 };
             }
         }),
-        ChatModule,
-        AccountModule,
-        SandboxModule,
+        AuthenticationModule.forRootAsync({
+            inject: [ConfigService],
+            useFactory: (config: ConfigService<Env, true>) => ({
+                accessToken: {
+                    key: config.get("JWT_SECRET"),
+                    issuer: "mongodb-api",
+                    audience: "mongodb-api",
+                    ttl: "15m",
+                },
+                refreshToken: {
+                    ttl: "30d",
+                    absoluteTtl: "90d",
+                }
+            })
+        }),
+        ThrottlerModule.forRoot([
+            {
+                name: "default",
+                ttl: minutes(1),
+                limit: 100,
+            },
+            {
+                name: "user",
+                ttl: minutes(5),
+                limit: 5,
+                skipIf: (context) => !accountEmail(context.switchToHttp().getRequest()),
+                getTracker: (req) => `${accountEmail(req)}|${normalizeIp(req.ip)}`,
+            }
+        ]),
         AuthModule,
-        RouterModule.register([
-            {
-                path: "chat",
-                module: ChatModule,
-            },
-            {
-                path: "account",
-                module: AccountModule,
-            },
-            {
-                path: "auth",
-                module: AuthModule,
-            },
-            {
-                path: "sandbox",
-                module: SandboxModule,
-            },
-        ])
+        UsersModule,
+        ChatModule,
+        SandboxModule,
     ],
     controllers: [AppController],
-    providers: [AppService],
+    providers: [
+        {
+            provide: APP_PIPE,
+            useClass: StandardSchemaValidationPipe,
+        },
+        {
+            provide: APP_GUARD,
+            useClass: ThrottlerGuard,
+        }
+    ],
 })
 export class AppModule { }

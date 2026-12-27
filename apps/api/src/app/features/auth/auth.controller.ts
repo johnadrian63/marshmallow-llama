@@ -1,37 +1,60 @@
-import {
-    Controller,
-    Get,
-    Inject,
-    Param,
-    Post,
-    Req,
-} from "@nestjs/common";
-import { ApiBody, ApiTags } from "@nestjs/swagger";
-import type { Request } from "express";
+import { Public, TokenService } from "@nestjs/authentication";
+import { hours, minutes, SkipThrottle, Throttle } from "@nestjs/throttler";
+import { BadRequestException, Body, ConflictException, Controller, HttpCode, Inject, Post, UnauthorizedException } from "@nestjs/common";
 
-import { AccountService } from "../account/account.service.js";
-import { CreateAccountDto } from "../account/schema/create.account.dto.js";
+import { CredentialsService } from "./credentials.service.js";
+import { type RefreshTokenDto, refreshTokenSchema, type SignInDto, signInSchema, type SignUpDto, signUpSchema } from "./auth.schema.js";
 
-@ApiTags("Auth")
-@Controller()
+@Public()
+@Controller("auth")
 export class AuthController {
     constructor(
-        @Inject(AccountService) private readonly accountService: AccountService
+        @Inject(CredentialsService) private readonly credentialsService: CredentialsService,
+        @Inject(TokenService) private readonly tokenService: TokenService,
     ) { }
 
-    @ApiBody({
-        type: CreateAccountDto
+    @SkipThrottle({ account: true })
+    @Throttle({ default: { limit: 10, ttl: hours(1) } })
+    @Post("sign-up")
+    public async register(@Body({ schema: signUpSchema }) body: SignUpDto) {
+        try {
+            const user = await this.credentialsService.register(body.email, body.password);
+
+            return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
+        } catch (error: any) {
+            if (error.code === 11000) {
+                throw new ConflictException("Email already registered");
+            }
+
+            throw new BadRequestException();
+        }
+    }
+
+    @Throttle({
+        default: { limit: 30, ttl: minutes(15) },
+        user: { limit: 5, ttl: minutes(15) }
     })
-    @Post("register")
-    create(@Req() request: Request<null, null, CreateAccountDto>) {
-        return this.accountService.createAccount(request.body);
+    @Post("token")
+    @HttpCode(200)
+    public async login(@Body({ schema: signInSchema }) body: SignInDto) {
+        const user = await this.credentialsService.verify(body.email, body.password);
+
+        if (!user) {
+            throw new UnauthorizedException("Invalid email or password");
+        }
+
+        return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
     }
 
-    @Get(":userId")
-    findOne(@Param("userId") userId: string) {
-
-        return userId;
-        // return this.accountService.findOne(id);
+    @Post("token/refresh")
+    @HttpCode(200)
+    public async refresh(@Body({ schema: refreshTokenSchema }) body: RefreshTokenDto) {
+        return await this.tokenService.refresh(body.refreshToken);
     }
 
+    @Post("token/revoke")
+    @HttpCode(204)
+    public async revoke(@Body({ schema: refreshTokenSchema }) body: RefreshTokenDto) {
+        await this.tokenService.revoke(body.refreshToken);
+    }
 }
