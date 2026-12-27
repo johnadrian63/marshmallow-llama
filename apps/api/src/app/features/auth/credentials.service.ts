@@ -11,8 +11,12 @@ export class CredentialsService {
         @Inject(PasswordHasher) private readonly passwordHasher: PasswordHasher,
     ) { }
 
-    public async register(email: string, password: string): Promise<TUser> {
-        return await this.usersRepository.create(email, await this.passwordHasher.hash(password));
+    public async register(
+        fullName: string,
+        email: string,
+        password: string
+    ): Promise<TUser> {
+        return await this.usersRepository.create(fullName, email, await this.passwordHasher.hash(password));
     }
 
     public async verify(email: string, password: string): Promise<TUser | null> {

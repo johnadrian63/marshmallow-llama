@@ -1,8 +1,10 @@
 import { Public, TokenService } from "@nestjs/authentication";
 import { hours, minutes, SkipThrottle, Throttle } from "@nestjs/throttler";
-import { BadRequestException, Body, ConflictException, Controller, HttpCode, Inject, Post, UnauthorizedException } from "@nestjs/common";
+import { BadRequestException, Body, ConflictException, Controller, HttpCode, Inject, Post, UnauthorizedException, UseFilters, UsePipes } from "@nestjs/common";
 
 import { CredentialsService } from "./credentials.service.js";
+import { DataValidationPipe } from "../shared/pipes/data.validation.pipe.js";
+import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
 import { type RefreshTokenDto, refreshTokenSchema, type SignInDto, signInSchema, type SignUpDto, signUpSchema } from "./auth.schema.js";
 
 @Public()
@@ -15,15 +17,17 @@ export class AuthController {
 
     @SkipThrottle({ account: true })
     @Throttle({ default: { limit: 10, ttl: hours(1) } })
-    @Post("sign-up")
-    public async register(@Body({ schema: signUpSchema }) body: SignUpDto) {
+    @UseFilters(HttpExceptionFilter)
+    @Post("register")
+    @UsePipes(new DataValidationPipe(signUpSchema))
+    public async register(@Body() body: SignUpDto) {
         try {
-            const user = await this.credentialsService.register(body.email, body.password);
+            const user = await this.credentialsService.register(body.fullName, body.email, body.password);
 
             return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
         } catch (error: any) {
             if (error.code === 11000) {
-                throw new ConflictException("Email already registered");
+                throw new ConflictException("EMAIL_ALREADY_REGISTERED");
             }
 
             throw new BadRequestException();
@@ -34,13 +38,15 @@ export class AuthController {
         default: { limit: 30, ttl: minutes(15) },
         user: { limit: 5, ttl: minutes(15) }
     })
-    @Post("token")
+    @UseFilters(HttpExceptionFilter)
+    @Post("login")
     @HttpCode(200)
-    public async login(@Body({ schema: signInSchema }) body: SignInDto) {
+    @UsePipes(new DataValidationPipe(signInSchema))
+    public async login(@Body() body: SignInDto) {
         const user = await this.credentialsService.verify(body.email, body.password);
 
         if (!user) {
-            throw new UnauthorizedException("Invalid email or password");
+            throw new UnauthorizedException("INVALID_CREDENTIALS");
         }
 
         return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });

@@ -4,11 +4,18 @@ import { HydratedDocument } from "mongoose";
 export type UserDocument = HydratedDocument<User>;
 
 @Schema({
+    toJSON: {
+        versionKey: false,
+        virtuals: true,
+    },
     timestamps: {
         createdAt: true,
     },
 })
 export class User {
+    @Prop({ type: String, required: true, trim: true, })
+    public fullName!: string;
+
     @Prop({ type: String, required: true, unique: true, trim: true, lowercase: true })
     public email!: string;
 
@@ -21,8 +28,6 @@ export class User {
 export const UserSchema = SchemaFactory.createForClass(User);
 
 UserSchema.set("toJSON", {
-    virtuals: true,
-    versionKey: false,
     transform: (_doc, ret) => {
         const { passwordHash, __v, _id, ...rest } = ret;
 

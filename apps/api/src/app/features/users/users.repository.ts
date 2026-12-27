@@ -16,8 +16,9 @@ export class UsersRepository {
         @InjectModel(User.name) private readonly model: Model<UserDocument>
     ) { }
 
-    public async create(email: string, passwordHash: string): Promise<TUser> {
+    public async create(fullName: string, email: string, passwordHash: string): Promise<TUser> {
         const result = await this.model.create({
+            fullName,
             email: normalize(email),
             passwordHash
         });

@@ -1,9 +1,9 @@
-import { APP_PIPE, APP_GUARD } from "@nestjs/core";
+import { APP_PIPE, APP_GUARD, RouterModule } from "@nestjs/core";
 import { MongooseModule } from "@nestjs/mongoose";
 import { ConfigModule, ConfigService } from "@nestjs/config";
+import { AuthenticationModule } from "@nestjs/authentication";
 import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
 import { ThrottlerModule, minutes, normalizeIp, ThrottlerGuard } from "@nestjs/throttler";
-import { AuthenticationModule } from "@nestjs/authentication";
 import { Connection } from "mongoose";
 
 import { envSchema, Env } from "../config.js";
@@ -12,8 +12,8 @@ import { ChatModule } from "./features/chat/chat.module.js";
 import { AuthModule } from "./features/auth/auth.module.js";
 import { UsersModule } from "./features/users/users.module.js";
 import { accountEmail } from "./features/auth/account-email.js";
-
 import { SandboxModule } from "./features/sandbox/sandbox.module.js";
+
 @Module({
     imports: [
         ConfigModule.forRoot({
@@ -77,6 +77,12 @@ import { SandboxModule } from "./features/sandbox/sandbox.module.js";
         UsersModule,
         ChatModule,
         SandboxModule,
+        RouterModule.register([
+            {
+                path: "sandbox",
+                module: SandboxModule
+            }
+        ])
     ],
     controllers: [AppController],
     providers: [

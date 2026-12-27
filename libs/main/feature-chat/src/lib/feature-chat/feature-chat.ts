@@ -11,5 +11,6 @@ export class FeatureChat {
     private readonly environmentConfig: IEnvironment = inject(ENVIRONMENT_TOKEN);
 
     public readonly appName: Signal<string> = signal(this.environmentConfig.appName).asReadonly();
+    public readonly abbr: Signal<string> = signal(this.environmentConfig.abbr).asReadonly();
     public readonly logoTitle: Signal<string> = signal(this.environmentConfig.abbr).asReadonly();
 }
