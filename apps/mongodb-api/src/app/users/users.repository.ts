@@ -13,11 +13,11 @@ export interface UserCredentials {
 @Injectable()
 export class UsersRepository {
     constructor(
-        @InjectModel(User.name) private readonly userModel: Model<UserDocument>
+        @InjectModel(User.name) private readonly model: Model<UserDocument>
     ) { }
 
     public async create(email: string, passwordHash: string): Promise<TUser> {
-        const result = await this.userModel.create({
+        const result = await this.model.create({
             email: normalize(email),
             passwordHash
         });
@@ -26,19 +26,19 @@ export class UsersRepository {
     }
 
     public async findById(id: string): Promise<TUser | null> {
-        const result = await this.userModel.findById(id).lean();
+        const result = await this.model.findById(id).lean();
 
         return result ? toUser(result) : null;
     }
 
     public async findCredentials(email: string): Promise<UserCredentials | null> {
-        const row = await this.userModel.findOne({ email }).lean();
+        const row = await this.model.findOne({ email }).lean();
 
         return row ? { user: toUser(row), passwordHash: row?.passwordHash, } : null;
     }
 
     public async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
-        await this.userModel.findByIdAndUpdate(id, { passwordHash });
+        await this.model.findByIdAndUpdate(id, { passwordHash });
     }
 }
 

@@ -1,14 +1,16 @@
-import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
+import { APP_GUARD, APP_PIPE } from "@nestjs/core";
 import { ConfigModule, ConfigService } from "@nestjs/config";
-import { APP_PIPE } from "@nestjs/core";
-import { MongooseModule } from "@nestjs/mongoose";
 import { AuthenticationModule } from "@nestjs/authentication";
+import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
+import { minutes, normalizeIp, ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { Connection } from "mongoose";
+import { MongooseModule } from "@nestjs/mongoose";
 
 import { Env, envSchema } from "../config.js";
 import { AuthModule } from "./auth/auth.module.js";
 import { AppController } from "./app.controller.js";
 import { UsersModule } from "./users/users.module.js";
+import { accountEmail } from "./auth/account-email.js";
 
 @Module({
     imports: [
@@ -55,6 +57,20 @@ import { UsersModule } from "./users/users.module.js";
                 }
             })
         }),
+        ThrottlerModule.forRoot([
+            {
+                name: "default",
+                ttl: minutes(1),
+                limit: 100,
+            },
+            {
+                name: "user",
+                ttl: minutes(5),
+                limit: 5,
+                skipIf: (context) => !accountEmail(context.switchToHttp().getRequest()),
+                getTracker: (req) => `${accountEmail(req)}|${normalizeIp(req.ip)}`,
+            }
+        ]),
         AuthModule,
         UsersModule,
     ],
@@ -64,6 +80,10 @@ import { UsersModule } from "./users/users.module.js";
             provide: APP_PIPE,
             useClass: StandardSchemaValidationPipe,
         },
+        {
+            provide: APP_GUARD,
+            useClass: ThrottlerGuard,
+        }
     ],
 })
 export class AppModule { }
