@@ -8,8 +8,8 @@ import { IssuedTokensResponseDto } from "./dto/issued-tokens-response.dto.js";
 import { DataValidationPipe } from "../shared/pipes/data.validation.pipe.js";
 import { LoginRequestDto, loginRequestSchema } from "./dto/login-request.dto.js";
 import { refreshTokenSchema, RefreshTokenDto } from "./dto/refresh-token.dto.js";
-import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
 import { RegisterRequestDto, registerRequestSchema } from "./dto/register-request.dto.js";
+import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
 
 @Public()
 @Controller("auth")
@@ -31,12 +31,12 @@ export class AuthController {
             const user = await this.credentialsService.register(body.fullName, body.email, body.password);
 
             return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
-        } catch (error: any) {
-            if (error.code === 11000) {
+        } catch (errorResponse: any) {
+            if (errorResponse.code === 11000) {
                 throw new ConflictException("EMAIL_ALREADY_REGISTERED");
             }
 
-            throw new BadRequestException();
+            throw new BadRequestException("BAD_REQUEST");
         }
     }
 

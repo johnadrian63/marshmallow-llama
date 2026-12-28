@@ -20,7 +20,7 @@ export class Conversation {
 
 export const ConversationSchema = SchemaFactory.createForClass(Conversation);
 
-ConversationSchema.index({ userId: 1, updatedAt: -1 })
+ConversationSchema.index({ user: 1, updatedAt: -1 })
     .set("toJSON", {
         transform: (_doc, ret) => {
             const { _id, ...rest } = ret;
