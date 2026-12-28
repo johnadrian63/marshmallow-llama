@@ -3,6 +3,7 @@
     "compilerOptions": {
         "rootDir": "../..",
         "outDir": "../../dist/out-tsc",
+        "composite": true,
         "types": [],
         "lib": ["es2022", "DOM"]
     },
@@ -10,10 +11,19 @@
     "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"],
     "references": [
         {
+            "path": "../../libs/main/feature-policy"
+        },
+        {
             "path": "../../libs/main/feature-auth"
         },
         {
             "path": "../../libs/main/feature-chat"
+        },
+        {
+            "path": "../../libs/main/layout"
+        },
+        {
+            "path": "../../libs/shared/ui"
         },
         {
             "path": "../../libs/shared/util"

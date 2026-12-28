@@ -1,0 +1,13 @@
+{
+    "name": "feature-policy",
+    "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "libs/main/feature-policy/src",
+    "prefix": "lib",
+    "projectType": "library",
+    "tags": [
+        "type:feature",
+        "scope:main"
+    ],
+    "// targets": "to see all targets run: nx show project feature-policy --web",
+    "targets": {}
+}

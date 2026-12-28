@@ -2,8 +2,9 @@ import { Component, DOCUMENT, inject, OnInit, Renderer2, signal, WritableSignal 
 import { ActivatedRoute, Data, NavigationEnd, Event, Router } from "@angular/router";
 import { filter, map, switchMap } from "rxjs";
 
+import { LayoutStyleVisitor } from "./style";
+import { LayoutBuilderService } from "./layout.builder.service";
 import { LayoutBuilderStyle } from "./style/layout.builder.style";
-import { layoutStyleAdapterMapper, LayoutStyleVisitor } from "./style";
 
 @Component({
     template: "",
@@ -11,12 +12,15 @@ import { layoutStyleAdapterMapper, LayoutStyleVisitor } from "./style";
 export abstract class LayoutBuilder implements OnInit {
     public readonly data: WritableSignal<Data | null> = signal<Data | null>(null);
 
-    private readonly document: Document = inject<Document>(DOCUMENT);
-    private readonly renderer: Renderer2 = inject<Renderer2>(Renderer2);
-    private readonly activatedRoute: ActivatedRoute = inject<ActivatedRoute>(ActivatedRoute);
-    private readonly router: Router = inject<Router>(Router);
+    private readonly layoutBuilderService: LayoutBuilderService = inject(LayoutBuilderService);
+    private readonly document: Document = inject(DOCUMENT);
+    private readonly renderer: Renderer2 = inject(Renderer2);
+    private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+    private readonly router: Router = inject(Router);
 
     public ngOnInit(): void {
+        this.layoutBuilderService.init();
+
         this.router
             .events
             .pipe(
@@ -44,7 +48,7 @@ export abstract class LayoutBuilder implements OnInit {
                 if (currentLayout && currentData && currentData["layout"] != currentLayout) {
                     this.data.set(data);
 
-                    if (layoutStyleAdapterMapper.has(currentLayout)) {
+                    if (this.layoutBuilderService.hasLayoutStyle(currentLayout)) {
                         layoutStyle = currentLayout;
                     }
                 } else {
@@ -54,13 +58,13 @@ export abstract class LayoutBuilder implements OnInit {
                     });
                 }
 
-                const layoutAdapterModel = layoutStyleAdapterMapper.get(layoutStyle);
+                const layoutStyleAdapterModel = this.layoutBuilderService.getLayoutStyle(layoutStyle);
 
-                if (layoutAdapterModel) {
-                    const layoutAdapter = new layoutAdapterModel();
-                    const layoutVisitor = new LayoutStyleVisitor(this.renderer, this.document, data);
+                if (layoutStyleAdapterModel) {
+                    const layoutStyleAdapter = new layoutStyleAdapterModel();
+                    const layoutStyleVisitor = new LayoutStyleVisitor(this.renderer, this.document, data);
 
-                    layoutAdapter.accept(layoutVisitor);
+                    layoutStyleAdapter.accept(layoutStyleVisitor);
                 }
             });
     }
