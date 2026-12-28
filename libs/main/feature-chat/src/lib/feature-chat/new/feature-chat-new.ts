@@ -2,12 +2,12 @@ import { Component, inject, Signal, signal } from "@angular/core";
 import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
 
 @Component({
-    selector: "lib-feature-chat",
+    selector: "lib-feature-chat-new",
+    templateUrl: "./feature-chat-new.html",
+    styleUrl: "./feature-chat-new.css",
     imports: [],
-    templateUrl: "./feature-chat.html",
-    styleUrl: "./feature-chat.css",
 })
-export class FeatureChat {
+export class FeatureChatNew {
     private readonly environmentConfig: IEnvironment = inject(ENVIRONMENT_TOKEN);
 
     public readonly appName: Signal<string> = signal(this.environmentConfig.appName).asReadonly();

@@ -9,7 +9,7 @@ export const appRoutes: Route[] = [
     },
     {
         path: "chat",
-        loadComponent: () => import("@org/main/feature-chat").then((c) => c.FeatureChat),
+        loadChildren: () => import("@org/main/feature-chat").then((c) => c.featureChatRoutes),
         data: {
             layout: MAIN_LAYOUT
         }
