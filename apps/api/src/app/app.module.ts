@@ -7,12 +7,12 @@ import { ThrottlerModule, minutes, normalizeIp, ThrottlerGuard } from "@nestjs/t
 import { Connection } from "mongoose";
 
 import { envSchema, Env } from "../config.js";
-import { AppController } from "./app.controller.js";
 import { ChatModule } from "./features/chat/chat.module.js";
 import { AuthModule } from "./features/auth/auth.module.js";
 import { UsersModule } from "./features/users/users.module.js";
 import { accountEmail } from "./features/auth/account-email.js";
 import { SandboxModule } from "./features/sandbox/sandbox.module.js";
+import { ConversationModule } from "./features/conversation/conversation.module.js";
 
 @Module({
     imports: [
@@ -76,6 +76,7 @@ import { SandboxModule } from "./features/sandbox/sandbox.module.js";
         AuthModule,
         UsersModule,
         ChatModule,
+        ConversationModule,
         SandboxModule,
         RouterModule.register([
             {
@@ -84,7 +85,6 @@ import { SandboxModule } from "./features/sandbox/sandbox.module.js";
             }
         ])
     ],
-    controllers: [AppController],
     providers: [
         {
             provide: APP_PIPE,
