@@ -4,8 +4,8 @@ import { RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { FormFieldValidate, FormFieldValidatePipe } from "@org/ui";
 import { ICreateAccountDto } from "@org/contracts";
-import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
 
+import { FeatureAuth } from "../feature.auth";
 import { IRegisterForm } from "./feature-auth-register.type";
 import { RegisterService } from "./feature-auth-register.service";
 
@@ -24,8 +24,7 @@ import { RegisterService } from "./feature-auth-register.service";
         RegisterService
     ]
 })
-export class FeatureAuthRegister {
-    private readonly environmentConfig: IEnvironment = inject(ENVIRONMENT_TOKEN);
+export class FeatureAuthRegister extends FeatureAuth {
     private readonly registerService: RegisterService = inject(RegisterService);
 
     public readonly registerModel: WritableSignal<IRegisterForm> = signal<IRegisterForm>({
@@ -104,7 +103,6 @@ export class FeatureAuthRegister {
             },
         }
     });
-    public readonly appName = signal(this.environmentConfig.appName).asReadonly();
-    public readonly logoTitle = signal(this.environmentConfig.abbr).asReadonly();
+
     public readonly isLoading: WritableSignal<boolean> = signal(false);
 }

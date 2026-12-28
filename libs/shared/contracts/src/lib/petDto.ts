@@ -11,7 +11,7 @@
 
 export interface IPetDto { 
     name: string;
-    age: object;
-    species: string;
+    age?: number;
+    species: number;
 }
 

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 
-const SWAGGER_JSON_URL = "https://swagger-openapi-generator-poc.vercel.app/api-json";
+// const SWAGGER_JSON_URL = "https://swagger-openapi-generator-poc.vercel.app/api-json";
+const SWAGGER_JSON_URL = "http://localhost:3000/api-json";
 const OUTPUT_DIRECTORY = "../../libs/shared/contracts/src";
 
 try {

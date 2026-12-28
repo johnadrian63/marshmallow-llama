@@ -1,6 +1,7 @@
-import { Component, inject, Signal, signal } from "@angular/core";
+import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
+
+import { FeatureAuth } from "../feature.auth";
 
 @Component({
     selector: "lib-feature-auth-login",
@@ -8,9 +9,4 @@ import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
     styleUrl: "./feature-auth-login.css",
     imports: [RouterLink],
 })
-export class FeatureAuthLogin {
-    private readonly environmentConfig: IEnvironment = inject(ENVIRONMENT_TOKEN);
-
-    public readonly appName: Signal<string> = signal(this.environmentConfig.appName).asReadonly();
-    public readonly logoTitle: Signal<string> = signal(this.environmentConfig.abbr).asReadonly();
-}
+export class FeatureAuthLogin extends FeatureAuth { }
