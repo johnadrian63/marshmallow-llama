@@ -1,11 +1,10 @@
 import { ApiTags, ApiProperty } from "@nestjs/swagger";
 import z from "zod";
 import { emailValidator } from "../../shared/validators/email.validator.js";
-import { passwordValidator } from "../../shared/validators/password.validator.js";
 
 export const loginRequestSchema = z.object({
     email: emailValidator,
-    password: passwordValidator,
+    password: z.string("PASSWORD_REQUIRED"),
 });
 
 @ApiTags("LoginRequestDto")

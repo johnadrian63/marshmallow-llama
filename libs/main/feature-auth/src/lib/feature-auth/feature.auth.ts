@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, WritableSignal } from "@angular/core";
 import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
 
 @Component({
@@ -7,6 +7,7 @@ import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
 export abstract class FeatureAuth {
     private readonly environmentConfig: IEnvironment = inject(ENVIRONMENT_TOKEN);
 
+    public readonly isLoading: WritableSignal<boolean> = signal(false);
     public readonly appName = signal(this.environmentConfig.appName).asReadonly();
     public readonly logoTitle = signal(this.environmentConfig.abbr).asReadonly();
 }
