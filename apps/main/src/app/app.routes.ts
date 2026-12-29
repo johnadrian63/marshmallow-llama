@@ -21,10 +21,22 @@ export const appRoutes: Route[] = [
         loadChildren: () => import("@org/main/feature-auth").then((c) => c.featureAuthRoutes),
     },
     {
+        path: "profile",
+        loadComponent: () => import("@org/main/feature-profile").then((c) => c.FeatureProfile),
+        data: {
+            layout: MAIN_LAYOUT
+        },
+    },
+    {
         path: "policy",
         loadChildren: () => import("@org/main/feature-policy").then((c) => c.featurePolicyRoutes),
         data: {
             layout: MAIN_LAYOUT
         }
+    },
+    {
+        path: "",
+        outlet: "sidebar",
+        loadComponent: () => import("@org/main/feature-chat").then((c) => c.FeatureChatSidebar),
     }
 ];

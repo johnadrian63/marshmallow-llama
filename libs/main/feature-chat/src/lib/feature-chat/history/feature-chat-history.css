@@ -1,5 +1,5 @@
 @reference "tailwindcss";
 
 :host {
-    @apply flex min-h-0 flex-1 flex-col overflow-hidden bg-[#c0c0c0] md:flex-row;
+    @apply flex min-h-0 h-full w-full flex-col;
 }

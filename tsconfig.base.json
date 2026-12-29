@@ -49,6 +49,9 @@
             ],
             "@org/shared/authentication": [
                 "./libs/shared/authentication/src/index.ts"
+            ],
+            "@org/main/feature-profile": [
+                "./libs/main/feature-profile/src/index.ts"
             ]
         }
     }
