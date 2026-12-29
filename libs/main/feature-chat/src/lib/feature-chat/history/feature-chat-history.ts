@@ -1,27 +1,36 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { RouterLink } from "@angular/router";
+import { FaIconComponent } from "@fortawesome/angular-fontawesome";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 
-import { FeatureChatListService } from "./feature-chat-history.service";
+import { FeatureChatHistoryService } from "./feature-chat-history.service";
 
 @Component({
     selector: "lib-feature-chat-history",
     templateUrl: "./feature-chat-history.html",
     styleUrl: "./feature-chat-history.css",
-    imports: [RouterLink],
+    imports: [
+        RouterLink,
+        FaIconComponent,
+    ],
     providers: [
-        FeatureChatListService
+        FeatureChatHistoryService
     ]
 })
 export class FeatureChatHistory implements OnInit {
-    private readonly chatListService = inject(FeatureChatListService);
+    public get dataSource(): any | undefined {
+        return this.chatListService.value;
+    }
+
+    public readonly addIcon = faPlus;
+
+    private readonly chatListService = inject(FeatureChatHistoryService);
 
     public ngOnInit(): void {
-        this.chatListService.getConversations()
-            .subscribe();
+        console.log("do something here");
     }
 
     public test(): void {
-        this.chatListService.getConversations()
-            .subscribe();
+        // do nothing
     }
 }
