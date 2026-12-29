@@ -1,7 +1,8 @@
 import { IssuedTokens, Public, TokenPair, TokenService } from "@nestjs/authentication";
 import { hours, minutes, SkipThrottle, Throttle } from "@nestjs/throttler";
 import { ApiBody, ApiOkResponse } from "@nestjs/swagger";
-import { BadRequestException, Body, ConflictException, Controller, HttpCode, Inject, Post, UnauthorizedException, UseFilters, UsePipes } from "@nestjs/common";
+import { BadRequestException, Body, ConflictException, Controller, HttpCode, Inject, Post, Res, UnauthorizedException, UseFilters, UsePipes } from "@nestjs/common";
+import type { Response } from "express";
 
 import { CredentialsService } from "./credentials.service.js";
 import { IssuedTokensResponseDto } from "./dto/issued-tokens-response.dto.js";
@@ -25,12 +26,17 @@ export class AuthController {
     @SkipThrottle({ account: true })
     @Throttle({ default: { limit: 10, ttl: hours(1) } })
     @UseFilters(HttpExceptionFilter)
-    @UsePipes(new DataValidationPipe(registerRequestSchema))
-    public async register(@Body({ schema: registerRequestSchema }) body: RegisterRequestDto): Promise<IssuedTokens> {
+    public async register(
+        @Body(new DataValidationPipe(registerRequestSchema)) body: RegisterRequestDto,
+        @Res({ passthrough: true }) response: Response
+    ): Promise<IssuedTokens> {
         try {
             const user = await this.credentialsService.register(body.fullName, body.email, body.password);
+            const result = await this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
 
-            return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
+            this.setRefreshToken(response, result.refreshToken);
+
+            return result;
         } catch (errorResponse: any) {
             if (errorResponse.code === 11000) {
                 throw new ConflictException("EMAIL_ALREADY_REGISTERED");
@@ -49,22 +55,34 @@ export class AuthController {
         user: { limit: 5, ttl: minutes(15) }
     })
     @UseFilters(HttpExceptionFilter)
-    @UsePipes(new DataValidationPipe(loginRequestSchema))
-    public async login(@Body() body: LoginRequestDto): Promise<IssuedTokens> {
+    public async login(
+        @Body(new DataValidationPipe(loginRequestSchema)) body: LoginRequestDto,
+        @Res({ passthrough: true }) response: Response
+    ): Promise<IssuedTokens> {
         const user = await this.credentialsService.verify(body.email, body.password);
 
         if (!user) {
             throw new UnauthorizedException("INVALID_CREDENTIALS");
         }
 
-        return this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
+        const result = await this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
+
+        this.setRefreshToken(response, result.refreshToken);
+
+        return result;
     }
 
     @Post("token/refresh")
     @HttpCode(200)
-    @UsePipes(new DataValidationPipe(refreshTokenSchema))
-    public async refresh(@Body({ schema: refreshTokenSchema }) body: RefreshTokenDto): Promise<TokenPair> {
-        return await this.tokenService.refresh(body.refreshToken);
+    public async refresh(
+        @Body(new DataValidationPipe(refreshTokenSchema)) body: RefreshTokenDto,
+        @Res({ passthrough: true }) response: Response
+    ): Promise<TokenPair> {
+        const result = await this.tokenService.refresh(body.refreshToken);
+
+        this.setRefreshToken(response, result.refreshToken);
+
+        return result;
     }
 
     @Post("token/revoke")
@@ -72,5 +90,15 @@ export class AuthController {
     @UsePipes(new DataValidationPipe(refreshTokenSchema))
     public async revoke(@Body({ schema: refreshTokenSchema }) body: RefreshTokenDto): Promise<void> {
         await this.tokenService.revoke(body.refreshToken);
+    }
+
+    private setRefreshToken(response: Response, refreshToken: string): void {
+        response.cookie("refresh", refreshToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict",
+            path: "/api/auth",
+            maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+        });
     }
 }
