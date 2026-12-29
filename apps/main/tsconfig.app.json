@@ -5,10 +5,18 @@
         "outDir": "../../dist/out-tsc",
         "composite": true,
         "types": [],
-        "lib": ["es2022", "DOM"]
+        "lib": [
+            "es2022",
+            "dom"
+        ]
     },
-    "include": ["src/**/*.ts"],
-    "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"],
+    "include": [
+        "src/**/*.ts"
+    ],
+    "exclude": [
+        "src/**/*.spec.ts",
+        "src/**/*.test.ts"
+    ],
     "references": [
         {
             "path": "../../libs/main/feature-policy"

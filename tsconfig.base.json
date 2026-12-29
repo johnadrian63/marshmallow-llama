@@ -2,9 +2,7 @@
     "compilerOptions": {
         "importHelpers": true,
         "isolatedModules": true,
-        "lib": [
-            "es2022"
-        ],
+        "lib": ["es2022"],
         "module": "nodenext",
         "moduleResolution": "nodenext",
         "noEmitOnError": true,
@@ -15,35 +13,19 @@
         "skipLibCheck": true,
         "strict": true,
         "target": "es2022",
-        "customConditions": [
-            "@org/source"
-        ],
+        "customConditions": ["@org/source"],
         "noUncheckedSideEffectImports": false,
-        "types": [
-            "*"
-        ],
+        "types": ["*"],
         "paths": {
-            "@org/main/feature-chat": [
-                "./libs/main/feature-chat/src/index.ts"
-            ],
-            "@org/main/feature-auth": [
-                "./libs/main/feature-auth/src/index.ts"
-            ],
-            "@org/ui": [
-                "./libs/shared/ui/src/index.ts"
-            ],
-            "@org/util": [
-                "./libs/shared/util/src/index.ts"
-            ],
-            "@org/contracts": [
-                "./libs/shared/contracts/src/index.ts"
-            ],
+            "@org/main/feature-chat": ["./libs/main/feature-chat/src/index.ts"],
+            "@org/main/feature-auth": ["./libs/main/feature-auth/src/index.ts"],
+            "@org/ui": ["./libs/shared/ui/src/index.ts"],
+            "@org/util": ["./libs/shared/util/src/index.ts"],
+            "@org/contracts": ["./libs/shared/contracts/src/index.ts"],
             "@org/main/feature-policy": [
                 "./libs/main/feature-policy/src/index.ts"
             ],
-            "@org/main/layout": [
-                "./libs/main/layout/src/index.ts"
-            ]
+            "@org/main/layout": ["./libs/main/layout/src/index.ts"]
         }
     }
 }
