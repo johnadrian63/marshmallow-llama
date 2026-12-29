@@ -19,7 +19,7 @@ import { IRegisterForm } from "./feature-auth-register.type";
         FormField,
         FormFieldValidatePipe,
         FormFieldValidate,
-        ErrorMessage
+        ErrorMessage,
     ],
 })
 export class FeatureAuthRegister extends FeatureAuth {
