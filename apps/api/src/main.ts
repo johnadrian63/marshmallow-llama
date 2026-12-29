@@ -1,20 +1,24 @@
-/**
- * This is not a production server yet!
- * This is only a minimal backend to get started.
- */
-
 import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
+import { ConfigService } from "@nestjs/config";
+import { NestNodeApplication, NodeAdapter } from "@nestjs/platform-node";
 
+import { Env } from "./config.js";
 import { AppModule } from "./app/app.module.js";
 import { createDocument } from "./scripts/document-generator.js";
 
 async function bootstrap() {
-    const app = await NestFactory.create(AppModule);
+    const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter());
     const globalPrefix = "api";
 
+    const config = app.get<ConfigService<Env, true>>(ConfigService);
+    const corsOrigin = config.get("CORS_ORIGIN", { infer: true });
+
     app.setGlobalPrefix(globalPrefix);
-    app.enableCors();
+    app.enableCors({
+        origin: corsOrigin,
+        credentials: true,
+    });
 
     const port = process.env.PORT || 3000;
 
@@ -36,6 +40,7 @@ async function bootstrap() {
             // @nx/js isn't installed
         }
     }
+
     Logger.log(
         `🚀 Application is running on: http://localhost:${port}/${globalPrefix}`,
     );

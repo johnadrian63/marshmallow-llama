@@ -3,11 +3,13 @@ import {
     provideBrowserGlobalErrorListeners,
 } from "@angular/core";
 import { provideRouter } from "@angular/router";
-import { ENVIRONMENT_TOKEN } from "@org/util";
-import { MOBILE_VIEWPORT_TOKEN, MOBILE_VIEWPORT_VALUE } from "@org/ui";
+import { ENVIRONMENT_TOKEN } from "@org/shared/util";
+import { MOBILE_VIEWPORT_TOKEN, MOBILE_VIEWPORT_VALUE } from "@org/shared/ui";
+import { authenticationInterceptor } from "@org/shared/authentication";
 
 import { appRoutes } from "./app.routes";
 import { environment } from "../environments/environment";
+import { provideHttpClient, withInterceptors } from "@angular/common/http";
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -21,5 +23,10 @@ export const appConfig: ApplicationConfig = {
             provide: MOBILE_VIEWPORT_TOKEN,
             useValue: MOBILE_VIEWPORT_VALUE
         },
+        provideHttpClient(
+            withInterceptors([
+                authenticationInterceptor
+            ])
+        )
     ],
 };

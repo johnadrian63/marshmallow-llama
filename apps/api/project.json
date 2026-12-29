@@ -59,12 +59,10 @@
             },
             "configurations": {
                 "development": {
-                    "buildTarget": "api:build:development",
-                    "minify": false
+                    "buildTarget": "api:build:development"
                 },
                 "production": {
-                    "buildTarget": "api:build:production",
-                    "minify": false
+                    "buildTarget": "api:build:production"
                 }
             }
         },

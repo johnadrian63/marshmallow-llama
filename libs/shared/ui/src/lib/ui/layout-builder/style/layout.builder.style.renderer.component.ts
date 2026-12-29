@@ -13,8 +13,8 @@ import {
 } from "@angular/router";
 
 import { LayoutBuilderStyle } from "./layout.builder.style";
-import { layoutBuilderStyleMapper } from "./layout.builder.style.mapper";
 import { LayoutBuilderContextService } from "./layout.builder.style.context.service";
+import { LayoutBuilderService } from "../layout.builder.service";
 
 @Component({
     selector: "lib-layout-builder-style-renderer-component",
@@ -34,8 +34,9 @@ import { LayoutBuilderContextService } from "./layout.builder.style.context.serv
 export class LayoutBuilderStyleRendererComponent {
     public readonly data: InputSignal<Data | null> = input.required<Data | null>();
 
-    private readonly layoutStyleContextService: LayoutBuilderContextService = inject<LayoutBuilderContextService>(LayoutBuilderContextService);
-    private readonly vcr: ViewContainerRef = inject<ViewContainerRef>(ViewContainerRef);
+    private readonly layoutBuilderService: LayoutBuilderService = inject(LayoutBuilderService);
+    private readonly layoutStyleContextService: LayoutBuilderContextService = inject(LayoutBuilderContextService);
+    private readonly vcr: ViewContainerRef = inject(ViewContainerRef);
     private previousLayout: keyof typeof LayoutBuilderStyle | null = null;
 
     constructor() {
@@ -55,26 +56,6 @@ export class LayoutBuilderStyleRendererComponent {
             layout = data["layout"];
         }
 
-        const component = layoutBuilderStyleMapper.get(layout);
-
-        console.log(`using layout "${layout}"`);
-
-        if (this.previousLayout != layout) {
-            this.vcr.clear();
-
-            this.previousLayout = layout;
-
-            console.warn("destroying layout", this.previousLayout);
-
-            if (component) {
-                const componentRef = this.vcr.createComponent(component);
-
-                componentRef.setInput("data", data);
-
-                componentRef.changeDetectorRef.detectChanges();
-            }
-
-            this.layoutStyleContextService.initialize();
-        }
+        this.layoutBuilderService.handle(this.vcr, data, layout);
     }
 }

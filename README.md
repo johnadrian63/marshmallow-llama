@@ -116,8 +116,8 @@ Join the Nx community:
     - remove this lines to enable automatic running of test every time there are changes in the coe
     "jest.autoRun": "off",
     "jest.runMode": "on-demand"
-
 - npx nx show project api-test
+- Test production build in local: node --env-file=apps/api/.env dist/apps/api/main.js
 
 
 (EXPERIMENTAL)

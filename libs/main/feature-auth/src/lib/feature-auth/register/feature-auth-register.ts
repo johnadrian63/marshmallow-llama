@@ -2,12 +2,13 @@ import { Component, inject, signal, WritableSignal, } from "@angular/core";
 import { email, form, FormField, FormRoot, minLength, required, validate } from "@angular/forms/signals";
 import { RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
-import { FormFieldValidate, FormFieldValidatePipe } from "@org/ui";
-import { ICreateAccountDto } from "@org/contracts";
-import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
+import { ICreateAccountDto } from "@org/shared/contracts";
+import { FormFieldValidate, FormFieldValidatePipe } from "@org/shared/ui";
+import { AuthenticationService } from "@org/shared/authentication";
 
+import { FeatureAuth } from "../feature.auth";
 import { IRegisterForm } from "./feature-auth-register.type";
-import { RegisterService } from "./feature-auth-register.service";
+
 
 @Component({
     selector: "lib-feature-auth-register",
@@ -20,13 +21,9 @@ import { RegisterService } from "./feature-auth-register.service";
         FormFieldValidatePipe,
         FormFieldValidate
     ],
-    providers: [
-        RegisterService
-    ]
 })
-export class FeatureAuthRegister {
-    private readonly environmentConfig: IEnvironment = inject(ENVIRONMENT_TOKEN);
-    private readonly registerService: RegisterService = inject(RegisterService);
+export class FeatureAuthRegister extends FeatureAuth {
+    private readonly authenticationService: AuthenticationService = inject(AuthenticationService);
 
     public readonly registerModel: WritableSignal<IRegisterForm> = signal<IRegisterForm>({
         fullName: "",
@@ -92,7 +89,7 @@ export class FeatureAuthRegister {
                         password: field.password().value(),
                     };
 
-                    const response = await lastValueFrom(this.registerService.register(params));
+                    const response = await lastValueFrom(this.authenticationService.register(params));
 
                     console.log(response);
                 } catch (error) {
@@ -104,7 +101,4 @@ export class FeatureAuthRegister {
             },
         }
     });
-    public readonly appName = signal(this.environmentConfig.appName).asReadonly();
-    public readonly logoTitle = signal(this.environmentConfig.abbr).asReadonly();
-    public readonly isLoading: WritableSignal<boolean> = signal(false);
 }

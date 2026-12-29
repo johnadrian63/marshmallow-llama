@@ -1,0 +1,77 @@
+import { AuthenticationStorage, RefreshTokenRecord, RefreshTokenStore } from "@nestjs/authentication";
+import { Inject, Injectable } from "@nestjs/common";
+import { InjectDrizzle } from "@nestjs/drizzle";
+import { NodePgDatabase } from "drizzle-orm/node-postgres";
+import { and, eq, inArray, isNull, lte, SQL } from "drizzle-orm";
+
+import { refreshTokens } from "../database/schema.js";
+
+@Injectable()
+export class DrizzleRefreshTokenStore implements RefreshTokenStore {
+    constructor(
+        @InjectDrizzle() private readonly db: NodePgDatabase,
+        @Inject(AuthenticationStorage) storage: AuthenticationStorage
+    ) {
+        storage.registerSource({ refreshTokens: this });
+    }
+
+    public async getRefreshToken(id: string): Promise<RefreshTokenRecord | undefined> {
+        const [row] = await this.db.select().from(refreshTokens).where(eq(refreshTokens.id, id));
+
+        if (!row) {
+            return undefined;
+        }
+
+        const { revoked: _, usedAt, claims, ...token } = row;
+
+        return { ...token, usedAt: usedAt ?? undefined, claims: claims ?? undefined };
+    }
+
+    public async saveRefreshToken(record: RefreshTokenRecord): Promise<void> {
+        await this.db.insert(refreshTokens).values(record);
+
+        const expired = this.db.select({ id: refreshTokens.id })
+            .from(refreshTokens)
+            .where(lte(refreshTokens.familyExpiresAt, record.createdAt))
+            .orderBy(refreshTokens.id)
+            .for("update");
+
+        await this.db.delete(refreshTokens).where(inArray(refreshTokens.id, expired));
+    }
+
+    public async markRefreshTokenUsed(id: string, at: Date): Promise<boolean> {
+        const updated = await this.db.update(refreshTokens)
+            .set({ usedAt: at })
+            .where(and(eq(refreshTokens.id, id), isNull(refreshTokens.usedAt)))
+            .returning({ id: refreshTokens.id });
+
+        return updated.length === 1;
+    }
+
+    public async revokeRefreshTokenFamily(familyId: string): Promise<void> {
+        await this.revokeRefreshTokens(eq(refreshTokens.familyId, familyId));
+    }
+
+    public async isRefreshTokenFamilyRevoked(familyId: string): Promise<boolean> {
+        const revoked = await this.db.select({ id: refreshTokens.id })
+            .from(refreshTokens)
+            .where(and(eq(refreshTokens.familyId, familyId), eq(refreshTokens.revoked, true)))
+            .limit(1);
+
+        return revoked.length > 0;
+    }
+
+    public async revokeUserRefreshTokens(userId: string): Promise<void> {
+        await this.revokeRefreshTokens(eq(refreshTokens.userId, userId));
+    }
+
+    private async revokeRefreshTokens(rows: SQL): Promise<void> {
+        const locked = this.db.select({ id: refreshTokens.id })
+            .from(refreshTokens)
+            .where(rows)
+            .orderBy(refreshTokens.id)
+            .for("update");
+
+        await this.db.update(refreshTokens).set({ revoked: true }).where(inArray(refreshTokens.id, locked));
+    }
+}

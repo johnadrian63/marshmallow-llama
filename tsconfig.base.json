@@ -2,26 +2,54 @@
     "compilerOptions": {
         "importHelpers": true,
         "isolatedModules": true,
-        "lib": ["es2022"],
+        "lib": [
+            "es2022"
+        ],
         "module": "nodenext",
         "moduleResolution": "nodenext",
         "noEmitOnError": true,
         "noFallthroughCasesInSwitch": true,
         "noImplicitOverride": true,
         "noImplicitReturns": true,
-        "noUnusedLocals": true,
+        "noUnusedLocals": false,
         "skipLibCheck": true,
         "strict": true,
         "target": "es2022",
-        "customConditions": ["@org/source"],
+        "customConditions": [
+            "@org/source"
+        ],
         "noUncheckedSideEffectImports": false,
-        "types": ["*"],
+        "types": [
+            "*"
+        ],
         "paths": {
-            "@org/feature-chat": ["./libs/main/feature-chat/src/index.ts"],
-            "@org/feature-auth": ["./libs/main/feature-auth/src/index.ts"],
-            "@org/ui": ["./libs/shared/ui/src/index.ts"],
-            "@org/util": ["./libs/shared/util/src/index.ts"],
-            "@org/contracts": ["./libs/shared/contracts/src/index.ts"]
+            "@org/main/feature-chat": [
+                "./libs/main/feature-chat/src/index.ts"
+            ],
+            "@org/main/feature-auth": [
+                "./libs/main/feature-auth/src/index.ts"
+            ],
+            "@org/shared/ui": [
+                "./libs/shared/ui/src/index.ts"
+            ],
+            "@org/shared/util": [
+                "./libs/shared/util/src/index.ts"
+            ],
+            "@org/shared/contracts": [
+                "./libs/shared/contracts/src/index.ts"
+            ],
+            "@org/main/feature-policy": [
+                "./libs/main/feature-policy/src/index.ts"
+            ],
+            "@org/main/layout": [
+                "./libs/main/layout/src/index.ts"
+            ],
+            "@org/sandbox/feature-test": [
+                "./libs/sandbox/feature-test/src/index.ts"
+            ],
+            "@org/shared/authentication": [
+                "./libs/shared/authentication/src/index.ts"
+            ]
         }
     }
 }

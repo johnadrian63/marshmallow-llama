@@ -1,0 +1,46 @@
+From: Orders <order@example.com>
+To: John Adrian <johnadriantan@gmail.com>
+Subject: Your orders
+Date: Thu, 24 Dec 2026 10:59:05 +0000
+Message-ID: <5265b45d-ec88-4087-8f0b-ee2db0f48d20@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_lnWiuVxjfiTRwsjGkDprt5aQ"
+
+--=_lnWiuVxjfiTRwsjGkDprt5aQ
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hi ,
+
+thank you for your order! We are packing it now.
+
+Product Qty Price
+
+Total:
+
+View your order
+
+The customer care team
+--=_lnWiuVxjfiTRwsjGkDprt5aQ
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html>
+
+<body>
+    <p>Hi ,</p>
+<p>thank you for your order! We are packing it now.</p>
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+    </tr>
+</table>
+<p><strong>Total: </strong></p>
+<p><a href="">View your order</a></p>
+    <p>The customer care team</p></body>
+
+</html>
+--=_lnWiuVxjfiTRwsjGkDprt5aQ--

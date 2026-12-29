@@ -90,7 +90,13 @@
                 "format": [
                     "esm"
                 ],
-                "assets": []
+                "assets": [
+                    {
+                        "input": "apps/api-test/src",
+                        "glob": "mail/templates/**/*",
+                        "output": ""
+                    }
+                ]
             },
             "configurations": {
                 "development": {

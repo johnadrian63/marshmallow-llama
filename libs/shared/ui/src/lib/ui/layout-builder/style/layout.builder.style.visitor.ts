@@ -1,26 +1,11 @@
 import { Data } from "@angular/router";
-import {
-    Renderer2,
-    Type
-} from "@angular/core";
+import { Renderer2 } from "@angular/core";
 
-import { LayoutBuilderStyle } from "./layout.builder.style";
 import { LayoutBuilderStyleAdapterNoLayout } from "./adapter/layout.builder.style.adapter.no.layout";
 import { LayoutBuilderStyleAdapterTwoColumns } from "./adapter/layout.builder.style.adapter.two.columns";
 import { LayoutBuilderStyleAdapterWithSidebar } from "./adapter/layout.builder.style.adapter.with.sidebar";
 import { LayoutBuilderStyleAdapterWithoutSidebar } from "./adapter/layout.builder.style.adapter.without.sidebar";
-import { LayoutBuilderStyleAdapterAbstract } from "./adapter/layout.builder.style.adapter.abstract";
-import {
-    LayoutBuilderBodyBackgroundMode,
-    layoutBuilderBodyClassMapper
-} from "./layout.builder.body.class.mapper";
-
-export const layoutStyleAdapterMapper: Map<keyof typeof LayoutBuilderStyle, Type<LayoutBuilderStyleAdapterAbstract>> = new Map<keyof typeof LayoutBuilderStyle, Type<LayoutBuilderStyleAdapterAbstract>>([
-    [LayoutBuilderStyle.NO_LAYOUT, LayoutBuilderStyleAdapterNoLayout],
-    [LayoutBuilderStyle.WITH_SIDEBAR, LayoutBuilderStyleAdapterWithSidebar],
-    [LayoutBuilderStyle.WITHOUT_SIDEBAR, LayoutBuilderStyleAdapterWithoutSidebar],
-    [LayoutBuilderStyle.TWO_COLUMNS, LayoutBuilderStyleAdapterTwoColumns]
-]);
+import { LayoutBuilderBodyBackgroundMode, layoutBuilderBodyClassMapper } from "./layout.builder.body.class.mapper";
 
 export interface ILayoutBuilderStyleVisitor {
     visitNoLayout(adapter: LayoutBuilderStyleAdapterNoLayout): void;
@@ -36,7 +21,7 @@ export class LayoutStyleVisitor implements ILayoutBuilderStyleVisitor {
         private readonly document: Document,
         data: Data
     ) {
-        const backgroundMode = this.getBackgroundMode(data["bodyBackgroundMode"])
+        const backgroundMode = this.getBackgroundMode(data["bodyBackgroundMode"]);
 
         if (backgroundMode) {
             this.renderer.addClass(this.document.body, backgroundMode);

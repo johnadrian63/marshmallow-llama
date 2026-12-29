@@ -162,6 +162,42 @@
                 "${workspaceFolder}/apps/api/dist/**/*.(m|c|)js",
                 "!**/node_modules/**"
             ]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Debug notes-api with Nx",
+            "runtimeExecutable": "npx",
+            "runtimeArgs": ["nx", "serve", "notes-api"],
+            "env": {
+                "NODE_OPTIONS": "--inspect=9238"
+            },
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "skipFiles": ["<node_internals>/**"],
+            "sourceMaps": true,
+            "outFiles": [
+                "${workspaceFolder}/apps/notes-api/dist/**/*.(m|c|)js",
+                "!**/node_modules/**"
+            ]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Debug mongodb-api with Nx",
+            "runtimeExecutable": "npx",
+            "runtimeArgs": ["nx", "serve", "mongodb-api"],
+            "env": {
+                "NODE_OPTIONS": "--inspect=9239"
+            },
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "skipFiles": ["<node_internals>/**"],
+            "sourceMaps": true,
+            "outFiles": [
+                "${workspaceFolder}/apps/mongodb-api/dist/**/*.(m|c|)js",
+                "!**/node_modules/**"
+            ]
         }
     ]
 }

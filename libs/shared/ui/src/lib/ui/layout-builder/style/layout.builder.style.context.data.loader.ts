@@ -1,4 +1,4 @@
-import { ContextBuilderDataLoader } from "@org/util";
+import { ContextBuilderDataLoader } from "@org/shared/util";
 
 export class LayoutBuilderStyleContextDataLoader extends ContextBuilderDataLoader<void> {
     public async load(): Promise<void> {
