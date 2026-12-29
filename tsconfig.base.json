@@ -25,7 +25,10 @@
             "@org/main/feature-policy": [
                 "./libs/main/feature-policy/src/index.ts"
             ],
-            "@org/main/layout": ["./libs/main/layout/src/index.ts"]
+            "@org/main/layout": ["./libs/main/layout/src/index.ts"],
+            "@org/sandbox/feature-test": [
+                "./libs/sandbox/feature-test/src/index.ts"
+            ]
         }
     }
 }
