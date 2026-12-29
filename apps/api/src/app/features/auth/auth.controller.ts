@@ -39,10 +39,10 @@ export class AuthController {
             return result;
         } catch (errorResponse: any) {
             if (errorResponse.code === 11000) {
-                throw new ConflictException("EMAIL_ALREADY_REGISTERED");
+                throw new ConflictException("This email address is already registered.");
             }
 
-            throw new BadRequestException("BAD_REQUEST");
+            throw new BadRequestException("Invalid request. Please check your input.");
         }
     }
 
@@ -51,8 +51,8 @@ export class AuthController {
     @ApiBody({ type: LoginRequestDto })
     @ApiOkResponse({ type: IssuedTokensResponseDto })
     @Throttle({
-        default: { limit: 30, ttl: minutes(15) },
-        user: { limit: 5, ttl: minutes(15) }
+        default: { limit: 30, ttl: minutes(3) }, // original ttl is 15 minutes
+        user: { limit: 5, ttl: minutes(3) }// original ttl is 15 minutes
     })
     @UseFilters(HttpExceptionFilter)
     public async login(
@@ -62,7 +62,7 @@ export class AuthController {
         const user = await this.credentialsService.verify(body.email, body.password);
 
         if (!user) {
-            throw new UnauthorizedException("INVALID_CREDENTIALS");
+            throw new UnauthorizedException("Invalid email or password.");
         }
 
         const result = await this.tokenService.issue(user.id, { method: "password", claims: { amr: ["pwd"] } });
@@ -93,7 +93,7 @@ export class AuthController {
             }
 
             // @FIXME Add handling for invalid refresh token
-            throw new BadRequestException("BAD_REQUEST");
+            throw new BadRequestException("Invalid request. Please check your input.");
         }
     }
 

@@ -1,4 +1,5 @@
-import { Component, input, InputSignal } from "@angular/core";
+import { HttpErrorResponse } from "@angular/common/http";
+import { Component, computed, input, InputSignal } from "@angular/core";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
 
@@ -11,4 +12,14 @@ import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
 export class ErrorMessage {
     public readonly errorResponse: InputSignal<unknown> = input();
     public readonly warningIcon = faCircleXmark;
+
+    public readonly errors = computed<string[]>(() => {
+        const response = this.errorResponse();
+
+        if (response instanceof HttpErrorResponse) {
+            return response.error.errors;
+        }
+
+        return [];
+    });
 }

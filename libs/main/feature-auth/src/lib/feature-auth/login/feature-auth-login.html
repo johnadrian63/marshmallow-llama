@@ -20,8 +20,7 @@
             <!-- Login Form -->
             <form [formRoot]="loginForm">
                 <fieldset [disabled]="isLoading()" class="space-y-4">
-                    <lib-error-message class="mb-2"></lib-error-message>
-
+                    <lib-error-message [errorResponse]="errorResponse()" class="mb-2"></lib-error-message>
                     <div>
                         <label for="login-email" class="mb-1.5 block text-xs font-bold">Email Address</label>
                         <input [formField]="loginForm.email" formFieldValidate id="login-email" type="email"

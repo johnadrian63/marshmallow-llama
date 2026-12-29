@@ -1,10 +1,10 @@
 import { Component, inject, signal, WritableSignal } from "@angular/core";
 import { form, required, FormRoot, FormField } from "@angular/forms/signals";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { ILoginRequestDto } from "@org/shared/contracts";
-import { FormFieldValidatePipe, ErrorMessage } from "@org/shared/ui";
 import { AuthenticationService } from "@org/shared/authentication";
+import { FormFieldValidatePipe, ErrorMessage } from "@org/shared/ui";
 
 import { FeatureAuth } from "../feature.auth";
 
@@ -41,11 +41,14 @@ export class FeatureAuthLogin extends FeatureAuth {
                 action: async (field) => {
                     try {
                         this.isLoading.set(true);
-                        const result = await lastValueFrom(this.authenticationService.login(field().value()));
+                        this.errorResponse.set(null);
 
-                        console.log(result);
+                        await lastValueFrom(this.authenticationService.login(field().value()));
+
+                        this.router.navigateByUrl("/chat");
                     } catch (errorResponse) {
                         console.log(errorResponse);
+                        this.errorResponse.set(errorResponse);
                     } finally {
                         this.isLoading.set(false);
                     }
@@ -54,4 +57,5 @@ export class FeatureAuthLogin extends FeatureAuth {
         });
 
     private readonly authenticationService: AuthenticationService = inject(AuthenticationService);
+    private readonly router: Router = inject(Router);
 }
