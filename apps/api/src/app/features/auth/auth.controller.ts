@@ -108,7 +108,7 @@ export class AuthController {
         response.cookie("refreshToken", refreshToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
-            sameSite: "none", // this is supposed to be set to "strict" but change to "none" for production
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict", // this is supposed to be set to "strict" but change to "none" for production
             path: "/api/auth",
             maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
         });
