@@ -8,8 +8,7 @@ import { IIssuedTokensResponseDto, IRegisterRequestDto, ILoginRequestDto } from 
 export class AuthenticationService {
     private readonly httpClient: HttpClient = inject(HttpClient);
     private readonly config: IEnvironment = inject(ENVIRONMENT_TOKEN);
-    // private readonly apiUrl = `${this.config.apiUrl}/api/auth`;
-    private readonly apiUrl = `/api/auth`;
+    private readonly apiUrl = `${this.config.apiUrl}/api/auth`;
 
     public readonly accessToken: WritableSignal<string> = signal("");
 
