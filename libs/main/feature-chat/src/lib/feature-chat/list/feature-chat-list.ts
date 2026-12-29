@@ -25,4 +25,9 @@ export class FeatureChatList implements OnInit {
         this.chatListService.getConversations()
             .subscribe();
     }
+
+    public test(): void {
+        this.chatListService.getConversations()
+            .subscribe();
+    }
 }
