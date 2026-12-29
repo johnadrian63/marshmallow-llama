@@ -21,9 +21,9 @@ export class AuthRefreshTokenStore implements RefreshTokenStore {
             return undefined;
         }
 
-        const { revoked: _, usedAt, claims, ...token } = row;
+        const { revoked: _, usedAt, claims, _id, ...token } = row;
 
-        return { ...token, usedAt: usedAt ?? undefined, claims: claims ?? undefined, };
+        return { ...token, id: _id.toString(), usedAt: usedAt ?? undefined, claims: claims ?? undefined, };
     }
 
     public async saveRefreshToken(record: RefreshTokenRecord): Promise<void> {
