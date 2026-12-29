@@ -4,9 +4,9 @@ import { RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { ILoginRequestDto } from "@org/shared/contracts";
 import { FormFieldValidatePipe, ErrorMessage } from "@org/shared/ui";
+import { AuthenticationService } from "@org/shared/authentication";
 
 import { FeatureAuth } from "../feature.auth";
-import { LoginService } from "./feature-auth-login.service";
 
 @Component({
     selector: "lib-feature-auth-login",
@@ -19,9 +19,6 @@ import { LoginService } from "./feature-auth-login.service";
         FormFieldValidatePipe,
         ErrorMessage
     ],
-    providers: [
-        LoginService
-    ]
 })
 export class FeatureAuthLogin extends FeatureAuth {
     public readonly loginModel: WritableSignal<ILoginRequestDto> = signal({
@@ -44,7 +41,7 @@ export class FeatureAuthLogin extends FeatureAuth {
                 action: async (field) => {
                     try {
                         this.isLoading.set(true);
-                        const result = await lastValueFrom(this.loginService.login(field().value()));
+                        const result = await lastValueFrom(this.authenticationService.login(field().value()));
 
                         console.log(result);
                     } catch (errorResponse) {
@@ -56,5 +53,5 @@ export class FeatureAuthLogin extends FeatureAuth {
             }
         });
 
-    private readonly loginService: LoginService = inject(LoginService);
+    private readonly authenticationService: AuthenticationService = inject(AuthenticationService);
 }

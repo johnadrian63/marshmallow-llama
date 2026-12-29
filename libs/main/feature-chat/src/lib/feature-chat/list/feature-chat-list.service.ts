@@ -12,8 +12,4 @@ export class FeatureChatListService {
     public getConversations(): Observable<any> {
         return this.httpClient.get<any>(`${this.apiUrl}/conversation`, { withCredentials: true });
     }
-
-    public postRefreshToken(): Observable<any> {
-        return this.httpClient.post<any>(`${this.apiUrl}/auth/token/refresh`, {}, { withCredentials: true });
-    }
 }

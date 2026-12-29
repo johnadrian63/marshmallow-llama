@@ -1,5 +1,6 @@
 import { Route } from "@angular/router";
 import { MAIN_LAYOUT } from "@org/main/layout";
+import { authenticationGuard } from "@org/shared/authentication";
 
 export const appRoutes: Route[] = [
     {
@@ -10,6 +11,7 @@ export const appRoutes: Route[] = [
     {
         path: "chat",
         loadChildren: () => import("@org/main/feature-chat").then((c) => c.featureChatRoutes),
+        canActivate: [authenticationGuard],
         data: {
             layout: MAIN_LAYOUT
         }

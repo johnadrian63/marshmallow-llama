@@ -92,6 +92,7 @@ export class AuthController {
                 throw new BadRequestException(errorResponse.response);
             }
 
+            // @FIXME Add handling for invalid refresh token
             throw new BadRequestException("BAD_REQUEST");
         }
     }

@@ -4,10 +4,11 @@ import { RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { ICreateAccountDto } from "@org/shared/contracts";
 import { FormFieldValidate, FormFieldValidatePipe } from "@org/shared/ui";
+import { AuthenticationService } from "@org/shared/authentication";
 
 import { FeatureAuth } from "../feature.auth";
 import { IRegisterForm } from "./feature-auth-register.type";
-import { RegisterService } from "./feature-auth-register.service";
+
 
 @Component({
     selector: "lib-feature-auth-register",
@@ -20,12 +21,9 @@ import { RegisterService } from "./feature-auth-register.service";
         FormFieldValidatePipe,
         FormFieldValidate
     ],
-    providers: [
-        RegisterService
-    ]
 })
 export class FeatureAuthRegister extends FeatureAuth {
-    private readonly registerService: RegisterService = inject(RegisterService);
+    private readonly authenticationService: AuthenticationService = inject(AuthenticationService);
 
     public readonly registerModel: WritableSignal<IRegisterForm> = signal<IRegisterForm>({
         fullName: "",
@@ -91,7 +89,7 @@ export class FeatureAuthRegister extends FeatureAuth {
                         password: field.password().value(),
                     };
 
-                    const response = await lastValueFrom(this.registerService.register(params));
+                    const response = await lastValueFrom(this.authenticationService.register(params));
 
                     console.log(response);
                 } catch (error) {
