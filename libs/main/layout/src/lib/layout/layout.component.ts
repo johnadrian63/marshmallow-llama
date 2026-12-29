@@ -1,8 +1,8 @@
 import { Component, inject, Signal, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
-import { LayoutBuilderStyleAbstractComponent } from "@org/ui";
-import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
+import { LayoutBuilderStyleAbstractComponent } from "@org/shared/ui";
+import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/shared/util";
 
 import { LayoutHeader } from "./header";
 

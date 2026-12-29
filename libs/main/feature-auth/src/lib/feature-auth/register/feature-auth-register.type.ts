@@ -1,4 +1,4 @@
-import { IRegisterRequestDto } from "@org/contracts";
+import { IRegisterRequestDto } from "@org/shared/contracts";
 
 export interface IRegisterForm extends IRegisterRequestDto {
     confirmPassword: string;

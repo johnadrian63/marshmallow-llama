@@ -3,8 +3,8 @@ import {
     provideBrowserGlobalErrorListeners,
 } from "@angular/core";
 import { provideRouter } from "@angular/router";
-import { ENVIRONMENT_TOKEN } from "@org/util";
-import { MOBILE_VIEWPORT_TOKEN, MOBILE_VIEWPORT_VALUE } from "@org/ui";
+import { ENVIRONMENT_TOKEN } from "@org/shared/util";
+import { MOBILE_VIEWPORT_TOKEN, MOBILE_VIEWPORT_VALUE } from "@org/shared/ui";
 
 import { appRoutes } from "./app.routes";
 import { environment } from "../environments/environment";

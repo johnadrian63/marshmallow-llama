@@ -2,8 +2,8 @@ import { Component, inject, signal, WritableSignal } from "@angular/core";
 import { form, required, FormRoot, FormField } from "@angular/forms/signals";
 import { RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
-import { ILoginRequestDto } from "@org/contracts";
-import { FormFieldValidatePipe, ErrorMessage } from "@org/ui";
+import { ILoginRequestDto } from "@org/shared/contracts";
+import { FormFieldValidatePipe, ErrorMessage } from "@org/shared/ui";
 
 import { FeatureAuth } from "../feature.auth";
 import { LoginService } from "./feature-auth-login.service";

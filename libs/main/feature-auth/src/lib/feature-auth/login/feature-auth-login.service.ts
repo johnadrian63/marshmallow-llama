@@ -1,8 +1,8 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { ENVIRONMENT_TOKEN, IEnvironment } from "@org/util";
-import { IIssuedTokensResponseDto, ILoginRequestDto } from "@org/contracts";
+import { ENVIRONMENT_TOKEN, IEnvironment } from "@org/shared/util";
+import { IIssuedTokensResponseDto, ILoginRequestDto } from "@org/shared/contracts";
 
 @Injectable()
 export class LoginService {
@@ -11,6 +11,6 @@ export class LoginService {
     private readonly apiUrl = `${this.config.apiUrl}/api/auth`;
 
     public login(params: ILoginRequestDto): Observable<IIssuedTokensResponseDto> {
-        return this.httpClient.post<IIssuedTokensResponseDto>(`${this.apiUrl}/login`, params);
+        return this.httpClient.post<IIssuedTokensResponseDto>(`${this.apiUrl}/login`, params, { withCredentials: true });
     }
 }

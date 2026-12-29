@@ -1,6 +1,6 @@
 import { Component, inject, Signal, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
+import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/shared/util";
 
 @Component({
     selector: "lib-layout-header",

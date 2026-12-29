@@ -1,5 +1,5 @@
 import { Component, inject, Signal, signal } from "@angular/core";
-import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/util";
+import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/shared/util";
 
 @Component({
     selector: "lib-feature-chat-new",

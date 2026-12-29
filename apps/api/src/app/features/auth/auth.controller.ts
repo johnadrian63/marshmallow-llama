@@ -1,7 +1,7 @@
 import { IssuedTokens, Public, TokenPair, TokenService } from "@nestjs/authentication";
 import { hours, minutes, SkipThrottle, Throttle } from "@nestjs/throttler";
 import { ApiBody, ApiOkResponse } from "@nestjs/swagger";
-import { BadRequestException, Body, ConflictException, Controller, HttpCode, Inject, Post, Res, UnauthorizedException, UseFilters, UsePipes } from "@nestjs/common";
+import { BadRequestException, Body, ConflictException, Controller, Cookies, HttpCode, Inject, Post, Res, UnauthorizedException, UseFilters, UsePipes } from "@nestjs/common";
 import type { Response } from "express";
 
 import { CredentialsService } from "./credentials.service.js";
@@ -74,15 +74,26 @@ export class AuthController {
 
     @Post("token/refresh")
     @HttpCode(200)
+    @UseFilters(HttpExceptionFilter)
     public async refresh(
-        @Body(new DataValidationPipe(refreshTokenSchema)) body: RefreshTokenDto,
-        @Res({ passthrough: true }) response: Response
+        @Res({ passthrough: true }) response: Response,
+        @Cookies("refreshToken") refreshToken: string,
     ): Promise<TokenPair> {
-        const result = await this.tokenService.refresh(body.refreshToken);
+        try {
+            (new DataValidationPipe(refreshTokenSchema)).transform({ refreshToken });
 
-        this.setRefreshToken(response, result.refreshToken);
+            const result = await this.tokenService.refresh(refreshToken);
 
-        return result;
+            this.setRefreshToken(response, result.refreshToken);
+
+            return result;
+        } catch (errorResponse: any) {
+            if (errorResponse.response) {
+                throw new BadRequestException(errorResponse.response);
+            }
+
+            throw new BadRequestException("BAD_REQUEST");
+        }
     }
 
     @Post("token/revoke")
@@ -93,7 +104,7 @@ export class AuthController {
     }
 
     private setRefreshToken(response: Response, refreshToken: string): void {
-        response.cookie("refresh", refreshToken, {
+        response.cookie("refreshToken", refreshToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "strict",

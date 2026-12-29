@@ -1,4 +1,4 @@
-import { IEnvironment } from "@org/util";
+import { IEnvironment } from "@org/shared/util";
 
 export const environment: IEnvironment = {
     appName: "Marshmallow Llama",
