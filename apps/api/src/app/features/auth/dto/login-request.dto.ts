@@ -4,7 +4,7 @@ import { emailValidator } from "../../shared/validators/email.validator.js";
 
 export const loginRequestSchema = z.object({
     email: emailValidator,
-    password: z.string("PASSWORD_REQUIRED"),
+    password: z.string("Password is required."),
 });
 
 @ApiTags("LoginRequestDto")

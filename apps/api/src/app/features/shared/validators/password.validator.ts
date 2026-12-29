@@ -1,3 +1,8 @@
 import { z } from "zod";
 
-export const passwordValidator = z.string("PASSWORD_REQUIRED").min(12, "PASSWORD_TOO_SHORT").max(128, "PASSWORD_TOO_LONG");
+const MIN_PASSWORD_LENGTH = 12;
+const MAX_PASSWORD_LENGTH = 128;
+
+export const passwordValidator = z.string("Password is required")
+    .min(MIN_PASSWORD_LENGTH, `Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`)
+    .max(MAX_PASSWORD_LENGTH, `Password must not exceed ${MAX_PASSWORD_LENGTH} characters.`);

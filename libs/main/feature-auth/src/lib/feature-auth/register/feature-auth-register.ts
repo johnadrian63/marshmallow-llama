@@ -1,14 +1,13 @@
 import { Component, inject, signal, WritableSignal, } from "@angular/core";
 import { email, form, FormField, FormRoot, minLength, required, validate } from "@angular/forms/signals";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { ICreateAccountDto } from "@org/shared/contracts";
-import { FormFieldValidate, FormFieldValidatePipe } from "@org/shared/ui";
+import { FormFieldValidate, FormFieldValidatePipe, ErrorMessage } from "@org/shared/ui";
 import { AuthenticationService } from "@org/shared/authentication";
 
 import { FeatureAuth } from "../feature.auth";
 import { IRegisterForm } from "./feature-auth-register.type";
-
 
 @Component({
     selector: "lib-feature-auth-register",
@@ -19,12 +18,11 @@ import { IRegisterForm } from "./feature-auth-register.type";
         FormRoot,
         FormField,
         FormFieldValidatePipe,
-        FormFieldValidate
+        FormFieldValidate,
+        ErrorMessage
     ],
 })
 export class FeatureAuthRegister extends FeatureAuth {
-    private readonly authenticationService: AuthenticationService = inject(AuthenticationService);
-
     public readonly registerModel: WritableSignal<IRegisterForm> = signal<IRegisterForm>({
         fullName: "",
         email: "",
@@ -80,25 +78,28 @@ export class FeatureAuthRegister extends FeatureAuth {
     }, {
         submission: {
             action: async (field) => {
-                this.isLoading.set(true);
-
                 try {
+                    this.isLoading.set(true);
+                    this.errorResponse.set(null);
+
                     const params: ICreateAccountDto = {
                         fullName: field.fullName().value(),
                         email: field.email().value(),
                         password: field.password().value(),
                     };
 
-                    const response = await lastValueFrom(this.authenticationService.register(params));
+                    await lastValueFrom(this.authenticationService.register(params));
 
-                    console.log(response);
-                } catch (error) {
-                    console.error(error);
-                    // show error message here
+                    this.router.navigateByUrl("/chat");
+                } catch (errorResponse: any) {
+                    this.errorResponse.set(errorResponse);
                 } finally {
                     this.isLoading.set(false);
                 }
             },
         }
     });
+
+    private readonly authenticationService: AuthenticationService = inject(AuthenticationService);
+    private readonly router: Router = inject(Router);
 }

@@ -1,7 +1,6 @@
 import { IssuedTokens } from "@nestjs/authentication";
 import { ApiProperty, ApiTags } from "@nestjs/swagger";
 
-
 @ApiTags("IssuedTokensResponseDto")
 export class IssuedTokensResponseDto implements IssuedTokens {
     @ApiProperty({ type: String })

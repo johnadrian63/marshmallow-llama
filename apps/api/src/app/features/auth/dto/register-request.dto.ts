@@ -5,7 +5,7 @@ import { emailValidator } from "../../shared/validators/email.validator.js";
 import { passwordValidator } from "../../shared/validators/password.validator.js";
 
 export const registerRequestSchema = z.object({
-    fullName: z.string("FULL_NAME_REQUIRED").min(1, "FULL_NAME_REQUIRED").trim(),
+    fullName: z.string("Full name is required.").min(1, "Full name is required.").trim(),
     email: emailValidator,
     password: passwordValidator
 });

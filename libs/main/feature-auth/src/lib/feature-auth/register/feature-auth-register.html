@@ -20,6 +20,8 @@
             <!-- Registration Form -->
             <form [formRoot]="registerForm">
                 <fieldset [disabled]="isLoading()" class="space-y-3">
+                    <lib-error-message [errorResponse]="errorResponse()" class="mb-2"></lib-error-message>
+
                     <!-- Full Name -->
                     <div>
                         <label for="register-name" class="mb-1.5 block text-xs font-bold">
