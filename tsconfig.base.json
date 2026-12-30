@@ -55,6 +55,9 @@
             ],
             "@org/shared/nestjs-common/filters": [
                 "./libs/shared/nestjs-common/filters/src/index.ts"
+            ],
+            "@org/libs/shared/nestjs-common/pipes": [
+                "./libs/shared/nestjs-common/pipes/src/index.ts"
             ]
         }
     }

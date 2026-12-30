@@ -4,21 +4,28 @@
         "rootDir": "./src",
         "outDir": "../../dist/out-tsc",
         "module": "nodenext",
-        "types": [
-            "node"
-        ],
+        "types": ["node"],
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "target": "es2021",
         "moduleResolution": "nodenext"
     },
     "include": [
-        "src/**/*.ts"
+        "src/**/*.ts",
+        "../../libs/shared/nestjs-common/pipes/src/lib/data.validation.pipe.ts"
     ],
     "exclude": [
         "jest.config.ts",
         "jest.config.cts",
         "src/**/*.spec.ts",
         "src/**/*.test.ts"
+    ],
+    "references": [
+        {
+            "path": "../../libs/shared/nestjs-common/pipes"
+        },
+        {
+            "path": "../../libs/shared/nestjs-common/filters"
+        }
     ]
 }
