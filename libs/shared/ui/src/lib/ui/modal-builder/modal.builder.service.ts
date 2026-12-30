@@ -5,12 +5,9 @@ import {
     ViewContainerRef
 } from "@angular/core";
 
-import {
-    IModalBuilderConfig,
-    IModalBuilderHandlerRef
-} from "./handler/modal.builder.handler.interface";
 import { ModalBuilderComponent } from "./modal.builder.component";
 import { ModalBuilderHandlerService } from "./handler/modal.builder.handler.service";
+import { IModalBuilderConfig, IModalBuilderHandlerRef } from "./handler/modal.builder.handler.interface";
 
 export interface IModalBuilderService {
     config: IModalBuilderConfig;
@@ -38,9 +35,9 @@ export abstract class ModalBuilderService implements IModalBuilderService {
 
     protected readonly modalBuilderHandlerService: ModalBuilderHandlerService = inject(ModalBuilderHandlerService);
 
-    public abstract handleModalHeader(headerVcr: ViewContainerRef): void;
-    public abstract handleModalBody(bodyVcr: ViewContainerRef): void;
-    public abstract handleModalFooter(footerVcr: ViewContainerRef): void;
+    public abstract handleModalHeader(vcr: ViewContainerRef): void;
+    public abstract handleModalBody(vcr: ViewContainerRef): void;
+    public abstract handleModalFooter(vcr: ViewContainerRef): void;
     public abstract handleBeforeClosed(): void;
     public abstract handleAfterClosed(): void;
     public abstract handleSubmit(): Promise<void>;

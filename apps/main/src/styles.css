@@ -27,4 +27,10 @@
             @apply border-r-white border-b-white;
         }
     }
+
+    .windows-classic-dialog .mat-mdc-dialog-surface {
+        @apply p-0! rounded-none! bg-[#c0c0c0]!;
+        @apply border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] bg-[#c0c0c0] text-[13px] text-black shadow-[2px_2px_0_#808080];
+        box-shadow: 2px 2px 0 #404040;
+    }
 }

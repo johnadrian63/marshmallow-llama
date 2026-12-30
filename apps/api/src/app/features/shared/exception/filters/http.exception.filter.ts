@@ -29,15 +29,4 @@ export class HttpExceptionFilter implements ExceptionFilter {
             status,
         );
     }
-
-    // public extractErrors(exception: HttpException): string[] {
-    //     const response = exception.getResponse();
-    //     if (typeof response === "string") {
-    //         return [response];
-    //     }
-
-    //     const body = exceptionResponse === "string" ? { message: exceptionResponse } : (exceptionResponse as Record<string, any>);
-
-    //     if () {}
-    // }
 }

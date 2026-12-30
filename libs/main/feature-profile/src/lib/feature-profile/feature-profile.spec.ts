@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { FeatureChatList } from "./feature-chat-list";
+import { FeatureProfile } from "./feature-profile";
 
-describe("FeatureChatList", () => {
-    let component: FeatureChatList;
-    let fixture: ComponentFixture<FeatureChatList>;
+describe("FeatureProfile", () => {
+    let component: FeatureProfile;
+    let fixture: ComponentFixture<FeatureProfile>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [FeatureChatList],
+            imports: [FeatureProfile],
         }).compileComponents();
 
-        fixture = TestBed.createComponent(FeatureChatList);
+        fixture = TestBed.createComponent(FeatureProfile);
         component = fixture.componentInstance;
         await fixture.whenStable();
     });

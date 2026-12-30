@@ -1,5 +1,6 @@
 import { BadRequestException, Body, ConflictException, Controller, Get, Inject, Param, Post, UseFilters } from "@nestjs/common";
 import { CurrentUser } from "@nestjs/authentication";
+import { ApiBody, ApiParam } from "@nestjs/swagger";
 
 import { type TUser } from "../users/user.js";
 import { ConversationService } from "./conversation.service.js";
@@ -15,6 +16,7 @@ export class ConversationController {
     ) { }
 
     @Post()
+    @ApiBody({ type: CreateConversationDto })
     @UseFilters(HttpExceptionFilter)
     public async createConversation(
         @Body(new DataValidationPipe(createConversationSchema)) body: CreateConversationDto,
@@ -26,6 +28,12 @@ export class ConversationController {
     }
 
     @Post(":id/message")
+    @ApiParam({
+        name: "id",
+        type: String,
+        required: true
+    })
+    @ApiBody({ type: CreateConversationMessageDto })
     @UseFilters(HttpExceptionFilter)
     public async createMessage(
         @Body(new DataValidationPipe(createConversationMessageSchema)) body: CreateConversationMessageDto,
@@ -46,11 +54,13 @@ export class ConversationController {
     }
 
     @Get(":id/messages")
+    @ApiParam({
+        name: "id",
+        type: String,
+        required: true
+    })
     @UseFilters(HttpExceptionFilter)
-    public async getMessages(
-        @Param("id") conversationId: string,
-        @CurrentUser() user: TUser
-    ) {
+    public async getMessages(@Param("id") conversationId: string, @CurrentUser() user: TUser) {
         const result = await this.conversationService.getMessages(user.id, conversationId);
 
         return result;

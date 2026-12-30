@@ -1,6 +1,6 @@
-import { Component, inject, Signal, signal } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/shared/util";
+import { EnvironmentService } from "@org/shared/util";
 
 @Component({
     selector: "lib-layout-header",
@@ -11,8 +11,5 @@ import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/shared/util";
     ],
 })
 export class LayoutHeader {
-    private readonly environmentConfig: IEnvironment = inject(ENVIRONMENT_TOKEN);
-
-    public readonly appName: Signal<string> = signal(this.environmentConfig.appName).asReadonly();
-    public readonly abbr: Signal<string> = signal(this.environmentConfig.abbr).asReadonly();
+    public readonly environmentService: EnvironmentService = inject(EnvironmentService);
 }

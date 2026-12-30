@@ -1,11 +1,12 @@
 import { Routes } from "@angular/router";
+
 export const featureChatRoutes: Routes = [
     {
         path: "",
-        loadComponent: () => import("./list/feature-chat-list").then((c) => c.FeatureChatList)
+        loadComponent: () => import("./conversation/feature-chat-conversation").then((c) => c.FeatureChatConversation),
     },
     {
         path: "new",
-        loadComponent: () => import("./new/feature-chat-new").then((c) => c.FeatureChatNew)
-    }
+        loadComponent: () => import("./new/feature-chat-new").then((c) => c.FeatureChatNew),
+    },
 ];

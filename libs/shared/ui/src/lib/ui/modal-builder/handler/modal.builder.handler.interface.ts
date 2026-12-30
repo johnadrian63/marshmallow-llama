@@ -15,6 +15,7 @@ export interface IModalBuilderConfig<T = any> {
     minWidth?: string;
     maxWidth?: string;
     focus?: boolean;
+    panelClass?: string[],
     providers?: Array<Provider | StaticProvider>;
 }
 

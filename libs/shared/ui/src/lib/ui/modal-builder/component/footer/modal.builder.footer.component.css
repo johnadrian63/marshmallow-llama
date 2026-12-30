@@ -1,5 +1,5 @@
 @reference "tailwindcss";
 
 :host {
-    @apply w-full flex justify-between;
+    @apply p-0.5;
 }
