@@ -28,6 +28,7 @@ export class ModalBuilderHandlerService implements IModalBuilderHandlerService {
             minHeight: config.minHeight,
             minWidth: config.minWidth,
             autoFocus: config.focus,
+            panelClass: ["windows-classic-dialog", ...config.panelClass ??= []],
             injector: Injector.create({
                 providers: config.providers ?? []
             })
