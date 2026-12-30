@@ -7,6 +7,7 @@ import { ThrottlerModule, minutes, normalizeIp, ThrottlerGuard } from "@nestjs/t
 import { Connection } from "mongoose";
 
 import { envSchema, Env } from "../config.js";
+import { AIModule } from "./features/ai/ai.module.js";
 import { ChatModule } from "./features/chat/chat.module.js";
 import { AuthModule } from "./features/auth/auth.module.js";
 import { UsersModule } from "./features/users/users.module.js";
@@ -75,6 +76,7 @@ import { ConversationModule } from "./features/conversation/conversation.module.
         ]),
         AuthModule,
         UsersModule,
+        AIModule,
         ChatModule,
         ConversationModule,
         SandboxModule,
