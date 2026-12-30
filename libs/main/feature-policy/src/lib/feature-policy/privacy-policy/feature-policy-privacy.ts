@@ -1,5 +1,5 @@
 import { Component, inject, Signal, signal } from "@angular/core";
-import { EnvironmentService } from "@org/shared/util";
+import { EnvironmentService } from "@org/shared/ng-common/util";
 
 @Component({
     selector: "lib-feature-policy",

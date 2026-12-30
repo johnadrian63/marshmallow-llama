@@ -24,15 +24,6 @@
         },
         {
             "path": "../../libs/main/layout"
-        },
-        {
-            "path": "../../libs/shared/authentication"
-        },
-        {
-            "path": "../../libs/shared/ui"
-        },
-        {
-            "path": "../../libs/shared/util"
         }
     ]
 }

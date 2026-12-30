@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { LayoutBuilder, LayoutBuilderService, LayoutBuilderStyleRendererComponent } from "@org/shared/ui";
+import { LayoutBuilder, LayoutBuilderService, LayoutBuilderStyleRendererComponent } from "@org/shared/ng-common/ui";
 
 import { AppLayoutBuilderService } from "./app.layout.builder.service";
 

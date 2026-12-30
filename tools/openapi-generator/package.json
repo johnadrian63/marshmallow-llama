@@ -7,7 +7,7 @@
     "type": "module",
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
-        "generate": "node scripts/generator.ts"
+        "generate:main": "node scripts/generate-for-main.script.ts"
     },
     "keywords": [],
     "author": "",

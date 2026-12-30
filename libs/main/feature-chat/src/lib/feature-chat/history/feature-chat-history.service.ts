@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable, ResourceRef } from "@angular/core";
 import { rxResource } from "@angular/core/rxjs-interop";
-import { IEnvironment, ENVIRONMENT_TOKEN, DataCollatorService } from "@org/shared/util";
+import { IEnvironment, ENVIRONMENT_TOKEN, DataCollatorService } from "@org/shared/ng-common/util";
 
 @Injectable()
 export class FeatureChatHistoryService extends DataCollatorService<any | undefined> {

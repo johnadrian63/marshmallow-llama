@@ -1,4 +1,4 @@
-import { IEnvironment } from "@org/shared/util";
+import { IEnvironment } from "@org/shared/ng-common/util";
 
 export const environment: IEnvironment = {
     appName: "Marshmallow Llama",

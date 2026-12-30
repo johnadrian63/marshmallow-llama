@@ -29,11 +29,11 @@
             "@org/main/feature-auth": [
                 "./libs/main/feature-auth/src/index.ts"
             ],
-            "@org/shared/ui": [
-                "./libs/shared/ui/src/index.ts"
+            "@org/shared/ng-common/ui": [
+                "./libs/shared/ng-common/ui/src/index.ts"
             ],
-            "@org/shared/util": [
-                "./libs/shared/util/src/index.ts"
+            "@org/shared/ng-common/util": [
+                "./libs/shared/ng-common/util/src/index.ts"
             ],
             "@org/shared/contracts": [
                 "./libs/shared/contracts/src/index.ts"
@@ -47,8 +47,8 @@
             "@org/sandbox/feature-test": [
                 "./libs/sandbox/feature-test/src/index.ts"
             ],
-            "@org/shared/authentication": [
-                "./libs/shared/authentication/src/index.ts"
+            "@org/shared/ng-common/authentication": [
+                "./libs/shared/ng-common/authentication/src/index.ts"
             ],
             "@org/main/feature-profile": [
                 "./libs/main/feature-profile/src/index.ts"

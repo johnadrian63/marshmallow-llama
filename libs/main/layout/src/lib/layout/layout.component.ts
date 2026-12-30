@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
-import { LayoutBuilderStyleAbstractComponent } from "@org/shared/ui";
+import { LayoutBuilderStyleAbstractComponent } from "@org/shared/ng-common/ui";
 
 import { LayoutHeader } from "./header";
 

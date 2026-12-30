@@ -33,16 +33,16 @@ Uses `workspace:` protocol - symlinks only created when explicitly declared.
 
 ```bash
 # From consumer directory
-pnpm add @org/shared/ui --workspace
+pnpm add @org/shared/ng-common/ui --workspace
 
 # Or with --filter from anywhere
-pnpm add @org/shared/ui --filter @org/app --workspace
+pnpm add @org/shared/ng-common/ui --filter @org/app --workspace
 ```
 
 Result in `package.json`:
 
 ```json
-{ "dependencies": { "@org/shared/ui": "workspace:*" } }
+{ "dependencies": { "@org/shared/ng-common/ui": "workspace:*" } }
 ```
 
 ---
@@ -52,13 +52,13 @@ Result in `package.json`:
 Also uses `workspace:` protocol.
 
 ```bash
-yarn workspace @org/app add @org/shared/ui
+yarn workspace @org/app add @org/shared/ng-common/ui
 ```
 
 Result in `package.json`:
 
 ```json
-{ "dependencies": { "@org/shared/ui": "workspace:^" } }
+{ "dependencies": { "@org/shared/ng-common/ui": "workspace:^" } }
 ```
 
 ---
@@ -68,13 +68,13 @@ Result in `package.json`:
 No `workspace:` protocol. npm auto-symlinks workspace packages.
 
 ```bash
-npm install @org/shared/ui --workspace @org/app
+npm install @org/shared/ng-common/ui --workspace @org/app
 ```
 
 Result in `package.json`:
 
 ```json
-{ "dependencies": { "@org/shared/ui": "*" } }
+{ "dependencies": { "@org/shared/ng-common/ui": "*" } }
 ```
 
 npm resolves to local workspace automatically during install.
@@ -86,13 +86,13 @@ npm resolves to local workspace automatically during install.
 Supports `workspace:` protocol (pnpm-compatible).
 
 ```bash
-cd packages/app && bun add @org/shared/ui
+cd packages/app && bun add @org/shared/ng-common/ui
 ```
 
 Result in `package.json`:
 
 ```json
-{ "dependencies": { "@org/shared/ui": "workspace:*" } }
+{ "dependencies": { "@org/shared/ng-common/ui": "workspace:*" } }
 ```
 
 ---
@@ -102,13 +102,13 @@ Result in `package.json`:
 **Example 1: pnpm - link ui lib to app**
 
 ```bash
-pnpm add @org/shared/ui --filter @org/app --workspace
+pnpm add @org/shared/ng-common/ui --filter @org/app --workspace
 ```
 
 **Example 2: npm - link multiple packages**
 
 ```bash
-npm install @org/data-access @org/shared/ui --workspace @org/dashboard
+npm install @org/data-access @org/shared/ng-common/ui --workspace @org/dashboard
 ```
 
 **Example 3: Debug "Cannot find module"**

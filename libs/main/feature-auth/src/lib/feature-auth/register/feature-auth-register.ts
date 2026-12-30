@@ -3,8 +3,8 @@ import { email, form, FormField, FormRoot, minLength, required, validate } from 
 import { Router, RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { ICreateAccountDto } from "@org/shared/contracts";
-import { FormFieldValidate, FormFieldValidatePipe, ErrorMessage } from "@org/shared/ui";
-import { AuthenticationService } from "@org/shared/authentication";
+import { FormFieldValidate, FormFieldValidatePipe, ErrorMessage } from "@org/shared/ng-common/ui";
+import { AuthenticationService } from "@org/shared/ng-common/authentication";
 
 import { FeatureAuth } from "../feature.auth";
 import { IRegisterForm } from "./feature-auth-register.type";

@@ -1,4 +1,4 @@
-import { ContextBuilder, IContextBuilderBaseController } from "@org/shared/util";
+import { ContextBuilder, IContextBuilderBaseController } from "@org/shared/ng-common/util";
 
 export interface ILayoutBuilderStyleContextBuilderController extends IContextBuilderBaseController {
     onSidebarExpand(expand: boolean): void;

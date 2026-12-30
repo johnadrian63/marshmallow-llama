@@ -1,7 +1,7 @@
 import { inject, Service, signal, WritableSignal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { map, Observable } from "rxjs";
-import { ENVIRONMENT_TOKEN, IEnvironment } from "@org/shared/util";
+import { ENVIRONMENT_TOKEN, IEnvironment } from "@org/shared/ng-common/util";
 import { IIssuedTokensResponseDto, IRegisterRequestDto, ILoginRequestDto } from "@org/shared/contracts";
 
 @Service()

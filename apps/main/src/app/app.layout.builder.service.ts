@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { LayoutBuilderService } from "@org/shared/ui";
+import { LayoutBuilderService } from "@org/shared/ng-common/ui";
 import { LayoutComponent, MAIN_LAYOUT } from "@org/main/layout";
 
 @Injectable()

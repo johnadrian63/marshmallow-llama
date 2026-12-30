@@ -1,5 +1,5 @@
 import { Service } from "@angular/core";
-import { ContextBuilderService } from "@org/shared/util";
+import { ContextBuilderService } from "@org/shared/ng-common/util";
 
 import { LayoutBuilderContextController } from "./layout.builder.style.context.controller";
 import { LayoutBuilderStyleContextDataLoader } from "./layout.builder.style.context.data.loader";

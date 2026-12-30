@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { EnvironmentService } from "@org/shared/util";
+import { EnvironmentService } from "@org/shared/ng-common/util";
 
 @Component({
     selector: "lib-layout-header",
