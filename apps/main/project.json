@@ -6,7 +6,8 @@
     "sourceRoot": "apps/main/src",
     "tags": [
         "type:app",
-        "scope:main"
+        "scope:main",
+        "platform:angular"
     ],
     "targets": {
         "build": {

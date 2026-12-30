@@ -6,7 +6,8 @@
     "tags": [
         "npm:private",
         "type:app",
-        "scope:notes-api"
+        "scope:notes-api",
+        "platform:nestjs"
     ],
     "targets": {
         "prune-lockfile": {

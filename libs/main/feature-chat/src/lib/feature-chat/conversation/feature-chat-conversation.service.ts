@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ICreateConversationDto } from "@org/shared/contracts";
-import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/shared/util";
+import { IEnvironment, ENVIRONMENT_TOKEN } from "@org/shared/ng-common/util";
 
 @Injectable()
 export class FeatureChatConversationService {

@@ -6,7 +6,8 @@
     "tags": [
         "npm:private",
         "type:app",
-        "scope:api"
+        "scope:api",
+        "platform:nestjs"
     ],
     "targets": {
         "prune-lockfile": {
@@ -97,7 +98,7 @@
                     "minify": false
                 },
                 "production": {
-                    "minify": true
+                    "minify": false
                 }
             }
         }

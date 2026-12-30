@@ -3,8 +3,8 @@ import { form, required, FormRoot, FormField } from "@angular/forms/signals";
 import { Router, RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { ILoginRequestDto } from "@org/shared/contracts";
-import { AuthenticationService } from "@org/shared/authentication";
-import { FormFieldValidatePipe, ErrorMessage } from "@org/shared/ui";
+import { AuthenticationService } from "@org/shared/ng-common/authentication";
+import { FormFieldValidatePipe, ErrorMessage } from "@org/shared/ng-common/ui";
 
 import { FeatureAuth } from "../feature.auth";
 

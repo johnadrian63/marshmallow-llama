@@ -5,10 +5,18 @@
         "outDir": "../../dist/out-tsc",
         "composite": true,
         "types": [],
-        "lib": ["es2022", "dom"]
+        "lib": [
+            "es2022",
+            "dom"
+        ]
     },
-    "include": ["src/**/*.ts"],
-    "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"],
+    "include": [
+        "src/**/*.ts"
+    ],
+    "exclude": [
+        "src/**/*.spec.ts",
+        "src/**/*.test.ts"
+    ],
     "references": [
         {
             "path": "../../libs/main/feature-policy"
@@ -26,13 +34,13 @@
             "path": "../../libs/main/layout"
         },
         {
-            "path": "../../libs/shared/authentication"
+            "path": "../../libs/shared/ng-common/authentication"
         },
         {
-            "path": "../../libs/shared/ui"
+            "path": "../../libs/shared/ng-common/ui"
         },
         {
-            "path": "../../libs/shared/util"
+            "path": "../../libs/shared/ng-common/util"
         }
     ]
 }

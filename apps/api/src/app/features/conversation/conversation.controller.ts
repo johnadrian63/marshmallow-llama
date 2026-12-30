@@ -1,11 +1,11 @@
 import { BadRequestException, Body, ConflictException, Controller, Get, Inject, Param, Post, UseFilters } from "@nestjs/common";
 import { CurrentUser } from "@nestjs/authentication";
 import { ApiBody, ApiParam } from "@nestjs/swagger";
+import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
+import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
 
 import { type TUser } from "../users/user.js";
 import { ConversationService } from "./conversation.service.js";
-import { DataValidationPipe } from "../shared/pipes/data.validation.pipe.js";
-import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
 import { CreateConversationDto, createConversationSchema } from "./dto/create.conversation.dto.js";
 import { CreateConversationMessageDto, createConversationMessageSchema } from "./dto/create.conversation.message.dto.js";
 

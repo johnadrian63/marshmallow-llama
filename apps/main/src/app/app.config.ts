@@ -3,9 +3,9 @@ import {
     provideBrowserGlobalErrorListeners,
 } from "@angular/core";
 import { provideRouter } from "@angular/router";
-import { ENVIRONMENT_TOKEN } from "@org/shared/util";
-import { MOBILE_VIEWPORT_TOKEN, MOBILE_VIEWPORT_VALUE } from "@org/shared/ui";
-import { authenticationInterceptor } from "@org/shared/authentication";
+import { ENVIRONMENT_TOKEN } from "@org/shared/ng-common/util";
+import { MOBILE_VIEWPORT_TOKEN, MOBILE_VIEWPORT_VALUE } from "@org/shared/ng-common/ui";
+import { authenticationInterceptor } from "@org/shared/ng-common/authentication";
 
 import { appRoutes } from "./app.routes";
 import { environment } from "../environments/environment";

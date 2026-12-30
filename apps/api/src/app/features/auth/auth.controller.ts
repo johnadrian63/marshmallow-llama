@@ -3,14 +3,14 @@ import { hours, minutes, SkipThrottle, Throttle } from "@nestjs/throttler";
 import { ApiBody, ApiOkResponse } from "@nestjs/swagger";
 import { BadRequestException, Body, ConflictException, Controller, Cookies, HttpCode, Inject, Post, Res, UnauthorizedException, UseFilters, UsePipes } from "@nestjs/common";
 import type { Response } from "express";
+import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
+import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
 
 import { CredentialsService } from "./credentials.service.js";
 import { IssuedTokensResponseDto } from "./dto/issued-tokens-response.dto.js";
-import { DataValidationPipe } from "../shared/pipes/data.validation.pipe.js";
 import { LoginRequestDto, loginRequestSchema } from "./dto/login-request.dto.js";
 import { refreshTokenSchema, RefreshTokenDto } from "./dto/refresh-token.dto.js";
 import { RegisterRequestDto, registerRequestSchema } from "./dto/register-request.dto.js";
-import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
 
 @Public()
 @Controller("auth")

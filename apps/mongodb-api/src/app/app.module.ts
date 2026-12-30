@@ -8,9 +8,9 @@ import { MongooseModule } from "@nestjs/mongoose";
 
 import { Env, envSchema } from "../config.js";
 import { AuthModule } from "./auth/auth.module.js";
-import { AppController } from "./app.controller.js";
 import { UsersModule } from "./users/users.module.js";
 import { accountEmail } from "./auth/account-email.js";
+import { AccountsModule } from "./accounts/accounts.module.js";
 
 @Module({
     imports: [
@@ -73,8 +73,8 @@ import { accountEmail } from "./auth/account-email.js";
         ]),
         AuthModule,
         UsersModule,
+        AccountsModule,
     ],
-    controllers: [AppController],
     providers: [
         {
             provide: APP_PIPE,

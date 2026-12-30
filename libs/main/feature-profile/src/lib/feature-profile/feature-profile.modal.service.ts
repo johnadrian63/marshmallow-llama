@@ -1,5 +1,5 @@
 import { Injectable, ViewContainerRef } from "@angular/core";
-import { ModalBuilderBodyComponent, ModalBuilderFooterComponent, ModalBuilderHeaderComponent, ModalBuilderService } from "@org/shared/ui";
+import { ModalBuilderBodyComponent, ModalBuilderFooterComponent, ModalBuilderHeaderComponent, ModalBuilderService } from "@org/shared/ng-common/ui";
 
 @Injectable()
 export class FeatureProfileModalService extends ModalBuilderService {

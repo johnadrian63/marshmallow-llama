@@ -1,0 +1,53 @@
+{
+    "name": "filters",
+    "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "libs/shared/nestjs-common/filters/src",
+    "projectType": "library",
+    "tags": [
+        "type:util",
+        "scope:shared",
+        "platform:nestjs"
+    ],
+    "targets": {
+        "test": {
+            "options": {
+                "env": {
+                    "...": true,
+                    "NODE_OPTIONS": "--experimental-vm-modules"
+                }
+            }
+        },
+        "build": {
+            "executor": "@nx/esbuild:esbuild",
+            "outputs": [
+                "{options.outputPath}"
+            ],
+            "defaultConfiguration": "production",
+            "options": {
+                "main": "libs/shared/nestjs-common/filters/src/index.ts",
+                "outputPath": "dist/libs/shared/nestjs-common/filters",
+                "outputFileName": "main.js",
+                "tsConfig": "libs/shared/nestjs-common/filters/tsconfig.lib.json",
+                "platform": "node",
+                "format": [
+                    "esm"
+                ],
+                "assets": [
+                    {
+                        "glob": "libs/shared/nestjs-common/filters/README.md",
+                        "input": ".",
+                        "output": "."
+                    }
+                ]
+            },
+            "configurations": {
+                "development": {
+                    "minify": false
+                },
+                "production": {
+                    "minify": true
+                }
+            }
+        }
+    }
+}

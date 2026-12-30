@@ -1,0 +1,21 @@
+{
+    "name": "pipes",
+    "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "libs/shared/nestjs-common/pipes/src",
+    "projectType": "library",
+    "tags": [
+        "type:util",
+        "scope:shared",
+        "platform:nestjs"
+    ],
+    "targets": {
+        "test": {
+            "options": {
+                "env": {
+                    "...": true,
+                    "NODE_OPTIONS": "--experimental-vm-modules"
+                }
+            }
+        }
+    }
+}

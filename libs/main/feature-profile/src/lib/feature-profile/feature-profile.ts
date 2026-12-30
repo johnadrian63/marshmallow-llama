@@ -1,5 +1,5 @@
 import { Component, inject } from "@angular/core";
-import { ModalBuilderHandlerService } from "@org/shared/ui";
+import { ModalBuilderHandlerService } from "@org/shared/ng-common/ui";
 
 import { FeatureProfileModalService } from "./feature-profile.modal.service";
 

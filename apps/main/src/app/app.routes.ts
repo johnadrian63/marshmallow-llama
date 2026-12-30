@@ -1,6 +1,6 @@
 import { Route } from "@angular/router";
 import { MAIN_LAYOUT } from "@org/main/layout";
-import { authenticationGuard } from "@org/shared/authentication";
+import { authenticationGuard } from "@org/shared/ng-common/authentication";
 
 export const appRoutes: Route[] = [
     {
