@@ -1,8 +1,8 @@
 module.exports = {
     displayName: "util",
-    preset: "../../../jest.preset.js",
+    preset: "../../../../jest.preset.js",
     setupFilesAfterEnv: ["<rootDir>/src/test-setup.ts"],
-    coverageDirectory: "../../../coverage/libs/shared/util",
+    coverageDirectory: "../../../../coverage/libs/shared/ng-common/util",
     transform: {
         "^.+\\.(ts|mjs|js|html)$": [
             "jest-preset-angular",

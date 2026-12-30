@@ -1,8 +1,8 @@
 module.exports = {
     displayName: "authentication",
-    preset: "../../../jest.preset.js",
+    preset: "../../../../jest.preset.js",
     setupFilesAfterEnv: ["<rootDir>/src/test-setup.ts"],
-    coverageDirectory: "../../../coverage/libs/shared/authentication",
+    coverageDirectory: "../../../../coverage/libs/shared/ng-common/authentication",
     transform: {
         "^.+\\.(ts|mjs|js|html)$": [
             "jest-preset-angular",

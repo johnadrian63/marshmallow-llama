@@ -23,7 +23,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
                 statusCode: status,
                 timetamp: new Date().toString(),
                 path: request.url,
-                errors: body.errors ?? (Array.isArray(body.message) ? body.message : [body.message]),
+                errors: body["errors"] ?? (Array.isArray(body["message"]) ? body["message"] : [body["message"]]),
 
             },
             status,

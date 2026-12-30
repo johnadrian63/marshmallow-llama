@@ -4,7 +4,7 @@ import { ConfigService } from "@nestjs/config";
 import { ListResponse, Ollama } from "ollama";
 
 import { Env } from "../../../config.js";
-import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
+import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
 
 @Controller("ai")
 @Public()

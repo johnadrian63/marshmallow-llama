@@ -1,8 +1,8 @@
 import { Controller, Post, UseFilters } from "@nestjs/common";
 import { Public } from "@nestjs/authentication";
 
+import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
 import { CustomException } from "../shared/exception/custom.exception.js";
-import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
 
 @Public()
 @Controller("exception")

@@ -36,7 +36,18 @@ const eslintConfig = [
                             sourceTag: "type:ui",
                             onlyDependOnLibsWithTags: ["type:ui", "type:util"],
                         },
-                        // Main scope
+                        // Angular platform
+                        {
+                            sourceTag: "platform:angular",
+                            onlyDependOnLibsWithTags: ["platform:angular"],
+                        },
+
+                        // NestJS platform
+                        {
+                            sourceTag: "platform:nestjs",
+                            onlyDependOnLibsWithTags: ["platform:nestjs"],
+                        },
+                        // Frontend: Main scope
                         {
                             sourceTag: "scope:main",
                             onlyDependOnLibsWithTags: [
@@ -44,11 +55,27 @@ const eslintConfig = [
                                 "scope:shared",
                             ],
                         },
-                        // API scope
+                        // Frontend: Sandbox scope
+                        {
+                            sourceTag: "scope:sandbox",
+                            onlyDependOnLibsWithTags: [
+                                "scope:sandbox",
+                                "scope:shared",
+                            ],
+                        },
+                        // Backend: API scope
                         {
                             sourceTag: "scope:api",
                             onlyDependOnLibsWithTags: [
                                 "scope:api",
+                                "scope:shared",
+                            ],
+                        },
+                        // Backend: MongoDB-API scope
+                        {
+                            sourceTag: "scope:mongodb-api",
+                            onlyDependOnLibsWithTags: [
+                                "scope:mongodb-api",
                                 "scope:shared",
                             ],
                         },

@@ -5,7 +5,7 @@ import { ApiBody, ApiParam } from "@nestjs/swagger";
 import { type TUser } from "../users/user.js";
 import { ConversationService } from "./conversation.service.js";
 import { DataValidationPipe } from "../shared/pipes/data.validation.pipe.js";
-import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
+import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
 import { CreateConversationDto, createConversationSchema } from "./dto/create.conversation.dto.js";
 import { CreateConversationMessageDto, createConversationMessageSchema } from "./dto/create.conversation.message.dto.js";
 

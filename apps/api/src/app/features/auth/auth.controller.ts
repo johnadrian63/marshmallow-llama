@@ -10,7 +10,7 @@ import { DataValidationPipe } from "../shared/pipes/data.validation.pipe.js";
 import { LoginRequestDto, loginRequestSchema } from "./dto/login-request.dto.js";
 import { refreshTokenSchema, RefreshTokenDto } from "./dto/refresh-token.dto.js";
 import { RegisterRequestDto, registerRequestSchema } from "./dto/register-request.dto.js";
-import { HttpExceptionFilter } from "../shared/exception/filters/http.exception.filter.js";
+import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
 
 @Public()
 @Controller("auth")

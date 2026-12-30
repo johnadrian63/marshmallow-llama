@@ -52,6 +52,9 @@
             ],
             "@org/main/feature-profile": [
                 "./libs/main/feature-profile/src/index.ts"
+            ],
+            "@org/shared/nestjs-common/filters": [
+                "./libs/shared/nestjs-common/filters/src/index.ts"
             ]
         }
     }

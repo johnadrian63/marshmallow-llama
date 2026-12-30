@@ -1,12 +1,13 @@
 {
     "name": "authentication",
-    "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+    "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
     "sourceRoot": "libs/shared/authentication/src",
     "prefix": "lib",
     "projectType": "library",
     "tags": [
         "type:util",
-        "scope:shared"
+        "scope:shared",
+        "platform:angular"
     ],
     "// targets": "to see all targets run: nx show project authentication --web",
     "targets": {}

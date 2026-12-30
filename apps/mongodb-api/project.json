@@ -6,7 +6,8 @@
     "tags": [
         "npm:private",
         "type:app",
-        "scope:mongodb-api"
+        "scope:mongodb-api",
+        "platform:nestjs"
     ],
     "targets": {
         "prune-lockfile": {
