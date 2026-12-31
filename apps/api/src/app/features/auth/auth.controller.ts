@@ -1,15 +1,15 @@
 import { IssuedTokens, Public, TokenPair, TokenService } from "@nestjs/authentication";
 import { hours, minutes, SkipThrottle, Throttle } from "@nestjs/throttler";
 import { ApiBody, ApiOkResponse } from "@nestjs/swagger";
-import { BadRequestException, Body, ConflictException, Controller, Cookies, HttpCode, Inject, Post, Res, UnauthorizedException, UseFilters, UsePipes } from "@nestjs/common";
+import { BadRequestException, Body, ConflictException, Controller, Cookies, HttpCode, Inject, Post, Res, UnauthorizedException, UseFilters } from "@nestjs/common";
 import type { Response } from "express";
 import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
 import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
 
 import { CredentialsService } from "./credentials.service.js";
+import { refreshTokenSchema } from "./dto/refresh-token.dto.js";
 import { IssuedTokensResponseDto } from "./dto/issued-tokens-response.dto.js";
 import { LoginRequestDto, loginRequestSchema } from "./dto/login-request.dto.js";
-import { refreshTokenSchema, RefreshTokenDto } from "./dto/refresh-token.dto.js";
 import { RegisterRequestDto, registerRequestSchema } from "./dto/register-request.dto.js";
 
 @Public()
@@ -95,9 +95,8 @@ export class AuthController {
 
     @Post("token/revoke")
     @HttpCode(204)
-    @UsePipes(new DataValidationPipe(refreshTokenSchema))
-    public async revoke(@Body({ schema: refreshTokenSchema }) body: RefreshTokenDto): Promise<void> {
-        await this.tokenService.revoke(body.refreshToken);
+    public async revoke(@Cookies("refreshToken") refreshToken: string): Promise<void> {
+        await this.tokenService.revoke(refreshToken);
     }
 
     private setRefreshToken(response: Response, refreshToken: string): void {

@@ -1,19 +1,39 @@
 import { Route } from "@angular/router";
-import { MAIN_LAYOUT } from "@org/main/layout";
-import { authenticationGuard } from "@org/shared/ng-common/authentication";
+import { LAYOUT_HEADER_ONLY, LAYOUT_WITH_SIDEBAR } from "@org/main/layout";
+import { authenticationGuard, currentUserResolver } from "@org/shared/ng-common/authentication";
 
 export const appRoutes: Route[] = [
     {
         path: "",
-        redirectTo: "chat",
-        pathMatch: "full",
-    },
-    {
-        path: "chat",
-        loadChildren: () => import("@org/main/feature-chat").then((c) => c.featureChatRoutes),
+        children: [
+            {
+                path: "",
+                redirectTo: "chat",
+                pathMatch: "full",
+            },
+            {
+                path: "chat",
+                loadChildren: () => import("@org/main/feature-chat").then((c) => c.featureChatRoutes),
+                data: {
+                    layout: LAYOUT_WITH_SIDEBAR
+                }
+            },
+            {
+                path: "profile",
+                loadComponent: () => import("@org/main/feature-profile").then((c) => c.FeatureProfile),
+                data: {
+                    layout: LAYOUT_WITH_SIDEBAR
+                },
+            },
+            {
+                path: "",
+                outlet: "sidebar",
+                loadComponent: () => import("@org/main/feature-sidebar").then((c) => c.FeatureSidebar),
+            }
+        ],
         canActivate: [authenticationGuard],
-        data: {
-            layout: MAIN_LAYOUT
+        resolve: {
+            currentUser: currentUserResolver
         }
     },
     {
@@ -21,22 +41,10 @@ export const appRoutes: Route[] = [
         loadChildren: () => import("@org/main/feature-auth").then((c) => c.featureAuthRoutes),
     },
     {
-        path: "profile",
-        loadComponent: () => import("@org/main/feature-profile").then((c) => c.FeatureProfile),
-        data: {
-            layout: MAIN_LAYOUT
-        },
-    },
-    {
         path: "policy",
         loadChildren: () => import("@org/main/feature-policy").then((c) => c.featurePolicyRoutes),
         data: {
-            layout: MAIN_LAYOUT
-        }
+            layout: LAYOUT_HEADER_ONLY
+        },
     },
-    {
-        path: "",
-        outlet: "sidebar",
-        loadComponent: () => import("@org/main/feature-sidebar").then((c) => c.FeatureSidebar),
-    }
 ];

@@ -6,3 +6,4 @@ export * from "./issuedTokensResponseDto";
 export * from "./createConversationDto";
 export * from "./createConversationMessageDto";
 export * from "./userResponseDto";
+export * from "./userUpdateRequestDto";

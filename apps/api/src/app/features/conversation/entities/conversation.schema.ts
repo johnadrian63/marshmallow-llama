@@ -1,6 +1,9 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { HydratedDocument, Types } from "mongoose";
 
+import { UserDocument } from "../../users/entities/user.schema.js";
+import { ConversationResponseDto } from "../dto/conversation-response.dto.js";
+
 export type ConversationDocument = HydratedDocument<Conversation>;
 
 @Schema({ timestamps: true, versionKey: false })
@@ -31,3 +34,22 @@ ConversationSchema.index({ user: 1, updatedAt: -1 })
             };
         }
     });
+
+export type PopulatedConversationDocument = Omit<ConversationDocument, "user"> & { user: UserDocument; };
+
+export const toConversation = (conversation: PopulatedConversationDocument): ConversationResponseDto => {
+    return {
+        id: conversation.id,
+        user: {
+            id: conversation.user.id,
+            fullName: conversation.user.fullName,
+            email: conversation.user.email,
+            profilePhotoUrl: conversation.user.profilePhotoUrl,
+            createdAt: conversation.user.createdAt.toISOString(),
+        },
+        title: conversation.title,
+        aiModel: conversation.aiModel,
+        createdAt: conversation.createdAt.toISOString(),
+        updatedAt: conversation.updatedAt.toISOString(),
+    };
+};

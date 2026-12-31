@@ -1,7 +1,7 @@
 import { ApiProperty, ApiTags } from "@nestjs/swagger";
 import z from "zod";
 
-import { type MessageRole, type MessageStatus } from "../../../database/conversation.message.schema.js";
+import { type MessageRole, type MessageStatus } from "../entities/conversation.message.schema.js";
 
 export const createConversationMessageSchema = z.object({
     sequence: z.number("Sequence is required"),

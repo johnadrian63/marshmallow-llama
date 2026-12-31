@@ -3,7 +3,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import { Model, QueryFilter } from "mongoose";
 import { InjectModel } from "@nestjs/mongoose";
 
-import { RefreshTokens, RefreshTokensDocument } from "../../database/refresh.token.schema.js";
+import { RefreshTokens, RefreshTokensDocument } from "./entities/refresh.token.schema.js";
 
 @Injectable()
 export class AuthRefreshTokenStore implements RefreshTokenStore {

@@ -17,17 +17,13 @@ export class ChatConversationService extends DataCollatorService<any | undefined
 
             return filter;
         },
-        stream: ({ params }) => this.httpClient.get(`${this.apiUrl}/conversation`),
+        stream: () => this.httpClient.get(`${this.apiUrl}/conversation`),
     });
-
-    public override reset(): void {
-        // do nothing
-    }
     private readonly httpClient: HttpClient = inject(HttpClient);
     private readonly config: IEnvironment = inject(ENVIRONMENT_TOKEN);
     private readonly apiUrl = `${this.config.apiUrl}/api`;
 
-    // public getConversations(): Observable<any> {
-    //     return this.httpClient.get<any>(`${this.apiUrl}/conversation`, { withCredentials: true });
-    // }
+    public override reset(): void {
+        // do nothing
+    }
 }

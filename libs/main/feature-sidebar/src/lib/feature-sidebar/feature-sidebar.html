@@ -10,11 +10,11 @@
                 class="flex h-7 w-7 items-center justify-center border border-t-white border-l-white border-r-[#808080] border-b-[#808080] bg-[#d6d6d6] text-xs font-bold">
                 JD
             </div>
-            <div>
-                <a routerLink="/profile" class="text-xs font-bold">
-                    {{currentUser.value()?.fullName}}
+            <div class="min-w-0 flex-1">
+                <a routerLink="/profile" class="text-xs font-bold truncate block">
+                    {{authenticationService.currentUser()?.fullName}}
                 </a>
-                <p class="text-[10px] text-[#555]">Personal Account</p>
+                <!-- <p class="text-[10px] text-[#555]">Personal Account</p> -->
             </div>
         </div>
     </div>

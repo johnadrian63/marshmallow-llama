@@ -11,6 +11,7 @@ export class AuthenticationService {
     private readonly apiUrl = `${this.config.apiUrl}/api/auth`;
 
     public readonly accessToken: WritableSignal<string> = signal("");
+    public readonly currentUser: WritableSignal<IUserResponseDto | null> = signal(null);
 
     public register(params: IRegisterRequestDto): Observable<IIssuedTokensResponseDto> {
         return this.httpClient.post<IIssuedTokensResponseDto>(`${this.apiUrl}/register`, params, { withCredentials: true });
@@ -20,8 +21,19 @@ export class AuthenticationService {
         return this.httpClient.post<IIssuedTokensResponseDto>(`${this.apiUrl}/login`, params, { withCredentials: true });
     }
 
-    public currentUser(): Observable<IUserResponseDto> {
-        return this.httpClient.get<IUserResponseDto>(`${this.config.apiUrl}/api/me`, { withCredentials: true });
+    public loadCurrentUser(): Observable<IUserResponseDto> {
+        return this.httpClient.get<IUserResponseDto>(`${this.config.apiUrl}/api/users/me`, { withCredentials: true })
+            .pipe(
+                map((user: IUserResponseDto) => {
+                    this.currentUser.set(user);
+
+                    return user;
+                })
+            );
+    }
+
+    public signOut(): Observable<void> {
+        return this.httpClient.post<void>(`${this.apiUrl}/token/revoke`, {}, { withCredentials: true });
     }
 
     public refreshToken(): Observable<IIssuedTokensResponseDto> {

@@ -1,4 +1,4 @@
-import { ComponentRef, inject, Injectable, Type, ViewContainerRef } from "@angular/core";
+import { inject, Injectable, Type, ViewContainerRef } from "@angular/core";
 import { Data } from "@angular/router";
 
 import { LayoutBuilderContextService, LayoutBuilderStyle, LayoutBuilderStyleAbstractComponent } from "./style";
@@ -63,7 +63,7 @@ export abstract class LayoutBuilderService {
         }
     }
 
-    protected registerLayoutRenderer(layoutStyle: string, layout: Type<LayoutBuilderStyleAbstractComponent>): void {
+    protected registerLayout(layoutStyle: string, layout: Type<LayoutBuilderStyleAbstractComponent>): void {
         const renderer = this.layoutRendererMapper.get(layoutStyle);
 
         if (renderer) {

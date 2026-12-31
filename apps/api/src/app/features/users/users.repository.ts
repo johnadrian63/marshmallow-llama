@@ -3,7 +3,7 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
 import { TUser } from "./user.js";
-import { User, UserDocument } from "../../database/user.schema.js";
+import { User, UserDocument } from "./entities/user.schema.js";
 
 export interface UserCredentials {
     user: TUser;

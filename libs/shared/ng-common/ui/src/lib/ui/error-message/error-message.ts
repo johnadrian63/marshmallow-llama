@@ -7,7 +7,9 @@ import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
     selector: "lib-error-message",
     templateUrl: "./error-message.html",
     styleUrl: "./error-message.css",
-    imports: [FaIconComponent,]
+    imports: [
+        FaIconComponent,
+    ]
 })
 export class ErrorMessage {
     public readonly errorResponse: InputSignal<unknown> = input();
@@ -24,7 +26,7 @@ export class ErrorMessage {
             }
 
             if (errors.message) {
-                return [errors];
+                return [errors.message];
             }
         }
 

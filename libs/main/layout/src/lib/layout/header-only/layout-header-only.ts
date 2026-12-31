@@ -3,17 +3,17 @@ import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { LayoutBuilderStyleAbstractComponent } from "@org/shared/ng-common/ui";
 
-import { LayoutHeader } from "./header";
+import { LayoutHeader } from "../header";
 
-export const MAIN_LAYOUT = "MAIN_LAYOUT";
+export const LAYOUT_HEADER_ONLY = "LAYOUT_HEADER_ONLY";
 
 @Component({
-    selector: "lib-layout-component",
-    templateUrl: "./layout.component.html",
+    selector: "lib-layout-header-only",
+    templateUrl: "./layout-header-only.html",
     imports: [
         CommonModule,
         RouterModule,
         LayoutHeader
     ]
 })
-export class LayoutComponent extends LayoutBuilderStyleAbstractComponent { }
+export class LayoutHeaderOnly extends LayoutBuilderStyleAbstractComponent { }

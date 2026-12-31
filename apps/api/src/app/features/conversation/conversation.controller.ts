@@ -1,8 +1,8 @@
 import { BadRequestException, Body, ConflictException, Controller, Get, Inject, Param, Post, UseFilters } from "@nestjs/common";
 import { CurrentUser } from "@nestjs/authentication";
 import { ApiBody, ApiParam } from "@nestjs/swagger";
-import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
 import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
+import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
 
 import { type TUser } from "../users/user.js";
 import { ConversationService } from "./conversation.service.js";
@@ -46,10 +46,10 @@ export class ConversationController {
             return result;
         } catch (errorResponse: any) {
             if (errorResponse.code === 11000) {
-                throw new ConflictException("DUPLICATE_SEQUENCE");
+                throw new ConflictException("Duplicate sequence");
             }
 
-            throw new BadRequestException("BAD_REQUEST");
+            throw new BadRequestException("Bad Request");
         }
     }
 

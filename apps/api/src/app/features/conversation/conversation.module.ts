@@ -3,8 +3,8 @@ import { MongooseModule } from "@nestjs/mongoose";
 
 import { ConversationService } from "./conversation.service.js";
 import { ConversationController } from "./conversation.controller.js";
-import { Conversation, ConversationSchema } from "../../database/conversation.schema.js";
-import { ConversationMessage, ConversationMessageSchema } from "../../database/conversation.message.schema.js";
+import { Conversation, ConversationSchema } from "./entities/conversation.schema.js";
+import { ConversationMessage, ConversationMessageSchema } from "./entities/conversation.message.schema.js";
 
 @Module({
     imports: [

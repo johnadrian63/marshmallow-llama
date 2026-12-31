@@ -1,6 +1,8 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { HydratedDocument } from "mongoose";
 
+import { UserResponseDto } from "../dto/user-response.dto.js";
+
 export type UserDocument = HydratedDocument<User>;
 
 @Schema({
@@ -40,3 +42,14 @@ UserSchema.set("toJSON", {
         };
     }
 });
+
+
+export const toUser = ({ _id, email, fullName, profilePhotoUrl, createdAt }: UserDocument): UserResponseDto => {
+    return {
+        id: _id.toString(),
+        email,
+        fullName,
+        profilePhotoUrl,
+        createdAt: createdAt.toISOString(),
+    };
+};

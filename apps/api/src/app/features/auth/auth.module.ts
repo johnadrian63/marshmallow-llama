@@ -6,7 +6,7 @@ import { AuthController } from "./auth.controller.js";
 import { UsersModule } from "../users/users.module.js";
 import { CredentialsService } from "./credentials.service.js";
 import { AuthRefreshTokenStore } from "./auth-refresh-token.store.js";
-import { RefreshTokens, RefreshTokensSchema } from "../../database/refresh.token.schema.js";
+import { RefreshTokens, RefreshTokensSchema } from "./entities/refresh.token.schema.js";
 
 @Module({
     imports: [
