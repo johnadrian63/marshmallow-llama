@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { HydratedDocument } from "mongoose";
+import { HydratedDocument, Types } from "mongoose";
 
 export type AccountDocument = HydratedDocument<Account>;
 
@@ -8,9 +8,9 @@ export type AccountDocument = HydratedDocument<Account>;
         createdAt: true,
     },
     toJSON: {
-        versionKey: false,
         virtuals: true
-    }
+    },
+    strictQuery: true
 })
 export class Account {
     @Prop({ type: String, required: true })
@@ -19,8 +19,22 @@ export class Account {
     @Prop({ type: String, required: true })
     public email!: string;
 
+    @Prop({ type: Types.ObjectId, ref: "Country", required: true })
+    public country!: string;
+
     @Prop({ type: String, required: true })
-    public address!: string;
+    public password!: string;
 }
 
 export const AccountSchema = SchemaFactory.createForClass(Account);
+
+AccountSchema.set("toJSON", {
+    transform: (_doc, ret) => {
+        const { _id, __v, ...rest } = ret;
+
+        return {
+            id: _id.toString(),
+            ...rest
+        };
+    }
+});

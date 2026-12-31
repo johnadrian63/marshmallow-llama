@@ -11,6 +11,7 @@ import { AuthModule } from "./auth/auth.module.js";
 import { UsersModule } from "./users/users.module.js";
 import { accountEmail } from "./auth/account-email.js";
 import { AccountsModule } from "./accounts/accounts.module.js";
+import { CountryModule } from "./country/country.module.js";
 
 @Module({
     imports: [
@@ -31,12 +32,20 @@ import { AccountsModule } from "./accounts/accounts.module.js";
                             console.log("db connected.");
                         });
 
+                        connection.on("reconnected", () => {
+                            console.log("db reconnected.");
+                        });
+
+                        connection.on("connecting", () => {
+                            console.log("connecting to database..");
+                        });
+
                         connection.on("open", () => {
                             console.log("db open.");
                         });
 
                         connection.on("error", () => {
-                            console.log("db connection error.");
+                            console.log("db connection failed.");
                         });
                     }
                 };
@@ -74,6 +83,7 @@ import { AccountsModule } from "./accounts/accounts.module.js";
         AuthModule,
         UsersModule,
         AccountsModule,
+        CountryModule,
     ],
     providers: [
         {

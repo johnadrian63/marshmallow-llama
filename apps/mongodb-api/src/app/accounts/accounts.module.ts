@@ -1,7 +1,8 @@
 import { Module } from "@nestjs/common";
-
-import { AccountsController } from "./accounts.controller.js";
 import { MongooseModule } from "@nestjs/mongoose";
+
+import { AccountService } from "./accounts.service.js";
+import { AccountsController } from "./accounts.controller.js";
 import { Account, AccountSchema } from "./entities/account.schema.js";
 
 @Module({
@@ -16,6 +17,9 @@ import { Account, AccountSchema } from "./entities/account.schema.js";
     ],
     controllers: [
         AccountsController
+    ],
+    providers: [
+        AccountService
     ]
 })
 export class AccountsModule { }
