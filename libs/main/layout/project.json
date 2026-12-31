@@ -6,7 +6,8 @@
     "projectType": "library",
     "tags": [
         "type:feature",
-        "scope:main"
+        "scope:main",
+        "platform:angular"
     ],
     "// targets": "to see all targets run: nx show project layout --web",
     "targets": {}

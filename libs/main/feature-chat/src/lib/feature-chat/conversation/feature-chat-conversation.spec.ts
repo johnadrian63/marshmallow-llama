@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { FeatureChatConversation } from "./feature-chat-conversation";
 
-describe("FeatureChatList", () => {
+describe("FeatureChatConversation", () => {
     let component: FeatureChatConversation;
     let fixture: ComponentFixture<FeatureChatConversation>;
 

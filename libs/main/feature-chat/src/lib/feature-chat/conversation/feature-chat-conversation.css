@@ -1,5 +1,19 @@
 @reference "tailwindcss";
 
 :host {
-    @apply flex min-h-0 flex-1 flex-col overflow-hidden bg-[#c0c0c0] md:flex-row;
+    @apply flex min-h-0 h-full w-full flex-col;
+}
+
+.chat-item {
+    &.active {
+        @apply border-[#000080] bg-[#000080] text-white;
+
+        .chat-time {
+            @apply text-blue-100;
+        }
+    }
+
+    .chat-item {
+        @apply text-[#666];
+    }
 }

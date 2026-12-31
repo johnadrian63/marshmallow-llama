@@ -1,1 +1,1 @@
-export * from "./feature-chat-history";
+export * from "../conversation/feature-chat-conversation";

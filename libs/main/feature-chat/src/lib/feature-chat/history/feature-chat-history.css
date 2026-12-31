@@ -1,5 +1,0 @@
-@reference "tailwindcss";
-
-:host {
-    @apply flex min-h-0 h-full w-full flex-col;
-}

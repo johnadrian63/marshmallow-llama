@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
 
-import { FeatureChatHistory } from "../history";
+import { FeatureChatConversation } from "../history";
 
 @Component({
     selector: "lib-feature-chat-sidebar",
@@ -9,7 +9,7 @@ import { FeatureChatHistory } from "../history";
     styleUrl: "./feature-chat-sidebar.css",
     imports: [
         RouterLink,
-        FeatureChatHistory,
+        FeatureChatConversation,
     ],
 })
 export class FeatureChatSidebar { }
