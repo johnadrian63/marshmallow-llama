@@ -1,6 +1,6 @@
-import { Component, inject, linkedSignal, Resource, signal, WritableSignal } from "@angular/core";
+import { Component, computed, inject, linkedSignal, Resource, Signal, signal, WritableSignal } from "@angular/core";
 import { Router } from "@angular/router";
-import { form, FormField, FormRoot, required } from "@angular/forms/signals";
+import { disabled, form, FormField, FormRoot, required } from "@angular/forms/signals";
 import { lastValueFrom, map } from "rxjs";
 import { ListResponse, ModelResponse } from "ollama";
 import { rxResource } from "@angular/core/rxjs-interop";
@@ -28,15 +28,27 @@ export class FeatureChatForm {
         ),
         defaultValue: [],
     }).asReadonly();
+    public readonly aiModel: Signal<string> = computed(() => {
+        const models = this.models.value();
 
+        if (models.length > 0) {
+            return models[0].name;
+        }
+
+        return "";
+    });
     public readonly conversationModel = linkedSignal<ICreateConversationDto>(() => ({
         title: "",
-        aiModel: (this.models.value().length > 0 ? this.models.value()[0].name : "")
+        aiModel: this.aiModel()
     }));
 
     public readonly conversationForm = form(this.conversationModel,
         (schemaPath) => {
             required(schemaPath.title);
+
+            disabled(schemaPath.aiModel, {
+                when: () => this.models.isLoading(),
+            });
         },
         {
             submission: {

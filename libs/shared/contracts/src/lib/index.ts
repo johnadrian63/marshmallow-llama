@@ -5,3 +5,4 @@ export * from "./loginRequestDto";
 export * from "./issuedTokensResponseDto";
 export * from "./createConversationDto";
 export * from "./createConversationMessageDto";
+export * from "./userResponseDto";

@@ -17,9 +17,17 @@ export class ErrorMessage {
         const response = this.errorResponse();
 
         if (response instanceof HttpErrorResponse) {
-            return response.error.errors;
+            const errors = response.error;
+
+            if (errors.errors && Array.isArray(errors.errors)) {
+                return errors.errors;
+            }
+
+            if (errors.message) {
+                return [errors];
+            }
         }
 
-        return [];
+        return ["Unknown error"];
     });
 }

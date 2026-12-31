@@ -37,6 +37,6 @@ export const appRoutes: Route[] = [
     {
         path: "",
         outlet: "sidebar",
-        loadComponent: () => import("@org/main/feature-chat").then((c) => c.FeatureChatSidebar),
+        loadComponent: () => import("@org/main/feature-sidebar").then((c) => c.FeatureSidebar),
     }
 ];

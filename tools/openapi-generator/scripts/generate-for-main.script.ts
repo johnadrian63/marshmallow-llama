@@ -1,4 +1,4 @@
-import { generator } from "../generator";
+import { generator } from "../generator.ts";
 
 const SWAGGER_JSON_URL = "http://localhost:3000/api-json";
 const OUTPUT_DIRECTORY = "../../libs/shared/contracts/src";

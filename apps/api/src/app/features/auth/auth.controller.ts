@@ -88,12 +88,8 @@ export class AuthController {
 
             return result;
         } catch (errorResponse: any) {
-            if (errorResponse.response) {
-                throw new BadRequestException(errorResponse.response);
-            }
-
             // @FIXME Add handling for invalid refresh token
-            throw new BadRequestException("Invalid request. Please check your input.");
+            throw new BadRequestException(errorResponse);
         }
     }
 

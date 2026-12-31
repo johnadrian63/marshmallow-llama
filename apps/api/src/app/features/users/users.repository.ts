@@ -44,10 +44,12 @@ export class UsersRepository {
 }
 
 const normalize = (email: string) => email.trim().normalize("NFC").toLocaleLowerCase();
-const toUser = ({ _id, email, createdAt }: UserDocument): TUser => {
+const toUser = ({ _id, email, fullName, profilePhotoUrl, createdAt }: UserDocument): TUser => {
     return {
         id: _id.toString(),
         email,
+        fullName,
+        profilePhotoUrl,
         createdAt,
     };
 };

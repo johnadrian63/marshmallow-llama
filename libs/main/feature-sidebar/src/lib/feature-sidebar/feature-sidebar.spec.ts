@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { FeatureChatSidebar } from "./feature-chat-sidebar";
+import { FeatureSidebar } from "./feature-sidebar";
 
-describe("FeatureChatList", () => {
-    let component: FeatureChatSidebar;
-    let fixture: ComponentFixture<FeatureChatSidebar>;
+describe("FeatureSidebar", () => {
+    let component: FeatureSidebar;
+    let fixture: ComponentFixture<FeatureSidebar>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [FeatureChatSidebar],
+            imports: [FeatureSidebar],
         }).compileComponents();
 
-        fixture = TestBed.createComponent(FeatureChatSidebar);
+        fixture = TestBed.createComponent(FeatureSidebar);
         component = fixture.componentInstance;
         await fixture.whenStable();
     });

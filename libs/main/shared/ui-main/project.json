@@ -1,0 +1,14 @@
+{
+    "name": "ui-main",
+    "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "libs/main/shared/ui-main/src",
+    "prefix": "lib",
+    "projectType": "library",
+    "tags": [
+        "type:ui",
+        "scope:main",
+        "platform:angular"
+    ],
+    "// targets": "to see all targets run: nx show project ui-main --web",
+    "targets": {}
+}

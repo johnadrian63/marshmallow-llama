@@ -11,8 +11,8 @@ export class Conversation {
     @Prop({ type: String, required: true, default: "New chat", maxLength: 200 })
     public title!: string;
 
-    @Prop({ type: String, required: false })
-    public aiModel?: string | undefined;
+    @Prop({ type: String, required: true })
+    public aiModel!: string;
 
     public createdAt!: Date;
     public updatedAt!: Date;

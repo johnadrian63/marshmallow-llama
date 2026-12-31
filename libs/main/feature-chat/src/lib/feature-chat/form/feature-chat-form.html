@@ -24,7 +24,6 @@
                 </div>
 
                 <!-- Model selector -->
-                @if (!models.isLoading()) {
                 <div class="mt-3 flex items-center justify-between">
 
                     <div class="flex items-center gap-2">
@@ -34,8 +33,12 @@
 
                         <select [formField]="conversationForm.aiModel!"
                             class="border border-gray-400 bg-white px-2 py-1 text-xs text-gray-800 outline-none focus:border-[#000080]">
+                            @if (!models.isLoading()) {
                             @for (model of models.value(); track model.name) {
                             <option [value]="model.name">{{model.name}}</option>
+                            }
+                            } @else {
+                            <option value="">Models</option>
                             }
                             <!-- <option value="qwen3.5">Qwen 3.5</option>
                             <option value="llama3.3">Llama 3.3</option>
@@ -47,7 +50,6 @@
                         Select a model for this conversation
                     </span>
                 </div>
-                }
             </form>
 
         </div>

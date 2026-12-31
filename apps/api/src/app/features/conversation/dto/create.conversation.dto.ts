@@ -2,8 +2,8 @@ import { ApiProperty, ApiTags } from "@nestjs/swagger";
 import z from "zod";
 
 export const createConversationSchema = z.object({
-    title: z.string("TITLE_REQUIRED").max(200),
-    aiModel: z.string().optional(),
+    title: z.string("Title is required").max(200),
+    aiModel: z.string("AI Model is required"),
 });
 
 @ApiTags("CreateConversationDto")
@@ -11,6 +11,6 @@ export class CreateConversationDto implements z.input<typeof createConversationS
     @ApiProperty({ type: String, required: true, maximum: 100 })
     public title!: string;
 
-    @ApiProperty({ type: String, required: false })
-    public aiModel: string | undefined;
+    @ApiProperty({ type: String, required: true })
+    public aiModel!: string;
 }
