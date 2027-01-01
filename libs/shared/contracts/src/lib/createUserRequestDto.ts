@@ -9,7 +9,7 @@
  */
 
 
-export interface IRegisterRequestDto { 
+export interface ICreateUserRequestDto { 
     fullName: string;
     email: string;
     password: string;

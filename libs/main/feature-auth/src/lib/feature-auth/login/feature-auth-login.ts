@@ -2,7 +2,7 @@ import { Component, inject, signal, WritableSignal } from "@angular/core";
 import { form, required, FormRoot, FormField } from "@angular/forms/signals";
 import { Router, RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
-import { ILoginRequestDto } from "@org/shared/contracts";
+import { ILoginUserRequestDto } from "@org/shared/contracts";
 import { AuthenticationService } from "@org/shared/ng-common/authentication";
 import { FormFieldValidatePipe, ErrorMessage } from "@org/shared/ng-common/ui";
 
@@ -21,7 +21,7 @@ import { FeatureAuth } from "../feature.auth";
     ],
 })
 export class FeatureAuthLogin extends FeatureAuth {
-    public readonly loginModel: WritableSignal<ILoginRequestDto> = signal({
+    public readonly loginModel: WritableSignal<ILoginUserRequestDto> = signal({
         email: "",
         password: "",
     });
@@ -47,7 +47,6 @@ export class FeatureAuthLogin extends FeatureAuth {
 
                         this.router.navigateByUrl("/chat");
                     } catch (errorResponse) {
-                        console.log(errorResponse);
                         this.errorResponse.set(errorResponse);
                     } finally {
                         this.isLoading.set(false);

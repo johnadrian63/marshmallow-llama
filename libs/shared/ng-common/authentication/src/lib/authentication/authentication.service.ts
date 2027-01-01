@@ -2,22 +2,22 @@ import { inject, Service, signal, WritableSignal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { map, Observable } from "rxjs";
 import { ENVIRONMENT_TOKEN, IEnvironment } from "@org/shared/ng-common/util";
-import { IIssuedTokensResponseDto, IRegisterRequestDto, ILoginRequestDto, IUserResponseDto } from "@org/shared/contracts";
+import { IIssuedTokensResponseDto, ICreateUserRequestDto, ILoginUserRequestDto, IUserResponseDto } from "@org/shared/contracts";
 
 @Service()
 export class AuthenticationService {
+    public readonly accessToken: WritableSignal<string> = signal("");
+    public readonly currentUser: WritableSignal<IUserResponseDto | null> = signal(null);
+
     private readonly httpClient: HttpClient = inject(HttpClient);
     private readonly config: IEnvironment = inject(ENVIRONMENT_TOKEN);
     private readonly apiUrl = `${this.config.apiUrl}/api/auth`;
 
-    public readonly accessToken: WritableSignal<string> = signal("");
-    public readonly currentUser: WritableSignal<IUserResponseDto | null> = signal(null);
-
-    public register(params: IRegisterRequestDto): Observable<IIssuedTokensResponseDto> {
+    public register(params: ICreateUserRequestDto): Observable<IIssuedTokensResponseDto> {
         return this.httpClient.post<IIssuedTokensResponseDto>(`${this.apiUrl}/register`, params, { withCredentials: true });
     }
 
-    public login(params: ILoginRequestDto): Observable<IIssuedTokensResponseDto> {
+    public login(params: ILoginUserRequestDto): Observable<IIssuedTokensResponseDto> {
         return this.httpClient.post<IIssuedTokensResponseDto>(`${this.apiUrl}/login`, params, { withCredentials: true });
     }
 

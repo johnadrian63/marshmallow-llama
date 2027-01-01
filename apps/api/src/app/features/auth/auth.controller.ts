@@ -1,6 +1,6 @@
 import { IssuedTokens, Public, TokenPair, TokenService } from "@nestjs/authentication";
 import { hours, minutes, SkipThrottle, Throttle } from "@nestjs/throttler";
-import { ApiBody, ApiOkResponse } from "@nestjs/swagger";
+import { ApiBody, ApiCookieAuth, ApiOkResponse } from "@nestjs/swagger";
 import { BadRequestException, Body, ConflictException, Controller, Cookies, HttpCode, Inject, Post, Res, UnauthorizedException, UseFilters } from "@nestjs/common";
 import type { Response } from "express";
 import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
@@ -9,8 +9,8 @@ import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
 import { CredentialsService } from "./credentials.service.js";
 import { refreshTokenSchema } from "./dto/refresh-token.dto.js";
 import { IssuedTokensResponseDto } from "./dto/issued-tokens-response.dto.js";
-import { LoginRequestDto, loginRequestSchema } from "./dto/login-request.dto.js";
-import { RegisterRequestDto, registerRequestSchema } from "./dto/register-request.dto.js";
+import { LoginUserRequestDto, loginUserRequestSchema } from "./dto/login-user-request.dto.js";
+import { CreateUserRequestDto, createUserRequestSchema } from "./dto/create-user-request.dto.js";
 
 @Public()
 @Controller("auth")
@@ -21,13 +21,13 @@ export class AuthController {
     ) { }
 
     @Post("register")
-    @ApiBody({ type: RegisterRequestDto })
+    @ApiBody({ type: CreateUserRequestDto })
     @ApiOkResponse({ type: IssuedTokensResponseDto })
     @SkipThrottle({ account: true })
     @Throttle({ default: { limit: 10, ttl: hours(1) } })
     @UseFilters(HttpExceptionFilter)
     public async register(
-        @Body(new DataValidationPipe(registerRequestSchema)) body: RegisterRequestDto,
+        @Body(new DataValidationPipe(createUserRequestSchema)) body: CreateUserRequestDto,
         @Res({ passthrough: true }) response: Response
     ): Promise<IssuedTokens> {
         try {
@@ -48,15 +48,15 @@ export class AuthController {
 
     @Post("login")
     @HttpCode(200)
-    @ApiBody({ type: LoginRequestDto })
+    @ApiBody({ type: LoginUserRequestDto })
     @ApiOkResponse({ type: IssuedTokensResponseDto })
     @Throttle({
-        default: { limit: 30, ttl: minutes(3) }, // original ttl is 15 minutes
-        user: { limit: 5, ttl: minutes(3) }// original ttl is 15 minutes
+        default: { limit: 30, ttl: minutes(1) }, // original ttl is 15 minutes
+        user: { limit: 5, ttl: minutes(1) }// original ttl is 15 minutes
     })
     @UseFilters(HttpExceptionFilter)
     public async login(
-        @Body(new DataValidationPipe(loginRequestSchema)) body: LoginRequestDto,
+        @Body(new DataValidationPipe(loginUserRequestSchema)) body: LoginUserRequestDto,
         @Res({ passthrough: true }) response: Response
     ): Promise<IssuedTokens> {
         const user = await this.credentialsService.verify(body.email, body.password);
@@ -74,6 +74,7 @@ export class AuthController {
 
     @Post("token/refresh")
     @HttpCode(200)
+    @ApiCookieAuth("refreshToken")
     @UseFilters(HttpExceptionFilter)
     public async refresh(
         @Res({ passthrough: true }) response: Response,
@@ -94,6 +95,7 @@ export class AuthController {
     }
 
     @Post("token/revoke")
+    @ApiCookieAuth("refreshToken")
     @HttpCode(204)
     public async revoke(@Cookies("refreshToken") refreshToken: string): Promise<void> {
         await this.tokenService.revoke(refreshToken);

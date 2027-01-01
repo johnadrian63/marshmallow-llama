@@ -9,7 +9,7 @@
  */
 
 
-export interface ILoginRequestDto { 
+export interface ILoginUserRequestDto { 
     email: string;
     password: string;
 }

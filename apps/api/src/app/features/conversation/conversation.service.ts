@@ -3,9 +3,9 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
 import { UserDocument } from "../users/entities/user.schema.js";
-import { CreateConversationDto } from "./dto/create.conversation.dto.js";
+import { CreateConversationDto } from "./dto/create-conversation.dto.js";
 import { ConversationResponseDto } from "./dto/conversation-response.dto.js";
-import { CreateConversationMessageDto } from "./dto/create.conversation.message.dto.js";
+import { CreateConversationMessageDto } from "./dto/create-conversation.message.dto.js";
 import { Conversation, ConversationDocument, toConversation } from "./entities/conversation.schema.js";
 import { ConversationMessage, ConversationMessageDocument } from "./entities/conversation.message.schema.js";
 

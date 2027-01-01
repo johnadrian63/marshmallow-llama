@@ -9,7 +9,8 @@
  */
 
 
-export interface IUserUpdateRequestDto { 
-    fullName: string;
+export interface IUpdateUserPasswordRequestDto { 
+    currentPassword: string;
+    newPassword: string;
 }
 

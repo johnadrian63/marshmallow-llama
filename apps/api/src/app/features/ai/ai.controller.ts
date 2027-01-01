@@ -1,10 +1,12 @@
 import { Public } from "@nestjs/authentication";
 import { Controller, Get, Inject, InternalServerErrorException, UseFilters } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import { ApiOkResponse } from "@nestjs/swagger";
 import { ListResponse, Ollama } from "ollama";
+import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
 
 import { Env } from "../../../config.js";
-import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
+import { AIModelListResponseDto } from "./dto/ai-model-list-response.dto.js";
 
 @Controller("ai")
 @Public()
@@ -18,6 +20,7 @@ export class AIController {
     ) { }
 
     @Get("models")
+    @ApiOkResponse({ type: AIModelListResponseDto })
     @UseFilters(HttpExceptionFilter)
     public async models(): Promise<ListResponse> {
         try {

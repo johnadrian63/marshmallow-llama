@@ -37,13 +37,13 @@
                     </div>
                 </div>
 
-                <form [formRoot]="profileForm">
-                    <fieldset [disabled]="isProfileSaving()">
+                <form [formRoot]="profileUpdateForm">
+                    <fieldset [disabled]="isProfileUpdating()">
                         <div class="space-y-4">
                             <div>
                                 <p class="mb-1.5 text-xs font-bold">Full Name</p>
                                 @if (isEditProfile()) {
-                                <input [formField]="profileForm.fullName" id="fullName" type="text"
+                                <input [formField]="profileUpdateForm.fullName" id="fullName" type="text"
                                     placeholder="Enter your full name"
                                     class="w-full border border-[#999] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#000080]" />
                                 } @else {
@@ -68,7 +68,7 @@
                         <div class="mt-6 flex flex-wrap justify-end gap-x-2 border-t border-[#ddd] pt-4">
                             @if(isEditProfile()) {
                             <button type="submit" class="classic-button">
-                                @if (isProfileSaving()) {
+                                @if (isProfileUpdating()) {
                                 Saving..
                                 } @else {
                                 Save
@@ -81,7 +81,7 @@
                             } @else {
                             @if (!isEditPassword()) {
                             <button (click)="isEditPassword.set(true)" type="button" class="classic-button">
-                                Edit Password
+                                Change Password
                             </button>
                             }
                             <button (click)="isEditProfile.set(true)" type="button" class="classic-button">
@@ -105,46 +105,56 @@
             </div>
 
             <div class="p-4">
-                <div class="space-y-4">
-                    <div>
-                        <label for="currentPassword" class="mb-1.5 block text-xs font-bold">
-                            Current Password
-                        </label>
-                        <input id="currentPassword" type="password" placeholder="Enter your current password"
-                            autocomplete="current-password"
-                            class="w-full border border-[#999] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#000080]" />
-                    </div>
+                <form [formRoot]="passwordUpdateForm">
+                    <fieldset [disabled]="isPasswordUpdating()">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="currentPassword" class="mb-1.5 block text-xs font-bold">
+                                    Current Password
+                                </label>
+                                <input [formField]="passwordUpdateForm.currentPassword" formFieldValidate
+                                    id="currentPassword" type="password" placeholder="Enter your current password"
+                                    autocomplete="current-password"
+                                    class="w-full border border-[#999] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#000080]" />
+                            </div>
 
-                    <div>
-                        <label for="newPassword" class="mb-1.5 block text-xs font-bold">
-                            New Password
-                        </label>
-                        <input id="newPassword" type="password" placeholder="Enter your new password"
-                            autocomplete="new-password"
-                            class="w-full border border-[#999] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#000080]" />
-                        <p class="mt-1.5 text-[10px] text-[#666]">
-                            Password must be between 8 and 64 characters.
-                        </p>
-                    </div>
+                            <div>
+                                <label for="newPassword" class="mb-1.5 block text-xs font-bold">
+                                    New Password
+                                </label>
+                                <input [formField]="passwordUpdateForm.newPassword" formFieldValidate id="newPassword"
+                                    type="password" placeholder="Enter your new password" autocomplete="new-password"
+                                    class="w-full border border-[#999] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#000080]" />
+                                <p class="mt-1.5 text-[10px] text-[#666]">
+                                    Password must be between 8 and 64 characters.
+                                </p>
+                            </div>
 
-                    <div>
-                        <label for="confirmPassword" class="mb-1.5 block text-xs font-bold">
-                            Confirm New Password
-                        </label>
-                        <input id="confirmPassword" type="password" placeholder="Confirm your new password"
-                            autocomplete="new-password"
-                            class="w-full border border-[#999] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#000080]" />
-                    </div>
-                </div>
+                            <div>
+                                <label for="confirmPassword" class="mb-1.5 block text-xs font-bold">
+                                    Confirm New Password
+                                </label>
+                                <input [formField]="passwordUpdateForm.confirmPassword" formFieldValidate
+                                    id="confirmPassword" type="password" placeholder="Confirm your new password"
+                                    autocomplete="new-password"
+                                    class="w-full border border-[#999] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#000080]" />
+                            </div>
+                        </div>
 
-                <div class="mt-6 flex justify-end border-t border-[#ddd] gap-x-2 pt-4">
-                    <button type="button" class="classic-button">
-                        Save
-                    </button>
-                    <button (click)="isEditPassword.set(false)" type="button" class="classic-button">
-                        Cancel
-                    </button>
-                </div>
+                        <div class="mt-6 flex justify-end border-t border-[#ddd] gap-x-2 pt-4">
+                            <button type="submit" class="classic-button">
+                                @if (isPasswordUpdating()) {
+                                Saving..
+                                } @else {
+                                Save
+                                }
+                            </button>
+                            <button (click)="cancelEditPassword()" type="button" class="classic-button">
+                                Cancel
+                            </button>
+                        </div>
+                    </fieldset>
+                </form>
             </div>
         </section>
         }

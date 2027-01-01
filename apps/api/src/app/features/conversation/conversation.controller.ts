@@ -6,8 +6,8 @@ import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
 
 import { type TUser } from "../users/user.js";
 import { ConversationService } from "./conversation.service.js";
-import { CreateConversationDto, createConversationSchema } from "./dto/create.conversation.dto.js";
-import { CreateConversationMessageDto, createConversationMessageSchema } from "./dto/create.conversation.message.dto.js";
+import { CreateConversationDto, createConversationSchema } from "./dto/create-conversation.dto.js";
+import { CreateConversationMessageDto, createConversationMessageSchema } from "./dto/create-conversation.message.dto.js";
 
 @Controller("conversation")
 export class ConversationController {
@@ -28,11 +28,7 @@ export class ConversationController {
     }
 
     @Post(":id/message")
-    @ApiParam({
-        name: "id",
-        type: String,
-        required: true
-    })
+    @ApiParam({ name: "id", type: String, required: true })
     @ApiBody({ type: CreateConversationMessageDto })
     @UseFilters(HttpExceptionFilter)
     public async createMessage(
@@ -54,11 +50,7 @@ export class ConversationController {
     }
 
     @Get(":id/messages")
-    @ApiParam({
-        name: "id",
-        type: String,
-        required: true
-    })
+    @ApiParam({ name: "id", type: String, required: true })
     @UseFilters(HttpExceptionFilter)
     public async getMessages(@Param("id") conversationId: string, @CurrentUser() user: TUser) {
         const result = await this.conversationService.getMessages(user.id, conversationId);

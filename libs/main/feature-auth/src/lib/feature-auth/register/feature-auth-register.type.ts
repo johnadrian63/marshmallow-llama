@@ -1,6 +1,6 @@
-import { IRegisterRequestDto } from "@org/shared/contracts";
+import { ICreateUserRequestDto } from "@org/shared/contracts";
 
-export interface IRegisterForm extends IRegisterRequestDto {
+export interface IRegisterForm extends ICreateUserRequestDto {
     confirmPassword: string;
     terms: boolean;
 }

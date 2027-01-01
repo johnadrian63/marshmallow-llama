@@ -1,10 +1,11 @@
 import { Component, inject, signal, WritableSignal, } from "@angular/core";
-import { email, form, FormField, FormRoot, minLength, required, validate } from "@angular/forms/signals";
+import { form, FormField, FormRoot } from "@angular/forms/signals";
 import { Router, RouterLink } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 import { ICreateAccountDto } from "@org/shared/contracts";
-import { FormFieldValidate, FormFieldValidatePipe, ErrorMessage } from "@org/shared/ng-common/ui";
 import { AuthenticationService } from "@org/shared/ng-common/authentication";
+import { FormFieldValidate, FormFieldValidatePipe, ErrorMessage } from "@org/shared/ng-common/ui";
+import { confirmPasswordValidator, emailValidator, passwordValidator, requiredValidator } from "@org/shared/ng-common/util";
 
 import { FeatureAuth } from "../feature.auth";
 import { IRegisterForm } from "./feature-auth-register.type";
@@ -31,50 +32,15 @@ export class FeatureAuthRegister extends FeatureAuth {
         terms: false
     });
     public readonly registerForm = form(this.registerModel, (schemaPath) => {
-        required(schemaPath.fullName, {
-            message: "Fullname is required."
-        });
+        requiredValidator(schemaPath.fullName, "Full name is required.");
 
-        // email validation
-        required(schemaPath.email, {
-            message: "Email is required."
-        });
-        email(schemaPath.email, {
-            message: "Enter a valid email address."
-        });
+        emailValidator(schemaPath.email);
 
-        required(schemaPath.password, {
-            message: "Password is required."
-        });
+        passwordValidator(schemaPath.password);
 
-        // password validation
-        const PASSWORD_MIN_LENGTH = 8;
+        confirmPasswordValidator(schemaPath.password, schemaPath.confirmPassword);
 
-        minLength(schemaPath.password, PASSWORD_MIN_LENGTH, {
-            message: `Password should not be less than ${PASSWORD_MIN_LENGTH} characters.`,
-        });
-
-        required(schemaPath.confirmPassword, {
-            message: "Confirm password is required."
-        });
-
-        required(schemaPath.terms, {
-            message: "Please accept the terms and policies."
-        });
-
-        validate(schemaPath.confirmPassword, ({ value, valueOf }) => {
-            const confirmPassword = value();
-            const password = valueOf(schemaPath.password);
-
-            if (confirmPassword !== password) {
-                return {
-                    kind: "passwordMismatch",
-                    message: "Passwords do not match."
-                };
-            }
-
-            return null;
-        });
+        requiredValidator(schemaPath.terms, "Please accept the terms and policies.");
     }, {
         submission: {
             action: async (field) => {

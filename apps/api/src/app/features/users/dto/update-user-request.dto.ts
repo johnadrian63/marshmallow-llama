@@ -1,12 +1,12 @@
 import { ApiProperty, ApiTags } from "@nestjs/swagger";
 import z from "zod";
 
-export const userUpdateRequestSchema = z.object({
+export const UpdateUserRequestSchema = z.object({
     fullName: z.string("Full name is required"),
 });
 
-@ApiTags("UserUpdateRequestDto")
-export class UserUpdateRequestDto implements z.input<typeof userUpdateRequestSchema> {
+@ApiTags("UpdateUserRequestDto")
+export class UpdateUserRequestDto implements z.input<typeof UpdateUserRequestSchema> {
     @ApiProperty({ type: String })
     public fullName!: string;
 }

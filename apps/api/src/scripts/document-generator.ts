@@ -7,6 +7,8 @@ export function createDocument(app: INestApplication) {
         .setDescription("Marshmallow Llama API Documentation")
         .setVersion("1.0")
         .addTag("documentation")
+        .addBearerAuth({ type: "http", scheme: "bearer", bearerFormat: "JWT", description: "Enter your JWT access token" }, "accessToken")
+        .addCookieAuth("refreshToken", undefined, "refreshToken")
         .build();
 
     const documentaryFactory = () => SwaggerModule.createDocument(app, config);

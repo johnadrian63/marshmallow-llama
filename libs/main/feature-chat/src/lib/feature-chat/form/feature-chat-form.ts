@@ -7,6 +7,7 @@ import { rxResource } from "@angular/core/rxjs-interop";
 import { ICreateConversationDto } from "@org/shared/contracts";
 
 import { FeatureChatAiService } from "../shared/feature-chat-ai.service";
+import { FeatureChatFormGreetings } from "./greetings/feature-chat-form-greetings";
 import { FeatureChatConversationService } from "../conversation/messages/feature-chat-messages.service";
 
 @Component({
@@ -16,6 +17,7 @@ import { FeatureChatConversationService } from "../conversation/messages/feature
     imports: [
         FormRoot,
         FormField,
+        FeatureChatFormGreetings
     ],
     providers: [
         FeatureChatConversationService
