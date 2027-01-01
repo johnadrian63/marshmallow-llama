@@ -22,18 +22,15 @@
 
             <div class="p-4">
                 <div class="mb-6 flex items-center gap-4">
-                    <div
-                        class="flex h-16 w-16 shrink-0 items-center justify-center border border-[#999] bg-[#e5e5e5] text-xl font-bold text-[#333]">
-                        JD
-                    </div>
-
+                    <lib-avatar additionalClass="h-16 w-16"
+                        [text]="authenticationService.currentUser()?.fullName!"></lib-avatar>
                     <div>
                         <p class="text-sm font-bold">
                             {{ authenticationService.currentUser()?.fullName }}
                         </p>
-                        <p class="mt-1 text-xs text-[#666]">
+                        <!-- <p class="mt-1 text-xs text-[#666]">
                             Personal Account
-                        </p>
+                        </p> -->
                     </div>
                 </div>
 

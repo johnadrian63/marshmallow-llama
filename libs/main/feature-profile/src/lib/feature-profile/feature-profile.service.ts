@@ -13,7 +13,7 @@ export class FeatureProfileService {
     private readonly authenticationService: AuthenticationService = inject(AuthenticationService);
 
     public updateProfile(params: IUpdateUserRequestDto): Observable<IUserResponseDto> {
-        return this.httpClient.patch<IUserResponseDto>(`${this.apiUrl}/mes`, params, { withCredentials: true })
+        return this.httpClient.patch<IUserResponseDto>(`${this.apiUrl}/me`, params, { withCredentials: true })
             .pipe(
                 tap((user: IUserResponseDto) => {
                     this.authenticationService.currentUser.set(user);

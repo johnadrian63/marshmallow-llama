@@ -1,6 +1,6 @@
-import { Component, computed, inject, linkedSignal, Resource, Signal, signal, WritableSignal } from "@angular/core";
 import { Router } from "@angular/router";
 import { disabled, form, FormField, FormRoot, required } from "@angular/forms/signals";
+import { Component, computed, inject, linkedSignal, Resource, Signal, signal, WritableSignal } from "@angular/core";
 import { lastValueFrom, map } from "rxjs";
 import { ListResponse, ModelResponse } from "ollama";
 import { rxResource } from "@angular/core/rxjs-interop";
@@ -8,7 +8,7 @@ import { ICreateConversationDto } from "@org/shared/contracts";
 
 import { FeatureChatAiService } from "../shared/feature-chat-ai.service";
 import { FeatureChatFormGreetings } from "./greetings/feature-chat-form-greetings";
-import { FeatureChatConversationService } from "../conversation/messages/feature-chat-messages.service";
+import { FeatureChatConversationService } from "../conversation/feature-chat-conversation.service";
 
 @Component({
     selector: "lib-feature-chat-form",
@@ -30,7 +30,7 @@ export class FeatureChatForm {
         ),
         defaultValue: [],
     }).asReadonly();
-    public readonly aiModel: Signal<string> = computed(() => {
+    public readonly selectedModel: Signal<string> = computed(() => {
         const models = this.models.value();
 
         if (models.length > 0) {
@@ -41,7 +41,7 @@ export class FeatureChatForm {
     });
     public readonly conversationModel = linkedSignal<ICreateConversationDto>(() => ({
         title: "",
-        aiModel: this.aiModel()
+        aiModel: this.selectedModel()
     }));
 
     public readonly conversationForm = form(this.conversationModel,

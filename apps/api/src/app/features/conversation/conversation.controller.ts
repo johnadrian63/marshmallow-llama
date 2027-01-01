@@ -1,11 +1,12 @@
-import { BadRequestException, Body, ConflictException, Controller, Get, Inject, Param, Post, UseFilters } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Param, Post, UseFilters } from "@nestjs/common";
 import { CurrentUser } from "@nestjs/authentication";
-import { ApiBody, ApiParam } from "@nestjs/swagger";
+import { ApiBody, ApiOkResponse, ApiParam } from "@nestjs/swagger";
 import { HttpExceptionFilter } from "@org/shared/nestjs-common/filters";
 import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
 
 import { type TUser } from "../users/user.js";
 import { ConversationService } from "./conversation.service.js";
+import { ConversationResponseDto } from "./dto/conversation-response.dto.js";
 import { CreateConversationDto, createConversationSchema } from "./dto/create-conversation.dto.js";
 import { CreateConversationMessageDto, createConversationMessageSchema } from "./dto/create-conversation.message.dto.js";
 
@@ -22,9 +23,7 @@ export class ConversationController {
         @Body(new DataValidationPipe(createConversationSchema)) body: CreateConversationDto,
         @CurrentUser() user: TUser
     ) {
-        const result = await this.conversationService.create(user.id, body);
-
-        return result;
+        return await this.conversationService.create(user.id, body);
     }
 
     @Post(":id/message")
@@ -34,19 +33,9 @@ export class ConversationController {
     public async createMessage(
         @Body(new DataValidationPipe(createConversationMessageSchema)) body: CreateConversationMessageDto,
         @Param("id") conversationId: string,
-        @CurrentUser() user: TUser
+        @CurrentUser("id") userId: string
     ) {
-        try {
-            const result = await this.conversationService.createMessage(user.id, conversationId, body);
-
-            return result;
-        } catch (errorResponse: any) {
-            if (errorResponse.code === 11000) {
-                throw new ConflictException("Duplicate sequence");
-            }
-
-            throw new BadRequestException("Bad Request");
-        }
+        return await this.conversationService.createMessage(userId, conversationId, body);
     }
 
     @Get(":id/messages")
@@ -58,8 +47,18 @@ export class ConversationController {
         return result;
     }
 
-    @Get("")
+    @Get(":id")
+    @ApiParam({ name: "id", type: String, required: true })
+    @ApiOkResponse({ type: ConversationResponseDto })
+    @UseFilters(HttpExceptionFilter)
+    public async getConversation(@Param("id") conversationId: string, @CurrentUser("id") userId: string): Promise<ConversationResponseDto | null> {
+        return await this.conversationService.getUserConversation(conversationId, userId);
+    }
+
+    @Get()
+    @ApiOkResponse({ type: [ConversationResponseDto] })
+    @UseFilters(HttpExceptionFilter)
     public async findAll(@CurrentUser() user: TUser) {
-        return await this.conversationService.findAll(user.id);
+        return await this.conversationService.getConversations(user.id);
     }
 }

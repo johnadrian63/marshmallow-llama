@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { ChatConversation } from "@org/main/shared/ui";
+import { ChatConversation, Avatar } from "@org/main/shared/ui";
 import { AuthenticationService } from "@org/shared/ng-common/authentication";
 
 @Component({
@@ -9,7 +9,8 @@ import { AuthenticationService } from "@org/shared/ng-common/authentication";
     styleUrl: "./feature-sidebar.css",
     imports: [
         RouterLink,
-        ChatConversation
+        ChatConversation,
+        Avatar
     ],
 })
 export class FeatureSidebar {

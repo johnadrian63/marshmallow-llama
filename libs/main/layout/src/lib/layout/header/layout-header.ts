@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { EnvironmentService } from "@org/shared/ng-common/util";
+import { MetadataService } from "@org/shared/ng-common/util";
 
 @Component({
     selector: "lib-layout-header",
@@ -11,5 +11,5 @@ import { EnvironmentService } from "@org/shared/ng-common/util";
     ],
 })
 export class LayoutHeader {
-    public readonly environmentService: EnvironmentService = inject(EnvironmentService);
+    public readonly metadata: MetadataService = inject(MetadataService);
 }

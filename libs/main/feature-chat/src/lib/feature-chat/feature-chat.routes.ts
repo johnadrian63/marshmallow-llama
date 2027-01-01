@@ -8,6 +8,6 @@ export const featureChatRoutes: Routes = [
     },
     {
         path: ":id",
-        loadComponent: () => import("./conversation/messages/feature-chat-messages").then((c) => c.FeatureChatMessages),
+        loadComponent: () => import("./conversation/feature-chat-conversation").then((c) => c.FeatureChatConversation),
     },
 ];

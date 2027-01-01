@@ -1,0 +1,14 @@
+@if (imageUrl()) {
+<div [ngClass]="additionalClass()" class="flex h-7 w-7">
+    <!-- Implement image here -->
+</div>
+} @else {
+@if (initial()) {
+<div [ngClass]="additionalClass()"
+    class="@container flex items-center justify-center border border-t-white border-l-white border-r-[#808080] border-b-[#808080] bg-[#d6d6d6]">
+    <span class="font-bold text-[clamp(15px,50cqi,30px)]">{{initial()}}</span>
+</div>
+} @else {
+<fa-icon [icon]="defaultIcon"></fa-icon>
+}
+}

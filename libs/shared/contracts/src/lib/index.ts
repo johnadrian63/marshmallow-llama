@@ -8,3 +8,4 @@ export * from "./createConversationMessageDto";
 export * from "./userResponseDto";
 export * from "./updateUserRequestDto";
 export * from "./updateUserPasswordRequestDto";
+export * from "./conversationResponseDto";

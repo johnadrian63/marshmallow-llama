@@ -1,33 +1,45 @@
-import { Component, inject, OnInit } from "@angular/core";
-import { RouterLink, RouterLinkActive } from "@angular/router";
-import { FaIconComponent } from "@fortawesome/angular-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
+import { Component, DestroyRef, inject, ResourceRef, Signal } from "@angular/core";
+import { ActivatedRoute, ParamMap } from "@angular/router";
+import { rxResource, toSignal } from "@angular/core/rxjs-interop";
+import { map, tap } from "rxjs";
+import { MetadataService } from "@org/shared/ng-common/util";
+import { IConversationResponseDto } from "@org/shared/contracts";
 
-import { FeatureChatHistoryService } from "./feature-chat-conversation.service";
+import { FeatureChatConversationService } from "./feature-chat-conversation.service";
 
 @Component({
     selector: "lib-feature-chat-conversation",
     templateUrl: "./feature-chat-conversation.html",
     styleUrl: "./feature-chat-conversation.css",
-    imports: [
-        RouterLink,
-        FaIconComponent,
-        RouterLinkActive
-    ],
     providers: [
-        FeatureChatHistoryService
+        FeatureChatConversationService
     ]
 })
-export class FeatureChatConversation implements OnInit {
-    public get dataSource(): any | undefined {
-        return this.chatListService.value;
+export class FeatureChatConversation {
+    private readonly conversationService = inject(FeatureChatConversationService);
+    private readonly metadataService = inject(MetadataService);
+    private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+    private readonly destroyRef = inject(DestroyRef);
+
+    constructor() {
+        this.destroyRef.onDestroy(() => {
+            this.metadataService.setTitle("");
+        });
     }
 
-    public readonly addIcon = faPlus;
+    private readonly conversationId: Signal<string | null> = toSignal(this.activatedRoute.paramMap.pipe(map((param: ParamMap) => param.get("id"))), {
+        initialValue: null
+    });
 
-    private readonly chatListService = inject(FeatureChatHistoryService);
-
-    public ngOnInit(): void {
-        console.log("do something here");
-    }
+    public readonly conversationRef: ResourceRef<IConversationResponseDto | undefined> = rxResource({
+        params: () => {
+            return {
+                conversationId: this.conversationId()
+            };
+        },
+        stream: ({ params }) => this.conversationService.getConversation(params.conversationId!)
+            .pipe(
+                tap(({ title }: IConversationResponseDto) => this.metadataService.setTitle(title))
+            )
+    });
 }

@@ -3,6 +3,7 @@ import { Router } from "@angular/router";
 import { DatePipe } from "@angular/common";
 import { form, FormField, FormRoot } from "@angular/forms/signals";
 import { lastValueFrom } from "rxjs";
+import { Avatar } from "@org/main/shared/ui";
 import { AuthenticationService } from "@org/shared/ng-common/authentication";
 import { IUpdateUserRequestDto, IUpdateUserPasswordRequestDto } from "@org/shared/contracts";
 import { ModalBuilderHandlerService, FormFieldValidatePipe, ErrorModalService } from "@org/shared/ng-common/ui";
@@ -24,12 +25,13 @@ interface IUpdatePassword extends IUpdateUserPasswordRequestDto {
         FormRoot,
         FormField,
         FormFieldValidatePipe,
+        Avatar,
     ],
     providers: [
         FeatureProfileService,
         ModalBuilderHandlerService,
         FeatureProfileModalService,
-        ErrorModalService
+        ErrorModalService,
     ],
 })
 export class FeatureProfile {
@@ -49,11 +51,12 @@ export class FeatureProfile {
                     this.isProfileUpdating.set(true);
 
                     await lastValueFrom(this.featureProfileService.updateProfile(field().value()));
+
+                    this.isEditProfile.set(false);
                 } catch (error: unknown) {
                     this.errorModalService.render(error);
                 } finally {
                     this.isProfileUpdating.set(false);
-                    this.isEditProfile.set(false);
                 }
             }
         }

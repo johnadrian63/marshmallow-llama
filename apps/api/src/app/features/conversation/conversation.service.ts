@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
@@ -28,11 +28,19 @@ export class ConversationService {
     }
 
     public async createMessage(userId: string, conversationId: string, input: CreateConversationMessageDto): Promise<any> {
-        return await this.conversationMessageModel.create({
-            user: userId,
-            conversation: conversationId,
-            ...input
-        });
+        try {
+            return await this.conversationMessageModel.create({
+                user: userId,
+                conversation: conversationId,
+                ...input
+            });
+        } catch (errorResponse: any) {
+            if (errorResponse.code === 11000) {
+                throw new ConflictException("Duplicate sequence");
+            }
+
+            throw errorResponse;
+        }
     }
 
     public async getMessages(userId: string, conversationId: string): Promise<any> {
@@ -42,7 +50,22 @@ export class ConversationService {
         });
     }
 
-    public async findAll(userId: string): Promise<ConversationResponseDto[]> {
+    public async getUserConversation(conversationId: string, userId: string): Promise<ConversationResponseDto> {
+        const result = await this.conversationModel.findOne({
+            _id: conversationId,
+            user: userId,
+        });
+
+        if (!result) {
+            throw new NotFoundException("Conversation not found");
+        }
+
+        const conversation = await result.populate<{ user: UserDocument; }>("user");
+
+        return toConversation(conversation);
+    }
+
+    public async getConversations(userId: string): Promise<ConversationResponseDto[]> {
         const result = await this.conversationModel.find({
             user: userId,
         }).populate<{ user: UserDocument; }>("user").exec();
