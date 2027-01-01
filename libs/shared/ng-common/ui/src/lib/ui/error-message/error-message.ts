@@ -1,3 +1,4 @@
+import { NgClass } from "@angular/common";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Component, computed, input, InputSignal } from "@angular/core";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
@@ -9,12 +10,14 @@ import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
     styleUrl: "./error-message.css",
     imports: [
         FaIconComponent,
+        NgClass
     ]
 })
 export class ErrorMessage {
+    public readonly bgClass: InputSignal<string> = input("");
+    public readonly textClass: InputSignal<string> = input("");
     public readonly errorResponse: InputSignal<unknown> = input();
     public readonly warningIcon = faCircleXmark;
-
     public readonly errors = computed<string[]>(() => {
         const response = this.errorResponse();
 

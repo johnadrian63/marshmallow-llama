@@ -170,13 +170,13 @@
             <div class="space-y-4 p-4 text-xs">
                 <div class="flex items-center justify-between gap-4">
                     <span class="text-[#666]">Member Since</span>
-                    <span class="font-bold">December 2026</span>
+                    <span class="font-bold">{{authenticationService.currentUser()?.createdAt | date:"MMM d, y"}}</span>
                 </div>
 
-                <div class="flex items-center justify-between gap-4">
+                <!-- <div class="flex items-center justify-between gap-4">
                     <span class="text-[#666]">Account Status</span>
                     <span class="font-bold text-green-800">Active</span>
-                </div>
+                </div> -->
             </div>
         </section>
 

@@ -1,10 +1,11 @@
 import { Component, inject, signal, WritableSignal } from "@angular/core";
 import { Router } from "@angular/router";
+import { DatePipe } from "@angular/common";
 import { form, FormField, FormRoot } from "@angular/forms/signals";
 import { lastValueFrom } from "rxjs";
 import { AuthenticationService } from "@org/shared/ng-common/authentication";
 import { IUpdateUserRequestDto, IUpdateUserPasswordRequestDto } from "@org/shared/contracts";
-import { ModalBuilderHandlerService, FormFieldValidatePipe } from "@org/shared/ng-common/ui";
+import { ModalBuilderHandlerService, FormFieldValidatePipe, ErrorModalService } from "@org/shared/ng-common/ui";
 import { confirmPasswordValidator, currentPasswordValidator, passwordValidator } from "@org/shared/ng-common/util";
 
 import { FeatureProfileService } from "./feature-profile.service";
@@ -19,14 +20,16 @@ interface IUpdatePassword extends IUpdateUserPasswordRequestDto {
     templateUrl: "./feature-profile.html",
     styleUrl: "./feature-profile.css",
     imports: [
+        DatePipe,
         FormRoot,
         FormField,
-        FormFieldValidatePipe
+        FormFieldValidatePipe,
     ],
     providers: [
         FeatureProfileService,
         ModalBuilderHandlerService,
-        FeatureProfileModalService
+        FeatureProfileModalService,
+        ErrorModalService
     ],
 })
 export class FeatureProfile {
@@ -46,8 +49,8 @@ export class FeatureProfile {
                     this.isProfileUpdating.set(true);
 
                     await lastValueFrom(this.featureProfileService.updateProfile(field().value()));
-                } catch (error) {
-                    console.log(error);
+                } catch (error: unknown) {
+                    this.errorModalService.render(error);
                 } finally {
                     this.isProfileUpdating.set(false);
                     this.isEditProfile.set(false);
@@ -82,8 +85,8 @@ export class FeatureProfile {
                     this.isEditPassword.set(false);
 
                     this.router.navigateByUrl("/auth/login");
-                } catch (error) {
-
+                } catch (error: unknown) {
+                    this.errorModalService.render(error);
                 } finally {
                     this.isPasswordUpdating.set(false);
                 }
@@ -94,6 +97,7 @@ export class FeatureProfile {
     private readonly router = inject(Router);
     private readonly modalService = inject(FeatureProfileModalService);
     private readonly featureProfileService = inject(FeatureProfileService);
+    private readonly errorModalService = inject(ErrorModalService);
 
     public open(): void {
         this.modalService.open();
@@ -124,7 +128,8 @@ export class FeatureProfile {
             await lastValueFrom(this.authenticationService.signOut());
 
             this.router.navigateByUrl("/auth/login");
-        } catch (error) {
+        } catch (error: unknown) {
+            this.errorModalService.render(error);
             this.signingOut.set(false);
         }
     }

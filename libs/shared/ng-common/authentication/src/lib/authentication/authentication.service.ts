@@ -1,6 +1,6 @@
 import { inject, Service, signal, WritableSignal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
-import { map, Observable } from "rxjs";
+import { finalize, map, Observable } from "rxjs";
 import { ENVIRONMENT_TOKEN, IEnvironment } from "@org/shared/ng-common/util";
 import { IIssuedTokensResponseDto, ICreateUserRequestDto, ILoginUserRequestDto, IUserResponseDto } from "@org/shared/contracts";
 
@@ -33,7 +33,11 @@ export class AuthenticationService {
     }
 
     public signOut(): Observable<void> {
-        return this.httpClient.post<void>(`${this.apiUrl}/token/revoke`, {}, { withCredentials: true });
+        return this.httpClient.post<void>(`${this.apiUrl}/token/revoke`, {}, { withCredentials: true })
+            .pipe(finalize(() => {
+                this.accessToken.set("");
+                this.currentUser.set(null);
+            }));
     }
 
     public refreshToken(): Observable<IIssuedTokensResponseDto> {

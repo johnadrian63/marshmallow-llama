@@ -1,5 +1,6 @@
-@if (errorResponse()) { <div class="border border-red-700 bg-red-50 p-2">
-    <div class="flex items-center text-xs font-bold text-red-800">
+@if (errorResponse()) {
+<div [ngClass]="bgClass()" class="border border-red-700 bg-red-50 p-2">
+    <div [ngClass]="textClass()" class="flex items-center text-xs font-bold text-red-800">
         <fa-icon [icon]="warningIcon" class="text-red-400 text-2xl self-baseline mr-1"></fa-icon>
         <div>
             <ul>
