@@ -9,7 +9,7 @@
  */
 
 
-export interface ICreateConversationDto { 
+export interface CreateConversationDto { 
     title: string;
     aiModel: string;
 }

@@ -9,7 +9,7 @@
  */
 
 
-export interface IPetDto { 
+export interface PetDto { 
     name: string;
     age?: number;
     species: number;

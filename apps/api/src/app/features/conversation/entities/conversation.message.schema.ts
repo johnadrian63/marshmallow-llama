@@ -1,5 +1,8 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { HydratedDocument, Types } from "mongoose";
+import { toUser, UserDocument } from "../../users/entities/user.schema.js";
+import { PopulatedConversationDocument, toConversation } from "./conversation.schema.js";
+import { ConversationMessageResponseDto } from "../dto/conversation-message-response.dto.js";
 
 
 export type MessageRole = "user" | "assistant" | "system";
@@ -7,7 +10,7 @@ export type MessageStatus = "streaming" | "complete" | "stopped" | "error";
 
 export type ConversationMessageDocument = HydratedDocument<ConversationMessage>;
 
-@Schema({ timestamps: true, versionKey: false })
+@Schema({ timestamps: true })
 export class ConversationMessage {
     @Prop({ type: Types.ObjectId, ref: "Conversation", required: true })
     public conversation!: string;
@@ -24,11 +27,11 @@ export class ConversationMessage {
     @Prop({ type: String, default: "" })
     public content!: string;
 
-    @Prop({ type: String })
+    @Prop({ type: String, default: "" })
     public thinking!: string;
 
-    // @Prop({ type: String, enum: ["streaming", "complete", "stopped", "error"], required: true })
-    // public messStatus!: MessageStatus;
+    @Prop({ type: String, enum: ["streaming", "complete", "stopped", "error"], required: true })
+    public messStatus!: MessageStatus;
 
     @Prop({ type: String })
     public errorMessage!: string;
@@ -37,6 +40,7 @@ export class ConversationMessage {
     public aiModel!: string;
 
     public createdAt!: Date;
+    public updatedAt!: Date;
 }
 
 export const ConversationMessageSchema = SchemaFactory.createForClass(ConversationMessage);
@@ -53,3 +57,23 @@ ConversationMessageSchema.index({ user: 1 })
             };
         }
     });
+
+export type PopulatedConversationMessageDocument = Omit<ConversationMessageDocument, "user" | "conversation"> & { user: UserDocument; } & { conversation: PopulatedConversationDocument; };
+
+export const toConversationMessage = (message: PopulatedConversationMessageDocument): ConversationMessageResponseDto => {
+    console.log(">>>", message);
+    return {
+        id: message._id.toString(),
+        conversation: toConversation(message.conversation),
+        user: toUser(message.user),
+        sequence: message.sequence,
+        role: message.role,
+        thinking: message.thinking,
+        content: message.content,
+        messStatus: message.messStatus,
+        aiModel: message.aiModel,
+        errorMessage: message.errorMessage,
+        createdAt: message.createdAt?.toISOString(),
+        updatedAt: message.updatedAt?.toISOString(),
+    };
+};

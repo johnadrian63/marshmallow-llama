@@ -1,5 +1,4 @@
 export * from "./petDto";
-export * from "./createAccountDto";
 export * from "./createUserRequestDto";
 export * from "./loginUserRequestDto";
 export * from "./issuedTokensResponseDto";
@@ -9,3 +8,4 @@ export * from "./userResponseDto";
 export * from "./updateUserRequestDto";
 export * from "./updateUserPasswordRequestDto";
 export * from "./conversationResponseDto";
+export * from "./conversationMessageResponseDto";

@@ -1,1 +1,1 @@
-export * from "./feature-policy-terms-of-service";
+export * from "./policy-terms-of-service";

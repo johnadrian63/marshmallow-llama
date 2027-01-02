@@ -17,7 +17,7 @@
             "path": "../../libs/main/feature-policy"
         },
         {
-            "path": "../../libs/main/feature-profile"
+            "path": "../../libs/main/feature-user-profile"
         },
         {
             "path": "../../libs/main/feature-auth"

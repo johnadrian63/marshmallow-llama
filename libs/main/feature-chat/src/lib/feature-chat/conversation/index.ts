@@ -1,2 +1,3 @@
-export * from "./feature-chat-conversation";
-export * from "./feature-chat-conversation.service";
+export * from "./chat-conversation";
+export * from "./chat-conversation.service";
+export * from "./bubble";

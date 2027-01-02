@@ -1,1 +1,1 @@
-export * from "./feature-chat-form";
+export * from "./chat-form";

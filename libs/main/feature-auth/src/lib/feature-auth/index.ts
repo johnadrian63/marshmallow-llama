@@ -1,3 +1,3 @@
-export * from "./login/feature-auth-login";
-export * from "./register/feature-auth-register";
-export * from "./feature-auth-routes";
+export * from "./login/auth-login";
+export * from "./register/auth-register";
+export * from "./auth-routes";

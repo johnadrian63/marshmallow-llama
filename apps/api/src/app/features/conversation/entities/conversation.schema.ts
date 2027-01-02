@@ -17,6 +17,9 @@ export class Conversation {
     @Prop({ type: String, required: true })
     public aiModel!: string;
 
+    @Prop({ type: Number, required: true, default: 2 })
+    public messageCount!: number;
+
     public createdAt!: Date;
     public updatedAt!: Date;
 }
@@ -38,6 +41,7 @@ ConversationSchema.index({ user: 1, updatedAt: -1 })
 export type PopulatedConversationDocument = Omit<ConversationDocument, "user"> & { user: UserDocument; };
 
 export const toConversation = (conversation: PopulatedConversationDocument): ConversationResponseDto => {
+    console.log("FSDFSDF", conversation.user);
     return {
         id: conversation.id,
         user: {

@@ -16,9 +16,7 @@ export function generator(swaggerJsonUrl: string, outputDirectory: string) {
             "-o",
             outputDirectory,
             "--global-property=models",
-            "--model-package=lib",
-            "--model-name-prefix",
-            "I",
+            "--model-package=lib"
         ], {
             stdio: "inherit",
             shell: true

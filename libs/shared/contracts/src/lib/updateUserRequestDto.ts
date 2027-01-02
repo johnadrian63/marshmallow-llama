@@ -9,7 +9,7 @@
  */
 
 
-export interface IUpdateUserRequestDto { 
+export interface UpdateUserRequestDto { 
     fullName: string;
 }
 

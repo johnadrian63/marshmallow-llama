@@ -20,7 +20,7 @@ export const appRoutes: Route[] = [
             },
             {
                 path: "profile",
-                loadComponent: () => import("@org/main/feature-profile").then((c) => c.FeatureProfile),
+                loadComponent: () => import("@org/main/feature-user-profile").then((c) => c.UserProfile),
                 data: {
                     layout: LAYOUT_WITH_SIDEBAR
                 },
@@ -28,7 +28,7 @@ export const appRoutes: Route[] = [
             {
                 path: "",
                 outlet: "sidebar",
-                loadComponent: () => import("@org/main/feature-sidebar").then((c) => c.FeatureSidebar),
+                loadComponent: () => import("@org/main/feature-sidebar").then((c) => c.Sidebar),
             }
         ],
         canActivate: [authenticationGuard],
@@ -42,7 +42,7 @@ export const appRoutes: Route[] = [
     },
     {
         path: "policy",
-        loadChildren: () => import("@org/main/feature-policy").then((c) => c.featurePolicyRoutes),
+        loadChildren: () => import("@org/main/feature-policy").then((c) => c.policyRoutes),
         data: {
             layout: LAYOUT_HEADER_ONLY
         },

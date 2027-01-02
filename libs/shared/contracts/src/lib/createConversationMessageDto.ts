@@ -9,12 +9,8 @@
  */
 
 
-export interface ICreateConversationMessageDto { 
-    sequence: number;
-    role: string;
+export interface CreateConversationMessageDto { 
     content: string;
-    thinking: string;
-    errorMessage?: string;
     aiModel?: string;
 }
 

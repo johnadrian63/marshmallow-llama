@@ -7,6 +7,7 @@ import { DataValidationPipe } from "@org/libs/shared/nestjs-common/pipes";
 import { type TUser } from "../users/user.js";
 import { ConversationService } from "./conversation.service.js";
 import { ConversationResponseDto } from "./dto/conversation-response.dto.js";
+import { ConversationMessageResponseDto } from "./dto/conversation-message-response.dto.js";
 import { CreateConversationDto, createConversationSchema } from "./dto/create-conversation.dto.js";
 import { CreateConversationMessageDto, createConversationMessageSchema } from "./dto/create-conversation.message.dto.js";
 
@@ -26,7 +27,7 @@ export class ConversationController {
         return await this.conversationService.create(user.id, body);
     }
 
-    @Post(":id/message")
+    @Post(":id/messages")
     @ApiParam({ name: "id", type: String, required: true })
     @ApiBody({ type: CreateConversationMessageDto })
     @UseFilters(HttpExceptionFilter)
@@ -40,8 +41,9 @@ export class ConversationController {
 
     @Get(":id/messages")
     @ApiParam({ name: "id", type: String, required: true })
+    @ApiOkResponse({ type: [ConversationMessageResponseDto] })
     @UseFilters(HttpExceptionFilter)
-    public async getMessages(@Param("id") conversationId: string, @CurrentUser() user: TUser) {
+    public async getMessages(@Param("id") conversationId: string, @CurrentUser() user: TUser): Promise<ConversationMessageResponseDto[]> {
         const result = await this.conversationService.getMessages(user.id, conversationId);
 
         return result;

@@ -7,12 +7,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { IUserResponseDto } from './userResponseDto';
+import { UserResponseDto } from './userResponseDto';
 
 
-export interface IConversationResponseDto { 
+export interface ConversationResponseDto { 
     id: string;
-    user: IUserResponseDto;
+    user: UserResponseDto;
     title: string;
     aiModel: string;
     createdAt: string;

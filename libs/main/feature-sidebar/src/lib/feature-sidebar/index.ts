@@ -1,1 +1,1 @@
-export * from "./feature-sidebar";
+export * from "./sidebar";

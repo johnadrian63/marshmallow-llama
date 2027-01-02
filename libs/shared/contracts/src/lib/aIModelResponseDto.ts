@@ -7,16 +7,16 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { IAIModelDetails } from './aIModelDetails';
+import { AIModelDetails } from './aIModelDetails';
 
 
-export interface IAIModelResponseDto { 
+export interface AIModelResponseDto { 
     name: string;
     modified_at: string;
     model: string;
     size: number;
     digest: string;
-    details: IAIModelDetails;
+    details: AIModelDetails;
     expires_at: string;
     size_vram: number;
 }

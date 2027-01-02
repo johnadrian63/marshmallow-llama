@@ -1,1 +1,1 @@
-export * from "./feature-policy-privacy";
+export * from "./policy-privacy";

@@ -9,7 +9,7 @@
  */
 
 
-export interface IUserResponseDto { 
+export interface UserResponseDto { 
     id: string;
     fullName: string;
     email: string;

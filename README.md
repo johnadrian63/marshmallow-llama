@@ -138,3 +138,11 @@ Run (npx nx build api-test)
 Then (npx nx run api-test:prune)
 
 To verify, run (node dist/apps/api-test/main.js)
+
+
+# chat conversation
+create conversation component that loads the message send the message to the server to stream the response
+this conversation component detects when the response is complete which automatically triggers a callback that
+can be used by the consumer to update the message status
+
+This reuses the assistant chat window ui which will be place at the bottom of the page

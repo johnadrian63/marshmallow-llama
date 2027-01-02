@@ -9,7 +9,7 @@
  */
 
 
-export interface IAIModelDetails { 
+export interface AIModelDetails { 
     parent_model: string;
     format: string;
     family: string;

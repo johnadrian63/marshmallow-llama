@@ -1,0 +1,11 @@
+<div class="max-w-[90%] min-w-[60%] border border-[#a5b8d0] bg-[#eaf2ff] p-3 sm:max-w-[80%] sm:min-w-[60%]">
+    <div class="mb-1.5 flex items-center justify-between gap-5">
+        <span class="text-xs font-bold text-[#000080]">You</span>
+        <span class="text-[10px] text-[#666]">
+            {{message().createdAt | date: 'shortTime'}}
+        </span>
+    </div>
+    <p class="text-xs leading-6 sm:text-[13px]">
+        {{message().content}}
+    </p>
+</div>

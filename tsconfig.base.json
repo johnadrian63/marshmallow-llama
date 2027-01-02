@@ -2,7 +2,9 @@
     "compilerOptions": {
         "importHelpers": true,
         "isolatedModules": true,
-        "lib": ["es2022"],
+        "lib": [
+            "es2022"
+        ],
         "module": "nodenext",
         "moduleResolution": "nodenext",
         "noEmitOnError": true,
@@ -13,31 +15,43 @@
         "skipLibCheck": true,
         "strict": true,
         "target": "es2022",
-        "customConditions": ["@org/source"],
+        "customConditions": [
+            "@org/source"
+        ],
         "noUncheckedSideEffectImports": false,
-        "types": ["*"],
+        "types": [
+            "*"
+        ],
         "paths": {
-            "@org/main/feature-chat": ["./libs/main/feature-chat/src/index.ts"],
-            "@org/main/feature-auth": ["./libs/main/feature-auth/src/index.ts"],
+            "@org/main/feature-chat": [
+                "./libs/main/feature-chat/src/index.ts"
+            ],
+            "@org/main/feature-auth": [
+                "./libs/main/feature-auth/src/index.ts"
+            ],
             "@org/shared/ng-common/ui": [
                 "./libs/shared/ng-common/ui/src/index.ts"
             ],
             "@org/shared/ng-common/util": [
                 "./libs/shared/ng-common/util/src/index.ts"
             ],
-            "@org/shared/contracts": ["./libs/shared/contracts/src/index.ts"],
+            "@org/shared/contracts": [
+                "./libs/shared/contracts/src/index.ts"
+            ],
             "@org/main/feature-policy": [
                 "./libs/main/feature-policy/src/index.ts"
             ],
-            "@org/main/layout": ["./libs/main/layout/src/index.ts"],
+            "@org/main/layout": [
+                "./libs/main/layout/src/index.ts"
+            ],
             "@org/sandbox/feature-test": [
                 "./libs/sandbox/feature-test/src/index.ts"
             ],
             "@org/shared/ng-common/authentication": [
                 "./libs/shared/ng-common/authentication/src/index.ts"
             ],
-            "@org/main/feature-profile": [
-                "./libs/main/feature-profile/src/index.ts"
+            "@org/main/feature-user-profile": [
+                "./libs/main/feature-user-profile/src/index.ts"
             ],
             "@org/shared/nestjs-common/filters": [
                 "./libs/shared/nestjs-common/filters/src/index.ts"
@@ -48,7 +62,9 @@
             "@org/main/feature-sidebar": [
                 "./libs/main/feature-sidebar/src/index.ts"
             ],
-            "@org/main/shared/ui": ["./libs/main/shared/ui-main/src/index.ts"]
+            "@org/main/shared/ui": [
+                "./libs/main/shared/ui-main/src/index.ts"
+            ]
         }
     }
 }

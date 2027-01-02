@@ -6,8 +6,9 @@ import { UserDocument } from "../users/entities/user.schema.js";
 import { CreateConversationDto } from "./dto/create-conversation.dto.js";
 import { ConversationResponseDto } from "./dto/conversation-response.dto.js";
 import { CreateConversationMessageDto } from "./dto/create-conversation.message.dto.js";
-import { Conversation, ConversationDocument, toConversation } from "./entities/conversation.schema.js";
-import { ConversationMessage, ConversationMessageDocument } from "./entities/conversation.message.schema.js";
+import { ConversationMessageResponseDto } from "./dto/conversation-message-response.dto.js";
+import { ConversationMessage, ConversationMessageDocument, toConversationMessage } from "./entities/conversation.message.schema.js";
+import { Conversation, ConversationDocument, PopulatedConversationDocument, toConversation } from "./entities/conversation.schema.js";
 
 @Injectable()
 export class ConversationService {
@@ -27,13 +28,47 @@ export class ConversationService {
         return toConversation(conversation);
     }
 
-    public async createMessage(userId: string, conversationId: string, input: CreateConversationMessageDto): Promise<any> {
+    public async createMessage(userId: string, conversationId: string, input: CreateConversationMessageDto): Promise<ConversationMessageResponseDto> {
         try {
-            return await this.conversationMessageModel.create({
+            const messages = await this.conversationMessageModel.find({
                 user: userId,
                 conversation: conversationId,
-                ...input
+            }).select("sequence").sort({ sequence: -1 });
+
+            const lastSequence = messages?.length ? messages[0].sequence + 1 : 1;
+
+            const createdUser = await this.conversationMessageModel.create({
+                user: userId,
+                role: "user",
+                conversation: conversationId,
+                content: input.content,
+                thinking: "",
+                aiModel: input.aiModel,
+                sequence: lastSequence,
+                messStatus: "complete"
             });
+
+            const latestUser = await this.conversationMessageModel.create({
+                user: userId,
+                role: "assistant",
+                conversation: conversationId,
+                thinking: "",
+                content: "",
+                sequence: createdUser.sequence + 1,
+                messStatus: "streaming"
+            });
+
+            const s = await latestUser.populate<{ user: UserDocument; conversation: PopulatedConversationDocument; }>([
+                { path: "user" },
+                {
+                    path: "conversation",
+                    populate: {
+                        path: "user"
+                    }
+                },
+            ]);
+
+            return toConversationMessage(s);
         } catch (errorResponse: any) {
             if (errorResponse.code === 11000) {
                 throw new ConflictException("Duplicate sequence");
@@ -43,11 +78,21 @@ export class ConversationService {
         }
     }
 
-    public async getMessages(userId: string, conversationId: string): Promise<any> {
-        return await this.conversationMessageModel.find({
+    public async getMessages(userId: string, conversationId: string): Promise<ConversationMessageResponseDto[]> {
+        const result = await this.conversationMessageModel.find({
             conversation: conversationId,
             user: userId,
-        });
+        }).populate<{ user: UserDocument, conversation: PopulatedConversationDocument; }>([
+            { path: "user" },
+            {
+                path: "conversation",
+                populate: {
+                    path: "user"
+                }
+            },
+        ]).exec();
+
+        return result.map((conversation) => toConversationMessage(conversation));
     }
 
     public async getUserConversation(conversationId: string, userId: string): Promise<ConversationResponseDto> {

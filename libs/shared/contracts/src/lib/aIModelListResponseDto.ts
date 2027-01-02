@@ -7,10 +7,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { IAIModelResponseDto } from './aIModelResponseDto';
+import { AIModelResponseDto } from './aIModelResponseDto';
 
 
-export interface IAIModelListResponseDto { 
-    models: Array<IAIModelResponseDto>;
+export interface AIModelListResponseDto { 
+    models: Array<AIModelResponseDto>;
 }
 

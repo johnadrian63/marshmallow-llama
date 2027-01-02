@@ -9,7 +9,7 @@
  */
 
 
-export interface IIssuedTokensResponseDto { 
+export interface IssuedTokensResponseDto { 
     refreshToken: string;
     accessToken: string;
     expiresIn: string;
